@@ -1,11 +1,10 @@
 ---
 title: "Reproducible Builds: Checking the App Matches the Code"
 description: "What a reproducible build is, why it matters for a bitcoin wallet, what it proves and doesn't, and how to check a release yourself or trust someone who did."
-date: 2026-11-22
+date: 2026-11-30
 slug: reproducible-builds-wallets
 keywords: [reproducible builds bitcoin wallet, reproducible builds, verify wallet app, open source wallet, supply chain security]
-draft: true
-queue: 20
+draft: false
 ---
 "Open source" is one of the first things people look for in a bitcoin wallet. Anyone can read the code, so anyone can check it doesn't steal your coins. But you don't install the code. You install an app, a file someone built from the code on a computer you've never seen. How do you know the app was built from the code you can read, and not from a slightly different version that sends your seed somewhere? That's the question reproducible builds answer. This post explains what they are, what they prove and what they don't, and how you can use them, even without building anything yourself.
 

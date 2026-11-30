@@ -11,7 +11,11 @@
   </url>
   <url>
     <loc>https://trikey.app/blog</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/reproducible-builds-wallets</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://trikey.app/blog/sim-swap-bitcoin</loc>
