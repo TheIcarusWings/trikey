@@ -2,6 +2,7 @@
 title: "Fake Wallet Apps: How to Check an Android App Is Real"
 description: "Fake bitcoin wallet apps steal seed phrases. How to check an Android wallet app is real: where to get it, and how to verify its signing certificate."
 date: 2026-11-28
+updated: 2026-11-30
 slug: fake-wallet-apps-apk-signature
 keywords: [fake bitcoin wallet app, fake crypto wallet app, verify apk signature, android app signing certificate, apksigner]
 draft: false
@@ -74,7 +75,7 @@ Assume it's stolen. On a device you trust, set up a new wallet with a new seed a
 
 ## How Trikey handles it
 
-[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. Its Android app isn't on Google Play yet. It's published as APK files with each release, and through Obtainium and Zapstore.
+[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. (A printed Recovery Key in place of the home server is built too, and for now it is in the separate Trikey Test app: [feature stages](https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md).) Its Android app isn't on Google Play yet. It's published as APK files with each release, and through Obtainium and Zapstore.
 
 - **One published certificate.** Every Trikey APK is signed with the same release key, and its certificate's SHA-256 is published on [the Obtainium page](/obtainium) and in the repository. You can paste it into Obtainium or AppVerifier. A release is only published once both APKs are confirmed to be signed by that certificate ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)).
 - **Signed releases and rebuildable APKs.** Each release carries a list of its files' checksums, signed with Trikey's publisher key outside GitHub. The Android APKs can be rebuilt from source and compared ([verify a release](https://github.com/TheIcarusWings/trikey/blob/main/packaging/VERIFY.md)).

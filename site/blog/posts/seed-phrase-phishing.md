@@ -2,6 +2,7 @@
 title: "Seed Phrase Phishing: The Scripts Scammers Use"
 description: "The seed phrase phishing scams that work: fake security letters, fake support, wallet validation sites and recovery services, how to spot them, and what to do."
 date: 2026-11-26
+updated: 2026-11-30
 slug: seed-phrase-phishing
 keywords: [seed phrase phishing scam, seed phrase scam, crypto phishing, fake wallet support, recovery scam]
 draft: false
@@ -82,7 +83,7 @@ Act as if the attacker has the wallet right now, because they may be draining it
 
 ## How Trikey is designed around phishing
 
-[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key.
+[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. (A printed Recovery Key in place of the home server is built too, and for now it is in the separate Trikey Test app: [feature stages](https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md).)
 
 - **One phished seed doesn't empty the wallet.** Any payment needs two of the three keys, so a scammer who tricks you out of one seed still can't spend, and you can move everything to a new wallet with your own keys ([design decisions](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far)).
 - **Alerts never carry a link.** Trikey's alerts, by nostr message, email, ntfy, Telegram or webhook, never include a link or a button and never ask anyone to sign in. The guardian breaks up anything link-like before it sends a message, so a message with a link is not from it ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)).

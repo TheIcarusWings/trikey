@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The Trikey logo, a triangle of three dots, next to the words: A 2-of-3 multisig bitcoin wallet. No company holds a key.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-12">
-<meta property="article:modified_time" content="2026-11-12">
+<meta property="article:modified_time" content="2026-11-30">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -42,11 +42,11 @@
       "url": "https://trikey.app/blog/self-hosted-bitcoin-cosigner-umbrel-start9",
       "mainEntityOfPage": "https://trikey.app/blog/self-hosted-bitcoin-cosigner-umbrel-start9",
       "datePublished": "2026-11-12",
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-11-30",
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "self-hosted bitcoin cosigner, Umbrel bitcoin wallet, Start9 bitcoin, run your own bitcoin node, Electrum server privacy",
-      "wordCount": 1543,
+      "wordCount": 1550,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -128,7 +128,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trikey</a></li><li><a href="/blog">Blog</a></li></ol></nav>
       <h1>A Bitcoin Co-Signer on Your Home Server: What It Protects</h1>
       <p class="post-dek">What running a bitcoin node and a co-signing key on Umbrel, Start9 or Docker protects against, what it does not, and how to run one safely at home.</p>
-      <p class="post-meta"><time datetime="2026-11-12">12 November 2026</time> · 7 min read</p>
+      <p class="post-meta"><time datetime="2026-11-12">12 November 2026</time> · Updated <time datetime="2026-11-30">30 November 2026</time> · 7 min read</p>
     </header>
     <div class="prose">
 <p>Home servers such as Umbrel and Start9 made it easy to run a Bitcoin node in a box on a shelf. Most people use one to check their own transactions and keep their addresses private. A newer idea goes one step further: let the box hold one key of a <a href="/blog/2-of-3-multisig-explained">2-of-3 multisig</a> wallet and co-sign payments under rules you set, the way a company&#39;s server does in collaborative custody. This article explains what a home node protects, what a home co-signer adds, what neither protects against, and how to run one without creating new risks.</p>
@@ -171,7 +171,7 @@
 <li><strong>Keep it physically modest.</strong> A small box on a shelf, on a UPS if power is unreliable, not advertised to visitors.</li>
 </ul>
 <h2 id="how-trikey-approaches-it">How Trikey approaches it</h2>
-<p><a href="/">Trikey</a>&#39;s key 3 is the <strong>Trikey Guardian</strong>, an app for your own home server: an Umbrel (through a community app store), a Start9 (a package you build yourself for now), or any Mac, PC, Linux machine or NAS with Docker. From the design document&#39;s <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#components" rel="noopener">components</a> and <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>:</p>
+<p><a href="/">Trikey</a>&#39;s key 3 is the <strong>Trikey Guardian</strong>, an app for your own home server: an Umbrel (through a community app store), a Start9 (a package you build yourself for now), or any Mac, PC, Linux machine or NAS with Docker. <a href="/blog/umbrel-vs-start9-vs-docker">Umbrel, Start9 or Docker</a> compares the three. From the design document&#39;s <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#components" rel="noopener">components</a> and <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>:</p>
 <ul>
 <li><strong>It reads the chain from your own node</strong> by default (the box&#39;s Electrs on Umbrel and Start9), or from Bitcoin Core alone. A public Electrum server is possible for people without a node, behind a warning: it would see the wallet&#39;s addresses and could hide coins, but never spend or change a rule.</li>
 <li><strong>It opens no port at home.</strong> The phone and the guardian talk through nostr relays, both connecting outwards, with messages end-to-end encrypted (<a href="https://github.com/nostr-protocol/nips/blob/master/44.md" rel="noopener">NIP-44</a>) inside gift wraps (<a href="https://github.com/nostr-protocol/nips/blob/master/59.md" rel="noopener">NIP-59</a>). Relays see ciphertext and metadata; they can drop a message, not read or forge one.</li>

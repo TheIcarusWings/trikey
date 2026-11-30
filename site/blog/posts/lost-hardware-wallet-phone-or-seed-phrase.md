@@ -2,6 +2,7 @@
 title: "Lost Your Hardware Wallet, Phone or Seed Phrase?"
 description: "What happens to your bitcoin if you lose a hardware wallet, a phone or a seed phrase, case by case, with the steps to take and the scams to avoid."
 date: 2026-11-10
+updated: 2026-11-30
 slug: lost-hardware-wallet-phone-or-seed-phrase
 keywords: [lost hardware wallet, lost seed phrase, phone stolen bitcoin wallet, recover bitcoin wallet, lost bitcoin keys]
 draft: false
@@ -100,7 +101,7 @@ No, not if you have the seed phrase (and passphrase, if you used one). Restore i
 
 ### Can the manufacturer recover my wallet?
 
-No. Hardware wallet makers do not have your seed. Anyone claiming to recover a wallet for a fee, or asking for your seed words, should be treated as a scam.
+No. Hardware wallet makers do not have your seed. Anyone claiming to recover a wallet for a fee, or asking for your seed words, should be treated as a scam. [Seed phrase phishing](/blog/seed-phrase-phishing) shows the scripts they use.
 
 ### I forgot my PIN but have the seed. What now?
 
