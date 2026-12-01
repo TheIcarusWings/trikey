@@ -1,11 +1,10 @@
 ---
 title: "Lost Your Phone? The First Hour for Your Bitcoin"
 description: "Phone lost or stolen with a bitcoin wallet on it? The first hour, in order: lock it, protect your accounts, secure the wallet, and avoid the scams."
-date: 2026-11-23
+date: 2026-12-01
 slug: lost-phone-first-hour
 keywords: [phone stolen bitcoin wallet what to do, lost phone crypto wallet, stolen phone bitcoin, lost phone bitcoin recovery, mobile wallet security]
-draft: true
-queue: 21
+draft: false
 ---
 Your phone is gone: left in a taxi, lifted from a table, snatched from your hand. If a bitcoin wallet was on it, the next hour matters more than the next week. Most of the damage from a stolen phone happens fast, because a thief who has your phone and your passcode can move quickly. This post is a checklist for that first hour, in the order that protects the most. It assumes nothing about which wallet you use. A section near the end covers how a multisig setup changes the picture.
 
