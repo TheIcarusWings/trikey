@@ -115,3 +115,34 @@ describe('the release version', () => {
     expect(workflow).toContain('awk -v v="## [${label}] "');
   });
 });
+
+describe('the workspace packages', () => {
+  // A range such as ^0.1.0 on one of our own packages stops matching when bump.mjs moves it past 0.x: npm ci then
+  // looks for @trikey/guardian on the public registry and every CI job fails (the 1.0.0 release PR, #367). "*" always
+  // means "the one in this workspace".
+  it('depend on each other with "*", in every package.json and in the lockfile', () => {
+    const lock = JSON.parse(readFileSync(join(ROOT, 'package-lock.json'), 'utf8')) as {
+      packages: Record<string, Record<string, unknown>>;
+    };
+    const kinds = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'] as const;
+    const found: string[] = [];
+    for (const [where, pkg] of Object.entries(lock.packages)) {
+      if (where.includes('node_modules/')) continue; // the workspaces themselves, not installed packages
+      for (const kind of kinds) {
+        for (const [name, range] of Object.entries((pkg[kind] ?? {}) as Record<string, string>)) {
+          if (name.startsWith('@trikey/')) found.push(`${where || '(root)'} ${kind} ${name}@${range}`);
+        }
+      }
+    }
+    expect(found.length).toBeGreaterThan(10);
+    expect(found.filter((f) => !f.endsWith('@*'))).toEqual([]);
+    for (const where of Object.keys(lock.packages).filter((w) => w && !w.includes('node_modules/'))) {
+      const pkg = JSON.parse(readFileSync(join(ROOT, where, 'package.json'), 'utf8')) as Record<string, unknown>;
+      for (const kind of kinds) {
+        for (const [name, range] of Object.entries((pkg[kind] ?? {}) as Record<string, string>)) {
+          if (name.startsWith('@trikey/')) expect(range, `${where}/package.json ${kind} ${name}`).toBe('*');
+        }
+      }
+    }
+  });
+});

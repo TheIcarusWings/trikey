@@ -193,7 +193,9 @@ jobs:
           # reads), so two builds of the same commit on two machines differ in resources.arsc, and the published APK
           # would carry the address of the runner that built it. `localhost` is React Native's own default for that
           # resource. Same command in packaging/VERIFY.md ("Rebuild the Android APK").
-          ./gradlew assembleRelease --no-daemon --stacktrace \
+          # retry-download.sh runs it again only if it failed on a download (an SDK or NDK component, a plugin): those
+          # fail now and then on the runners. Any other failure fails the step at once.
+          ../../../packaging/android/retry-download.sh ./gradlew assembleRelease --no-daemon --stacktrace \
             -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g" \
             -PreactNativeArchitectures="${ARCHITECTURES}" \
             -Pandroid.enableMinifyInReleaseBuilds=false \
