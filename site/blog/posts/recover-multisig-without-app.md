@@ -85,7 +85,7 @@ That last case is why every key's backup should carry a copy of the descriptor.
 - **Testnet keys on mainnet**, or the reverse. The xpub prefix (`xpub` vs `tpub`) is a clue.
 - **A gap in the address history.** If the old app skipped many addresses, the new software may stop scanning too early. Raise its look-ahead (often called the gap limit) and rescan.
 
-Practise this once while everything still works, on a test network first (signet or testnet4), so the steps aren't new on the day you need them.
+Practise this once while everything still works, on a test network first (signet or testnet4), so the steps aren't new on the day you need them. [Rehearse your recovery](/blog/rehearse-bitcoin-recovery) shows how to do it safely.
 
 ## How Trikey plans for this
 
