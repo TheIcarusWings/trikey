@@ -12,7 +12,7 @@ const yes = (b: boolean) => (b ? 'yes' : 'no');
  */
 export function diagnostics(state: WalletState, app: { version: string; os: string; osVersion: string }): string[] {
   const lines = [
-    `Trikey ${app.version} (pre-alpha)`,
+    `Trikey ${app.version}`,
     `Phone: ${app.os} ${app.osVersion}`,
     `Wallet: ${state.backing} · ${state.network ?? 'no network'} · ${state.mode === 'recoveryKey' ? 'Recovery Key' : 'guardian'} mode`,
     `Set up: ${yes(state.onboarded)}${state.recovering ? ' · recovering on this phone' : ''}`,
@@ -42,5 +42,5 @@ export function diagnostics(state: WalletState, app: { version: string; os: stri
 /** The new-issue page with the title and the body (questions, then the diagnostics) filled in. */
 export function issueUrl(lines: string[]): string {
   const body = ['**What happened?**', '', '', '**What did you expect?**', '', '', '**Diagnostics** (from the app)', '```', ...lines, '```'].join('\n');
-  return `${ISSUES_URL}?title=${encodeURIComponent('Alpha: ')}&body=${encodeURIComponent(body)}`;
+  return `${ISSUES_URL}?title=${encodeURIComponent('bug: ')}&body=${encodeURIComponent(body)}`;
 }

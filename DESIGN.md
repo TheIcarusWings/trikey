@@ -1034,7 +1034,7 @@ no policy hash or approval text changes, the same version-1 backup).
 - **Limit off.** The "Turn off the daily limit?" screen and Home recommend Savings when the limit is off; never required
   (owner's answer 6).
 - **Mainnet.** Like the guardian mode's other options (no daily limit, contacts can lock, silent payments), Savings is
-  offered wherever the guardian mode is, mainnet included behind its pre-alpha warning: it uses the same script and the
+  offered wherever the guardian mode is, mainnet included behind its warning ("not audited, open source"): it uses the same script and the
   same signing paths as Spending (checked by Bitcoin Core's verifier in `packages/core/test/savings.test.ts`) and needs
   nothing new from the devices but a second registration. Recovery Key mode stays on test networks for what is its own
   (the timelocked refill chain, the public chain server), none of which Savings uses.
@@ -1077,7 +1077,7 @@ is left are in docs/design/family-hosting.md.
 - **The trust involved:** a dishonest host, or anyone who controls the host's box, together with someone holding the
   guest's phone or hardware wallet, can skip the limit, the delay and the alerts. The invite screen says so, word for
   word, and needs the checkbox.
-- **Mainnet:** allowed (decision 5), behind the same pre-alpha / not-audited consent as guardian mode on mainnet.
+- **Mainnet:** allowed (decision 5), behind the same not-audited consent as guardian mode on mainnet.
 - **The host:** sees guests' names, states, recovery dates and a weekly co-signature count, never an amount; cannot
   reset while hosting; stops with 30 days' notice (`hosting_ending`) or at once behind a typed confirmation.
 - **Guests' own controls (phase 2):** limit off with the owner's rule and text; the contact lock per slot: a guest
@@ -1494,8 +1494,9 @@ and the guardian as the pocket's watchtower (Spark's watchtower "holds no toxic 
    - home, send and receive;
    - recovery flows;
    - settings (limit, delay, contacts).
-4. **Testnet and signet beta, tested by users in the wild:** the owner's friends first, then anyone. There is no budget
+4. **Testnet and signet beta, tested by users in the wild:** the owner's friends first, then anyone. (Replaced on
+   2026-11-21 by a public 1.0 with only what was tested: docs/design/public-release.md.) There is no budget
    for a paid security review (owner's decision, 2026-11-01): the code is open for anyone to review, and
    `docs/security/review-brief.md` is where a reviewer starts. Without a review, the app keeps saying "not audited, open source"
-   wherever it offers mainnet, which it does in guardian mode only, behind a pre-alpha warning the person accepts, for
+   wherever it offers mainnet, which it does in guardian mode only, behind a warning the person accepts, for
    use at their own risk with a small amount; Recovery Key mode stays on test networks.

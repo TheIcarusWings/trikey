@@ -103,7 +103,7 @@ uses a `javascript:`-style link, or has an image that isn't a file in `site/` or
 
 Every post page gets: a canonical URL, Open Graph and X card tags, `BlogPosting` and `BreadcrumbList` JSON-LD, the
 date and reading time, up to three related posts (shared keywords first, then the newest), and a standard box: Trikey is
-pre-alpha and not audited, with links to the home page, the testers' quickstart and GitHub.
+not independently audited, with links to the home page, the testers' quickstart and GitHub.
 
 ```sh
 node tools/site/build-blog.mjs           # write blog/*.html, blog/index.html, blog/feed.xml, sitemap.xml

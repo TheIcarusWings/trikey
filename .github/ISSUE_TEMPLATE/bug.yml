@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Trikey is **pre-alpha and not audited**. Prefer testnet, signet or regtest.
+        Trikey is **open source and not independently audited**. To reproduce a problem, prefer testnet4, signet or regtest.
         If this could put funds at risk, use [private security reporting](https://github.com/TheIcarusWings/trikey/security/advisories/new) instead.
   - type: textarea
     id: what
@@ -19,7 +19,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: App / guardian version (e.g. 0.1.22-alpha), and Android / iOS / Umbrel / Docker.
+      description: App / guardian version (e.g. 1.0.0), and Android / iOS / Umbrel / Docker.
     validations:
       required: true
   - type: textarea

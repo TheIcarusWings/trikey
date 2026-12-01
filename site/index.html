@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Trikey: 2-of-3 multisig bitcoin wallet with no company key</title>
-<meta name="description" content="Trikey is an open source 2-of-3 multisig bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server. No company key. Pre-alpha.">
-<meta name="dcterms.modified" content="2026-11-11">
+<meta name="description" content="Trikey is an open source 2-of-3 multisig bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server. No company key. Open source, not independently audited.">
+<meta name="dcterms.modified" content="2026-12-01">
 <link rel="canonical" href="https://trikey.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trikey">
 <meta property="og:url" content="https://trikey.app/">
 <meta property="og:title" content="Trikey: a 2-of-3 multisig bitcoin wallet. No company holds a key.">
-<meta property="og:description" content="Your phone, any hardware wallet and a guardian on your own Umbrel, Start9 or Docker box. Any two keys move your money. Open source, pre-alpha, not audited.">
+<meta property="og:description" content="Your phone, any hardware wallet and a guardian on your own Umbrel, Start9 or Docker box. Any two keys move your money. Open source, not independently audited.">
 <meta property="og:image" content="https://trikey.app/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -53,7 +53,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://trikey.app/#app",
       "name": "Trikey",
-      "description": "An open source 2-of-3 multisig bitcoin wallet. The keys are your phone, any hardware wallet and Trikey Guardian on your own home server (Umbrel, Start9 or Docker). Payments under a daily limit need only the phone; a lost key is recovered with a Delay & Notify waiting period. Pre-alpha, not audited.",
+      "description": "An open source 2-of-3 multisig bitcoin wallet. The keys are your phone, any hardware wallet and Trikey Guardian on your own home server (Umbrel, Start9 or Docker). Payments under a daily limit need only the phone; a lost key is recovered with a Delay & Notify waiting period. Not independently audited.",
       "url": "https://trikey.app/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Android, iOS",
@@ -80,7 +80,7 @@
       "name": "Is Trikey ready to use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It's pre-alpha and hasn't been audited, so don't use it with real funds. Alpha releases are out for testers on testnet, signet and regtest: the test plan says how to install and what to try. An independent security review is planned before mainnet."
+        "text": "Version 1.0 is out, for Android (on iPhone you build it from source). It's open source but hasn't been independently audited, so a bug could still lose what you put in. On mainnet it works only with your own guardian, behind a warning: use an amount you can afford to lose. Try it on testnet4 or signet first: the quickstart says how."
       }
     },
     {
@@ -163,7 +163,7 @@
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="status"><span class="status-dot" aria-hidden="true"></span>Pre-alpha, for testers · not audited, open source</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Version 1.0 · open source, not independently audited</p>
         <h1 id="hero-h"><span><svg class="h-mark" viewBox="0 0 88 80" aria-hidden="true" focusable="false"><path d="M44 14 L16 62 L72 62 Z" pathLength="1"/><circle cx="16" cy="62" r="12"/><circle cx="72" cy="62" r="12"/><circle class="top" cx="44" cy="14" r="12"/></svg>One key gone.</span> <span>Your bitcoin isn’t.</span></h1>
         <p class="hero-sub">Three keys. No company. Your keys, your server, your bitcoin.</p>
         <p class="lead">Trikey is a 2-of-3 bitcoin wallet that's easy to use, and no company holds a key. Your phone, your hardware wallet and your own home server: any two move your money.</p>
@@ -535,7 +535,7 @@
           </tbody>
         </table>
       </div>
-      <p class="aside footnote">Trikey is in pre-alpha testing and isn't audited yet. It keeps the everyday ease of multisig with a company key, and gives the third key back to you.</p>
+      <p class="aside footnote">Trikey is open source and hasn't been independently audited. It keeps the everyday ease of multisig with a company key, and gives the third key back to you.</p>
     </div>
   </section>
 
@@ -626,7 +626,7 @@
       <div class="section-head">
         <p class="eyebrow">Get Trikey</p>
         <h2 id="get-h">Install it in a minute.</h2>
-        <p class="aside">Pre-alpha and not audited: use it on signet or testnet4, with coins that have no value.</p>
+        <p class="aside">Not independently audited: try it on signet or testnet4 first, and on mainnet use only an amount you can afford to lose.</p>
       </div>
       <div class="get">
         <article class="get-card get-main">
@@ -724,7 +724,7 @@
       <div class="section-head">
         <p class="eyebrow">Watch</p>
         <h2 id="watch-h">Half a minute to get it. A few more to set it up.</h2>
-        <p class="aside">The setup tutorials are for pre-alpha testers: test networks and sample data. Trikey is not audited, so only use an amount you can afford to lose.</p>
+        <p class="aside">The setup tutorials use test networks and sample data. Trikey is not independently audited, so on mainnet only use an amount you can afford to lose.</p>
       </div>
       <h3 class="watch-h">Short explainers</h3>
       <ul class="watch-grid">
@@ -819,7 +819,7 @@
       <div class="section-head">
         <p class="eyebrow">Where it stands</p>
         <h2 id="status-h">Built in public, in this order.</h2>
-        <p class="aside">Every step lands in the open repository first. No dates: it ships when it's ready, and not before a security review.</p>
+        <p class="aside">Every step lands in the open repository first. No dates: each piece reaches the app once it's tested.</p>
       </div>
       <ol class="road">
         <li class="road-now">
@@ -840,21 +840,21 @@
           <p>Onboarding, send and receive, recovery and settings, with Ledger, Trezor, Coldcard, BitBox, Jade and QR devices. Android and iPhone; Recovery Key mode on test networks.</p>
           <a class="road-link" href="https://github.com/TheIcarusWings/trikey/tree/main/apps/mobile">apps/mobile</a>
         </li>
+        <li class="road-now">
+          <p class="road-state">Released</p>
+          <h3>Version 1.0</h3>
+          <p>Mainnet with your own guardian, behind a warning, and the test networks. The app has only what was tested on real devices; the rest waits in Trikey Test. Open source, not independently audited.</p>
+          <a class="road-link" href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md">the 1.0 plan</a>
+        </li>
         <li class="road-next">
           <p class="road-state">Next</p>
-          <h3>Testnet and signet beta</h3>
-          <p>Open testing with coins that have no value. Alpha releases are out for testers now.</p>
-          <a class="road-link" href="https://github.com/TheIcarusWings/trikey/blob/main/docs/beta-checklist.md">beta checklist</a>
+          <h3>More devices and features</h3>
+          <p>Each hardware wallet and feature still in Trikey Test reaches the app once it's tested on a real device.</p>
         </li>
         <li class="road-later">
-          <p class="road-state">Before mainnet</p>
+          <p class="road-state">When it can be funded</p>
           <h3>Independent security review</h3>
           <p>An outside audit of the wallet, the guardian and the protocol.</p>
-        </li>
-        <li class="road-later">
-          <p class="road-state">After the review</p>
-          <h3>Mainnet</h3>
-          <p>Real bitcoin, once the review is done and its findings are fixed.</p>
         </li>
       </ol>
     </div>
@@ -871,7 +871,7 @@
       <div class="qa">
         <details open>
           <summary>Is Trikey ready to use?</summary>
-          <p>No. It's pre-alpha and hasn't been audited, so don't use it with real funds. Alpha releases are out for testers on testnet, signet and regtest: <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/alpha-test-plan.md">the test plan</a> says how to install and what to try. An independent security review is planned before mainnet.</p>
+          <p>Version 1.0 is out, for Android (on iPhone you build it from source). It's open source but hasn't been independently audited, so a bug could still lose what you put in. On mainnet it works only with your own guardian, behind a warning: use an amount you can afford to lose. Try it on testnet4 or signet first: <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">the quickstart</a> says how.</p>
         </details>
         <details>
           <summary>Does anyone at Trikey hold one of my keys?</summary>
@@ -934,7 +934,7 @@
         <img class="media" src="media/window.webp" width="1600" height="900" loading="lazy" alt="A lit apartment window at night, a small grey box glowing on a shelf inside.">
         <div class="overlay overlay-center">
           <svg class="logo-form logo-end" viewBox="0 0 88 80" aria-hidden="true" focusable="false"><path d="M44 14 L16 62 L72 62 Z" pathLength="1"/><circle cx="16" cy="62" r="12"/><circle cx="72" cy="62" r="12"/><circle cx="44" cy="14" r="12"/><circle class="top" cx="44" cy="14" r="12"/></svg>
-          <h2 id="follow-h" class="beat beat-hero">Pre-alpha. Built in public.</h2>
+          <h2 id="follow-h" class="beat beat-hero">Open source. Built in public.</h2>
           <div class="actions">
             <a class="btn btn-light" href="https://github.com/TheIcarusWings/trikey">Follow on GitHub</a>
             <a class="btn btn-ghost" href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md">Read the design</a>
@@ -942,7 +942,7 @@
         </div>
       </div>
       <div class="follow">
-        <p class="notice"><strong>Pre-alpha and not audited. Don't use it with real funds.</strong> Alpha releases are for testers, on testnet, signet and regtest: the <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">testers' quickstart</a>, the <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/alpha-test-plan.md">test plan</a>, the <a href="#watch">setup tutorials</a>, and the Android app on <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/zapstore.md">Zapstore</a> or <a href="/obtainium">Obtainium</a>. An independent security review is planned before mainnet. Know the trade-offs too: a remote compromise of your home server gives up one key of three, and phone-only payments wait while the guardian is offline.</p>
+        <p class="notice"><strong>Open source, not independently audited.</strong> A bug could still lose what you put in: on mainnet Trikey works only with your own guardian, behind a warning, so use an amount you can afford to lose. Try it on testnet4 or signet first: the <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">testers' quickstart</a>, the <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/alpha-test-plan.md">test plan</a>, the <a href="#watch">setup tutorials</a>, and the Android app on <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/zapstore.md">Zapstore</a> or <a href="/obtainium">Obtainium</a>. Know the trade-offs too: a remote compromise of your home server gives up one key of three, and phone-only payments wait while the guardian is offline.</p>
         <p class="aside">On nostr: <span class="mono">trikey@trikey.app</span>.</p>
       </div>
     </div>
@@ -992,7 +992,7 @@
       </nav>
     </div>
     <p class="foot-word" aria-hidden="true">Trikey</p>
-    <p class="foot-fine">Pre-alpha, not audited: don't use it with real funds. Trikey is an independent project and isn't affiliated with any wallet company or hardware wallet maker. Photos and footage are generated; the people and devices in them are fictional. No cookies, no tracking, no third-party scripts: the one small script here is ours, and the page reads fine without it. Type is Geist, under the SIL Open Font License.</p>
+    <p class="foot-fine">Not independently audited: on mainnet, use only an amount you can afford to lose. Trikey is an independent project and isn't affiliated with any wallet company or hardware wallet maker. Photos and footage are generated; the people and devices in them are fictional. No cookies, no tracking, no third-party scripts: the one small script here is ours, and the page reads fine without it. Type is Geist, under the SIL Open Font License.</p>
   </div>
 </footer>
 </body>

@@ -28,7 +28,7 @@ export function isTestNetwork(network: string | undefined): network is string {
 
 /**
  * The strip across the top of every page on a test network, so test coins are never mistaken for
- * real ones: "Signet · pre-alpha · coins here have no value". Nothing on mainnet.
+ * real ones: "Signet · coins here have no value". Nothing on mainnet.
  */
 export function NetworkStrip() {
   const network = useNetwork();
@@ -39,14 +39,14 @@ export function NetworkStrip() {
       className="flex min-h-8 items-center justify-center gap-1.5 bg-warn-soft px-4 py-1.5 text-center text-xs leading-4 font-semibold text-foreground print:hidden"
     >
       <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-warn" />
-      {networkName(network)} · pre-alpha · coins here have no value
+      {networkName(network)} · coins here have no value
     </div>
   );
 }
 
 /**
- * "Mainnet · pre-alpha · not audited · open source": which bitcoin network this guardian is on (from `/api/status`) and the
- * project's stage, next to the page title. Without a network (an older guardian) only the stage
+ * "Mainnet · not audited · open source": which bitcoin network this guardian is on (from `/api/status`) and the
+ * project's status, next to the page title. Without a network (an older guardian) only the status
  * shows. On a test network the strip says it instead.
  */
 export function NetworkPill({ className }: { className?: string }) {
@@ -60,7 +60,7 @@ export function NetworkPill({ className }: { className?: string }) {
       )}
     >
       <span aria-hidden="true" className="size-1.5 rounded-full bg-warn" />
-      {network ? `${networkName(network)} · pre-alpha · not audited · open source` : 'Pre-alpha · not audited · open source'}
+      {network ? `${networkName(network)} · not audited · open source` : 'Not audited · open source'}
     </span>
   );
 }
