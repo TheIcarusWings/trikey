@@ -7,7 +7,84 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Lost Your Phone? The First Hour for Your Bitcoin</title>
+      <link>https://trikey.app/blog/lost-phone-first-hour</link>
+      <guid isPermaLink="true">https://trikey.app/blog/lost-phone-first-hour</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Phone lost or stolen with a bitcoin wallet on it? The first hour, in order: lock it, protect your accounts, secure the wallet, and avoid the scams.</description>
+      <category>phone stolen bitcoin wallet what to do</category>
+      <category>lost phone crypto wallet</category>
+      <category>stolen phone bitcoin</category>
+      <category>lost phone bitcoin recovery</category>
+      <category>mobile wallet security</category>
+      <content:encoded><![CDATA[<p>Your phone is gone: left in a taxi, lifted from a table, snatched from your hand. If a bitcoin wallet was on it, the next hour matters more than the next week. Most of the damage from a stolen phone happens fast, because a thief who has your phone and your passcode can move quickly. This post is a checklist for that first hour, in the order that protects the most. It assumes nothing about which wallet you use. A section near the end covers how a multisig setup changes the picture.</p>
+<h2 id="first-take-a-breath-and-work-out-what-you-re-facing">First, take a breath and work out what you&#39;re facing</h2>
+<p>Three questions decide how urgent this is:</p>
+<ol>
+<li><strong>Was the phone locked, and did the thief see your passcode?</strong> A phone stolen while unlocked, or by someone who watched you type your code, is the dangerous case. A locked phone with a strong passcode buys you time.</li>
+<li><strong>What could the phone spend?</strong> A mobile wallet&#39;s coins, exchange apps that are logged in, and any account that sends codes by text message to that number.</li>
+<li><strong>Do you have your seed phrase or wallet backup somewhere else?</strong> If yes, you can move your coins away from the phone&#39;s keys. If no, the phone may be the only copy.</li>
+</ol>
+<p>Answer those in your head and start the list.</p>
+<h2 id="minutes-0-to-10-lock-the-phone-down">Minutes 0 to 10: lock the phone down</h2>
+<ul>
+<li><strong>Find a second device.</strong> A laptop, a friend&#39;s phone, a computer at the nearest shop. Everything below needs one.</li>
+<li><strong>Mark the phone as lost.</strong> Use Apple&#39;s Find My (iCloud) or Google&#39;s Find Hub (android.com/find) to lock it, show a message, and see where it is. On Android, Google&#39;s <a href="https://support.google.com/android/answer/15146908" rel="noopener">theft protection page</a> also describes a Remote Lock you can use at android.com/lock with just your phone number (checked November 2026).</li>
+<li><strong>Don&#39;t chase it.</strong> If the location shows somewhere unfamiliar, tell the police, don&#39;t go yourself. No amount of bitcoin is worth a confrontation.</li>
+<li><strong>Erase later, not now.</strong> Remote erase stops you tracking the phone, and you may need the phone&#39;s location for the police. If you&#39;re sure the phone is gone and your wallet backup is safe, erasing is fine, but decide that after the next steps.</li>
+</ul>
+<h2 id="minutes-10-to-30-protect-what-the-phone-number-and-accounts-can-reach">Minutes 10 to 30: protect what the phone number and accounts can reach</h2>
+<ul>
+<li><strong>Change your Apple ID or Google password</strong>, and sign out the lost phone from your account&#39;s device list. That stops it being used to reset other things.</li>
+<li><strong>Call your mobile carrier</strong> to suspend the SIM, so texts with login codes stop arriving on the lost phone. Ask for a SIM lock or port-out PIN while you&#39;re on the line. Your number receives login codes, which is what makes it valuable to a thief.</li>
+<li><strong>Secure your email,</strong> since email resets almost everything: change the password, sign out other sessions, check the recovery options.</li>
+<li><strong>Exchanges and custodial apps:</strong> log in from the other device, change the password, revoke the lost phone&#39;s session, and freeze withdrawals if the service lets you. Many have an emergency &quot;disable account&quot; option.</li>
+</ul>
+<h2 id="minutes-30-to-60-secure-the-wallet-itself">Minutes 30 to 60: secure the wallet itself</h2>
+<p>What you do here depends on how your wallet is set up.</p>
+<p><strong>A single-key wallet on the phone, with your seed phrase written down elsewhere:</strong> assume the thief may get into it eventually. On a device you trust, set up a <strong>new</strong> wallet with a <strong>new</strong> seed, then restore the old seed only long enough to move everything to the new wallet. Do it now, not tomorrow. Never restore your seed into an unfamiliar app or website to &quot;check&quot; the balance. <a href="https://trikey.app/blog/seed-phrase-storage">Storing a seed phrase</a> covers keeping the new one safe.</p>
+<p><strong>A single-key wallet with no backup:</strong> the phone is the only copy of the keys. If the phone has a strong passcode and the wallet its own PIN or biometric lock, the coins may be safe from the thief, but they&#39;re also out of your reach until the phone comes back. Keep tracking it, report it, and next time write the seed down.</p>
+<p><strong>Coins on a hardware wallet that the phone only watched:</strong> the keys aren&#39;t on the phone, so the thief can&#39;t spend them. Still treat the phone&#39;s companion app as exposed: it reveals your balance and addresses. That&#39;s a privacy loss, not a theft.</p>
+<p><strong>A multisig wallet with a key on the phone:</strong> the phone holds one key of several. Use your other keys to move the coins to a new wallet with a fresh key in the phone&#39;s place. The section below covers how that works in one design.</p>
+<h2 id="the-scams-that-follow-a-lost-phone">The scams that follow a lost phone</h2>
+<p>People who&#39;ve just lost a phone get targeted:</p>
+<ul>
+<li><strong>Fake &quot;Find My&quot; or Apple messages</strong> with a link: &quot;Your iPhone has been found, sign in to see its location.&quot; It&#39;s a phishing page to get your Apple ID password so the thief can unlock the phone. Treat any message that asks you to sign in through a link as phishing, and open Find My yourself instead.</li>
+<li><strong>Fake support</strong> offering to help recover the wallet. Nobody needs your seed phrase to help you.</li>
+<li><strong>&quot;Recovery services&quot;</strong> for stolen crypto. <a href="https://trikey.app/blog/seed-phrase-phishing">Seed phrase phishing</a> covers both scripts.</li>
+</ul>
+<h2 id="before-it-happens-again">Before it happens again</h2>
+<ul>
+<li><strong>Turn on your phone&#39;s theft protections.</strong> On iPhone, Apple&#39;s <a href="https://support.apple.com/120340" rel="noopener">Stolen Device Protection</a> requires Face ID or Touch ID for sensitive changes away from familiar places, with a one-hour security delay for the most critical ones. On Android, Theft Detection Lock and Offline Device Lock lock the screen if the phone is snatched or disconnected (checked November 2026).</li>
+<li><strong>Use a long passcode,</strong> and shield it in public. Shoulder-surfing the passcode before stealing the phone is a common pattern.</li>
+<li><strong>Keep your seed phrase off the phone,</strong> and don&#39;t keep large amounts in a phone-only wallet.</li>
+<li><strong>Don&#39;t receive login codes by SMS</strong> where you can avoid it.</li>
+<li><strong>Rehearse.</strong> Know where your backup is, and that you can restore it on another device.</li>
+</ul>
+<p><a href="https://trikey.app/blog/lost-hardware-wallet-phone-or-seed-phrase">Lost your hardware wallet, phone or seed phrase?</a> covers each loss case by case.</p>
+<h2 id="how-trikey-handles-a-lost-or-stolen-phone">How Trikey handles a lost or stolen phone</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. The phone holds one key of three, so losing it is designed to be survivable (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>):</p>
+<ul>
+<li><strong>A thief with the phone can spend at most your daily limit.</strong> The guardian co-signs phone payments only up to the limit you set, and raising it needs the hardware wallet. If you turned the limit off, that protection is gone, and the design says so.</li>
+<li><strong>You can lock the guardian.</strong> From its web page on your home network, a lock stops all co-signing, so even the daily limit is out of reach. If you allowed it, an alert contact can lock it for you by sending it the word <code>LOCK</code> (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>).</li>
+<li><strong>A new phone with your backup is immediate.</strong> Restore the phone key from your encrypted backup file and recovery code. There&#39;s no waiting (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows" rel="noopener">recovery flows</a>).</li>
+<li><strong>A new phone without a backup takes the waiting period.</strong> Your hardware wallet and the guardian move everything to a new wallet after a delay of 7, 14 or 30 days, with daily alerts to you and your contacts, so a thief can&#39;t do the same quietly (<a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a>).</li>
+</ul>
+<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-a-thief-open-my-wallet-app-without-my-passcode">Can a thief open my wallet app without my passcode?</h3>
+<p>Usually not on a modern phone with a strong passcode and the wallet&#39;s own lock. The risk rises sharply if they saw your passcode or took the phone while it was unlocked.</p>
+<h3 id="should-i-erase-my-phone-remotely">Should I erase my phone remotely?</h3>
+<p>Once your wallet backup and accounts are secure, yes, if you don&#39;t expect to get the phone back. Erase it earlier if you have no backup of anything sensitive on it and the thief may have your passcode.</p>
+<h3 id="will-my-coins-be-lost-if-i-never-get-the-phone-back">Will my coins be lost if I never get the phone back?</h3>
+<p>Not if you have your seed phrase or wallet backup. Restore it on a new device and move the coins to a fresh wallet. Without a backup, a single-key phone wallet&#39;s coins are out of reach.</p>
+<h3 id="do-i-need-to-tell-the-police">Do I need to tell the police?</h3>
+<p>Yes. Report the theft, give the phone&#39;s IMEI from your carrier or the box, and note any crypto at risk. It rarely brings coins back, but it helps with insurance and with patterns the police track.</p>
+<h3 id="how-quickly-can-a-thief-drain-a-phone-wallet">How quickly can a thief drain a phone wallet?</h3>
+<p>With the phone and the passcode, in minutes. That&#39;s why the first hour matters, and why limits and multiple keys are worth having before it happens.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Reproducible Builds: Checking the App Matches the Code</title>
       <link>https://trikey.app/blog/reproducible-builds-wallets</link>
