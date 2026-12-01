@@ -34,6 +34,9 @@ describe('what-could-break.mjs', () => {
       'High: changes the guardian spending limit check.',
       'none, only site/blog changes',
       '- LOW — a test helper only',
+      // As the scheduled blog and SEO PRs write it: the areas first, then the level.
+      "- Funds, keys, signing, recovery, the guardian's limits: **none**. Only a Markdown post under site/blog/drafts/.",
+      'Funds, keys and signing: low, the send screen only re-words its warning.',
     ]) {
       expect(check(filled(line)), line).toMatchObject({ ok: true });
     }
@@ -54,7 +57,7 @@ describe('what-could-break.mjs', () => {
   });
 
   it('fails a level with no reason, or no level', () => {
-    for (const line of ['None', '**High**', 'Low:', 'Nothing much.', 'Nonetheless fine', 'maybe']) {
+    for (const line of ['None', '**High**', 'Low:', '- **none**.', 'Nothing much.', 'Nonetheless fine', 'maybe', 'Lowered risk, highly unlikely']) {
       expect(check(filled(line)), line).toMatchObject({ ok: false });
     }
   });
