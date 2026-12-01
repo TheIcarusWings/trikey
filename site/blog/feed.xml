@@ -7,7 +7,546 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Lost Your Phone? The First Hour for Your Bitcoin</title>
+      <link>https://trikey.app/blog/lost-phone-first-hour</link>
+      <guid isPermaLink="true">https://trikey.app/blog/lost-phone-first-hour</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Phone lost or stolen with a bitcoin wallet on it? The first hour, in order: lock it, protect your accounts, secure the wallet, and avoid the scams.</description>
+      <category>phone stolen bitcoin wallet what to do</category>
+      <category>lost phone crypto wallet</category>
+      <category>stolen phone bitcoin</category>
+      <category>lost phone bitcoin recovery</category>
+      <category>mobile wallet security</category>
+      <content:encoded><![CDATA[<p>Your phone is gone: left in a taxi, lifted from a table, snatched from your hand. If a bitcoin wallet was on it, the next hour matters more than the next week. Most of the damage from a stolen phone happens fast, because a thief who has your phone and your passcode can move quickly. This post is a checklist for that first hour, in the order that protects the most. It assumes nothing about which wallet you use. A section near the end covers how a multisig setup changes the picture.</p>
+<h2 id="first-take-a-breath-and-work-out-what-you-re-facing">First, take a breath and work out what you&#39;re facing</h2>
+<p>Three questions decide how urgent this is:</p>
+<ol>
+<li><strong>Was the phone locked, and did the thief see your passcode?</strong> A phone stolen while unlocked, or by someone who watched you type your code, is the dangerous case. A locked phone with a strong passcode buys you time.</li>
+<li><strong>What could the phone spend?</strong> A mobile wallet&#39;s coins, exchange apps that are logged in, and any account that sends codes by text message to that number.</li>
+<li><strong>Do you have your seed phrase or wallet backup somewhere else?</strong> If yes, you can move your coins away from the phone&#39;s keys. If no, the phone may be the only copy.</li>
+</ol>
+<p>Answer those in your head and start the list.</p>
+<h2 id="minutes-0-to-10-lock-the-phone-down">Minutes 0 to 10: lock the phone down</h2>
+<ul>
+<li><strong>Find a second device.</strong> A laptop, a friend&#39;s phone, a computer at the nearest shop. Everything below needs one.</li>
+<li><strong>Mark the phone as lost.</strong> Use Apple&#39;s Find My (iCloud) or Google&#39;s Find Hub (android.com/find) to lock it, show a message, and see where it is. On Android, Google&#39;s <a href="https://support.google.com/android/answer/15146908" rel="noopener">theft protection page</a> also describes a Remote Lock you can use at android.com/lock with just your phone number (checked November 2026).</li>
+<li><strong>Don&#39;t chase it.</strong> If the location shows somewhere unfamiliar, tell the police, don&#39;t go yourself. No amount of bitcoin is worth a confrontation.</li>
+<li><strong>Erase later, not now.</strong> Remote erase stops you tracking the phone, and you may need the phone&#39;s location for the police. If you&#39;re sure the phone is gone and your wallet backup is safe, erasing is fine, but decide that after the next steps.</li>
+</ul>
+<h2 id="minutes-10-to-30-protect-what-the-phone-number-and-accounts-can-reach">Minutes 10 to 30: protect what the phone number and accounts can reach</h2>
+<ul>
+<li><strong>Change your Apple ID or Google password</strong>, and sign out the lost phone from your account&#39;s device list. That stops it being used to reset other things.</li>
+<li><strong>Call your mobile carrier</strong> to suspend the SIM, so texts with login codes stop arriving on the lost phone. Ask for a SIM lock or port-out PIN while you&#39;re on the line. Your number receives login codes, which is what makes it valuable to a thief.</li>
+<li><strong>Secure your email,</strong> since email resets almost everything: change the password, sign out other sessions, check the recovery options.</li>
+<li><strong>Exchanges and custodial apps:</strong> log in from the other device, change the password, revoke the lost phone&#39;s session, and freeze withdrawals if the service lets you. Many have an emergency &quot;disable account&quot; option.</li>
+</ul>
+<h2 id="minutes-30-to-60-secure-the-wallet-itself">Minutes 30 to 60: secure the wallet itself</h2>
+<p>What you do here depends on how your wallet is set up.</p>
+<p><strong>A single-key wallet on the phone, with your seed phrase written down elsewhere:</strong> assume the thief may get into it eventually. On a device you trust, set up a <strong>new</strong> wallet with a <strong>new</strong> seed, then restore the old seed only long enough to move everything to the new wallet. Do it now, not tomorrow. Never restore your seed into an unfamiliar app or website to &quot;check&quot; the balance. <a href="https://trikey.app/blog/seed-phrase-storage">Storing a seed phrase</a> covers keeping the new one safe.</p>
+<p><strong>A single-key wallet with no backup:</strong> the phone is the only copy of the keys. If the phone has a strong passcode and the wallet its own PIN or biometric lock, the coins may be safe from the thief, but they&#39;re also out of your reach until the phone comes back. Keep tracking it, report it, and next time write the seed down.</p>
+<p><strong>Coins on a hardware wallet that the phone only watched:</strong> the keys aren&#39;t on the phone, so the thief can&#39;t spend them. Still treat the phone&#39;s companion app as exposed: it reveals your balance and addresses. That&#39;s a privacy loss, not a theft.</p>
+<p><strong>A multisig wallet with a key on the phone:</strong> the phone holds one key of several. Use your other keys to move the coins to a new wallet with a fresh key in the phone&#39;s place. The section below covers how that works in one design.</p>
+<h2 id="the-scams-that-follow-a-lost-phone">The scams that follow a lost phone</h2>
+<p>People who&#39;ve just lost a phone get targeted:</p>
+<ul>
+<li><strong>Fake &quot;Find My&quot; or Apple messages</strong> with a link: &quot;Your iPhone has been found, sign in to see its location.&quot; It&#39;s a phishing page to get your Apple ID password so the thief can unlock the phone. Treat any message that asks you to sign in through a link as phishing, and open Find My yourself instead.</li>
+<li><strong>Fake support</strong> offering to help recover the wallet. Nobody needs your seed phrase to help you.</li>
+<li><strong>&quot;Recovery services&quot;</strong> for stolen crypto. <a href="https://trikey.app/blog/seed-phrase-phishing">Seed phrase phishing</a> covers both scripts.</li>
+</ul>
+<h2 id="before-it-happens-again">Before it happens again</h2>
+<ul>
+<li><strong>Turn on your phone&#39;s theft protections.</strong> On iPhone, Apple&#39;s <a href="https://support.apple.com/120340" rel="noopener">Stolen Device Protection</a> requires Face ID or Touch ID for sensitive changes away from familiar places, with a one-hour security delay for the most critical ones. On Android, Theft Detection Lock and Offline Device Lock lock the screen if the phone is snatched or disconnected (checked November 2026).</li>
+<li><strong>Use a long passcode,</strong> and shield it in public. Shoulder-surfing the passcode before stealing the phone is a common pattern.</li>
+<li><strong>Keep your seed phrase off the phone,</strong> and don&#39;t keep large amounts in a phone-only wallet.</li>
+<li><strong>Don&#39;t receive login codes by SMS</strong> where you can avoid it.</li>
+<li><strong>Rehearse.</strong> Know where your backup is, and that you can restore it on another device.</li>
+</ul>
+<p><a href="https://trikey.app/blog/lost-hardware-wallet-phone-or-seed-phrase">Lost your hardware wallet, phone or seed phrase?</a> covers each loss case by case.</p>
+<h2 id="how-trikey-handles-a-lost-or-stolen-phone">How Trikey handles a lost or stolen phone</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. The phone holds one key of three, so losing it is designed to be survivable (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>):</p>
+<ul>
+<li><strong>A thief with the phone can spend at most your daily limit.</strong> The guardian co-signs phone payments only up to the limit you set, and raising it needs the hardware wallet. If you turned the limit off, that protection is gone, and the design says so.</li>
+<li><strong>You can lock the guardian.</strong> From its web page on your home network, a lock stops all co-signing, so even the daily limit is out of reach. If you allowed it, an alert contact can lock it for you by sending it the word <code>LOCK</code> (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>).</li>
+<li><strong>A new phone with your backup is immediate.</strong> Restore the phone key from your encrypted backup file and recovery code. There&#39;s no waiting (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows" rel="noopener">recovery flows</a>).</li>
+<li><strong>A new phone without a backup takes the waiting period.</strong> Your hardware wallet and the guardian move everything to a new wallet after a delay of 7, 14 or 30 days, with daily alerts to you and your contacts, so a thief can&#39;t do the same quietly (<a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a>).</li>
+</ul>
+<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-a-thief-open-my-wallet-app-without-my-passcode">Can a thief open my wallet app without my passcode?</h3>
+<p>Usually not on a modern phone with a strong passcode and the wallet&#39;s own lock. The risk rises sharply if they saw your passcode or took the phone while it was unlocked.</p>
+<h3 id="should-i-erase-my-phone-remotely">Should I erase my phone remotely?</h3>
+<p>Once your wallet backup and accounts are secure, yes, if you don&#39;t expect to get the phone back. Erase it earlier if you have no backup of anything sensitive on it and the thief may have your passcode.</p>
+<h3 id="will-my-coins-be-lost-if-i-never-get-the-phone-back">Will my coins be lost if I never get the phone back?</h3>
+<p>Not if you have your seed phrase or wallet backup. Restore it on a new device and move the coins to a fresh wallet. Without a backup, a single-key phone wallet&#39;s coins are out of reach.</p>
+<h3 id="do-i-need-to-tell-the-police">Do I need to tell the police?</h3>
+<p>Yes. Report the theft, give the phone&#39;s IMEI from your carrier or the box, and note any crypto at risk. It rarely brings coins back, but it helps with insurance and with patterns the police track.</p>
+<h3 id="how-quickly-can-a-thief-drain-a-phone-wallet">How quickly can a thief drain a phone wallet?</h3>
+<p>With the phone and the passcode, in minutes. That&#39;s why the first hour matters, and why limits and multiple keys are worth having before it happens.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Reproducible Builds: Checking the App Matches the Code</title>
+      <link>https://trikey.app/blog/reproducible-builds-wallets</link>
+      <guid isPermaLink="true">https://trikey.app/blog/reproducible-builds-wallets</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>What a reproducible build is, why it matters for a bitcoin wallet, what it proves and doesn&apos;t, and how to check a release yourself or trust someone who did.</description>
+      <category>reproducible builds bitcoin wallet</category>
+      <category>reproducible builds</category>
+      <category>verify wallet app</category>
+      <category>open source wallet</category>
+      <category>supply chain security</category>
+      <content:encoded><![CDATA[<p>&quot;Open source&quot; is one of the first things people look for in a bitcoin wallet. Anyone can read the code, so anyone can check it doesn&#39;t steal your coins. But you don&#39;t install the code. You install an app, a file someone built from the code on a computer you&#39;ve never seen. How do you know the app was built from the code you can read, and not from a slightly different version that sends your seed somewhere? That&#39;s the question reproducible builds answer. This post explains what they are, what they prove and what they don&#39;t, and how you can use them, even without building anything yourself.</p>
+<h2 id="the-gap-between-code-and-app">The gap between code and app</h2>
+<p>Building an app turns source code (text people can read) into a binary (the file your phone or computer runs). Binaries are very hard to read. So the chain of trust has a weak link in the middle:</p>
+<ol>
+<li><strong>The code</strong> is public and can be reviewed.</li>
+<li><strong>The build</strong> happens on the developer&#39;s machine or a build server.</li>
+<li><strong>The app</strong> is what you download.</li>
+</ol>
+<p>If step 2 is compromised, because the developer&#39;s machine has malware, the build server is hacked or a dependency is swapped, the app can differ from the code while the code still looks perfectly clean. Code review alone can&#39;t catch that.</p>
+<h2 id="what-reproducible-means">What &quot;reproducible&quot; means</h2>
+<p>The <a href="https://reproducible-builds.org/docs/definition/" rel="noopener">Reproducible Builds project</a> defines it this way: a build is reproducible if, given the same source code, build environment and build instructions, anyone can recreate bit-by-bit identical copies of the specified artifacts (checked November 2026).</p>
+<p>In practice, you take the published source at the released version, follow the project&#39;s instructions, and get a file whose fingerprint (a SHA-256 hash) matches the one the developer published. If it matches, the app you downloaded was built from that code, byte for byte. If it doesn&#39;t, something is different, and the project should be able to explain why.</p>
+<p>This is harder than it sounds. Builds tend to pick up timestamps, file orders, paths, machine names and tool versions, so two honest builds of the same code often differ. Projects that care about reproducibility pin every tool version, fix timestamps to the commit&#39;s date, and remove anything machine-specific.</p>
+<h2 id="what-it-proves-and-what-it-doesn-t">What it proves, and what it doesn&#39;t</h2>
+<p><strong>It proves</strong> that the binary corresponds to a specific version of the source code. A compromised build server, or a developer who quietly ships something different, would be caught by anyone who rebuilds.</p>
+<p><strong>It doesn&#39;t prove:</strong></p>
+<ul>
+<li><strong>That the code is safe.</strong> A reproducible build of malicious code is reproducibly malicious. Someone still has to review the code.</li>
+<li><strong>That the build tools are honest.</strong> If the compiler itself is compromised, every build reproduces the same compromise. Some projects go further: Bitcoin Core builds its releases with Guix, so that the toolchain itself can be audited and reproduced instead of trusted as a binary download (<a href="https://github.com/bitcoin/bitcoin/blob/master/contrib/guix/README.md" rel="noopener">Bitcoin Core&#39;s Guix README</a>, checked November 2026).</li>
+<li><strong>That you got the published file.</strong> You still need to check that what you installed is the release that was reproduced. For Android apps, that&#39;s the signing certificate. <a href="https://trikey.app/blog/fake-wallet-apps-apk-signature">Fake wallet apps</a> covers how to check it.</li>
+</ul>
+<p>And one practical caveat: <strong>signed mobile apps can&#39;t match byte for byte.</strong> The developer&#39;s release signature is part of the file, and you don&#39;t have their key. So for Android, &quot;reproducible&quot; means every byte matches except the signature, and the published app&#39;s signature is valid and the developer&#39;s.</p>
+<h2 id="how-to-use-reproducible-builds-without-building">How to use reproducible builds without building</h2>
+<p>Most people won&#39;t rebuild a wallet themselves, and that&#39;s fine. Reproducibility works because <strong>anyone can</strong> check, so a cheat risks being caught by whoever does.</p>
+<ul>
+<li><strong>Look for a published verification method.</strong> A project that takes this seriously documents exactly how to rebuild and compare, including tool versions.</li>
+<li><strong>Look for independent checks.</strong> <a href="https://walletscrutiny.com/" rel="noopener">WalletScrutiny</a> is an independent project that tries to rebuild wallet apps from source and publishes whether each one is reproducible.</li>
+<li><strong>Check the release is signed.</strong> A signature from the developer&#39;s key, published outside the code host, shows a release came from them and not from a hijacked account or build pipeline.</li>
+<li><strong>Prefer wallets where the keys are on a hardware device,</strong> especially for larger amounts. Then a bad phone app can propose a bad transaction, but the device shows you what you&#39;re signing.</li>
+</ul>
+<h2 id="if-you-want-to-check-one-yourself">If you want to check one yourself</h2>
+<p>The general shape is the same for most projects:</p>
+<ol>
+<li><strong>Get the exact source</strong> of the release, usually by its git tag, and note the commit.</li>
+<li><strong>Read the build recipe</strong>, often a Dockerfile or a CI workflow, so you know what you&#39;re running.</li>
+<li><strong>Build it</strong> with the pinned tool versions the project documents. Containers make this much easier.</li>
+<li><strong>Compare fingerprints:</strong> hash your build and the published file, or compare file by file for signed apps.</li>
+<li><strong>If they differ, ask.</strong> A good project treats a mismatch as a bug and explains it.</li>
+</ol>
+<p>Expect it to take from a few minutes to an hour or so, and a fair amount of disk space.</p>
+<h2 id="how-trikey-does-it">How Trikey does it</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. Two of those keys are made by software Trikey ships, so its releases are built to be checked:</p>
+<ul>
+<li><strong>The guardian image is reproducible.</strong> Building a release tag gives the same Docker image, byte for byte, as the one published. A release&#39;s image is only shipped once two more clean builds of the tag in CI gave exactly the same digest (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>). The steps to check it yourself take about fifteen minutes (<a href="https://github.com/TheIcarusWings/trikey/blob/main/packaging/VERIFY.md" rel="noopener">verify a release</a>).</li>
+<li><strong>The Android APKs can be rebuilt and compared,</strong> from the first release after 0.1.27-alpha: every byte matches except the signature, and the published APK&#39;s signature is valid and the release key&#39;s (<a href="https://github.com/TheIcarusWings/trikey/blob/main/packaging/VERIFY.md#rebuild-the-android-apk" rel="noopener">verify a release</a>).</li>
+<li><strong>Releases are signed outside GitHub.</strong> Each release has a list of its files&#39; SHA-256, signed with Trikey&#39;s publisher key from the owner&#39;s own signer, and the release isn&#39;t published without it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>).</li>
+<li><strong>And the hardware wallet is still the check of last resort.</strong> Larger payments and any loosening of the rules need key 1, which shows what it signs on its own screen. <a href="https://trikey.app/blog/2-of-3-multisig-explained">2-of-3 multisig explained</a> covers why.</li>
+</ul>
+<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Reproducible builds show the app matches the code, not that the code is right. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-an-open-source-wallet-safe-if-its-builds-aren-t-reproducible">Is an open-source wallet safe if its builds aren&#39;t reproducible?</h3>
+<p>Not necessarily unsafe, but you&#39;re trusting the developer&#39;s build machine as well as the code. Reproducible builds remove that extra trust.</p>
+<h3 id="does-a-reproducible-build-mean-the-wallet-has-been-audited">Does a reproducible build mean the wallet has been audited?</h3>
+<p>No. It means the app matches the code. An audit is a separate review of whether the code is correct and safe.</p>
+<h3 id="why-can-t-my-rebuild-of-an-android-app-match-exactly">Why can&#39;t my rebuild of an Android app match exactly?</h3>
+<p>Because the published app contains the developer&#39;s signature, made with a key only they hold. Comparisons skip the signature and check that it&#39;s valid.</p>
+<h3 id="do-i-need-to-rebuild-every-update">Do I need to rebuild every update?</h3>
+<p>No. The value comes from the fact that anyone can, and from independent projects that do it routinely. If you hold a lot, checking now and then, or following an independent verifier, is worthwhile.</p>
+<h3 id="what-about-iphone-apps">What about iPhone apps?</h3>
+<p>Apple re-signs and encrypts App Store apps, so comparing a rebuild to the store version is much harder. Building from source yourself, or using a hardware wallet for the keys that matter, are the practical options.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>SIM Swaps: Why a Text Message Can&apos;t Protect Bitcoin</title>
+      <link>https://trikey.app/blog/sim-swap-bitcoin</link>
+      <guid isPermaLink="true">https://trikey.app/blog/sim-swap-bitcoin</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>How a SIM swap works, why SMS codes can&apos;t protect bitcoin, what the FBI recommends, and how to set up accounts and wallets so a lost number costs nothing.</description>
+      <category>sim swap bitcoin</category>
+      <category>sim swap attack</category>
+      <category>sms two factor authentication</category>
+      <category>crypto exchange security</category>
+      <category>self-custody</category>
+      <content:encoded><![CDATA[<p>One morning your phone shows &quot;No service&quot;. You restart it and nothing changes. Meanwhile, someone else&#39;s phone has your phone number. They&#39;re resetting your email password with the code texted to &quot;you&quot;, and then your exchange account, and then withdrawing. This is a <strong>SIM swap</strong>, and it has emptied a lot of crypto accounts without anyone touching a seed phrase or a wallet. This post explains how it works, why a text message is the weak point, and how to set things up so losing your number is an annoyance, not a disaster.</p>
+<h2 id="what-a-sim-swap-is">What a SIM swap is</h2>
+<p>Your phone number belongs to your mobile carrier&#39;s records, not to the SIM card in your pocket. A <strong>SIM swap</strong> happens when an attacker convinces your carrier to move your number to a SIM card they control. They might call support pretending to be you, use personal details found online, bribe an employee, or use a carrier&#39;s online account that they&#39;ve broken into. A <strong>port-out</strong> attack is the cousin of this: moving your number to a different carrier altogether.</p>
+<p>Once it works, every call and text meant for you goes to them. Your phone just loses service.</p>
+<h2 id="why-it-works-so-well-against-crypto">Why it works so well against crypto</h2>
+<p>The number itself isn&#39;t the prize. It&#39;s what the number unlocks:</p>
+<ul>
+<li><strong>SMS login codes.</strong> Many accounts still send one-time codes by text message as a second factor.</li>
+<li><strong>Password resets.</strong> &quot;Forgot your password? We&#39;ll text you a code&quot; lets the attacker take over email first, then everything that resets through that email.</li>
+<li><strong>Account recovery.</strong> Support teams often treat &quot;can receive a text to the number on file&quot; as proof of identity.</li>
+</ul>
+<p>The FBI warned about this in a 2022 public service announcement: its complaint center logged 1,611 SIM-swapping complaints in 2021 with losses of more than $68 million, many aimed at cryptocurrency (<a href="https://www.ic3.gov/PSA/2022/PSA220208" rel="noopener">FBI IC3, PSA220208</a>, checked November 2026). Crypto is attractive because, once moved, it can&#39;t be clawed back.</p>
+<h2 id="what-a-sim-swap-can-and-can-t-reach">What a SIM swap can and can&#39;t reach</h2>
+<p><strong>It can reach</strong> anything that trusts your phone number:</p>
+<ul>
+<li>exchange and custodial accounts with SMS codes or SMS-based recovery;</li>
+<li>your email, if it resets by text, and from there anything that resets by email;</li>
+<li>&quot;custodial wallets&quot; that are really accounts on a company&#39;s server.</li>
+</ul>
+<p><strong>It can&#39;t reach</strong>:</p>
+<ul>
+<li><strong>a self-custody wallet&#39;s keys.</strong> A seed phrase on paper or a hardware wallet doesn&#39;t care about your phone number. The attacker would need the device or the words, not your number.</li>
+<li><strong>accounts protected by an authenticator app or a security key</strong> rather than SMS, as long as their recovery doesn&#39;t fall back to SMS either.</li>
+</ul>
+<p>This is the main lesson. <strong>Coins in self-custody aren&#39;t exposed to a SIM swap at all.</strong> Coins on an exchange depend on how that exchange lets people in.</p>
+<h2 id="protecting-your-number">Protecting your number</h2>
+<p>None of these make a swap impossible. Together they make it much harder.</p>
+<ol>
+<li><strong>Add a port-out PIN or SIM lock</strong> with your carrier. Most carriers offer an extra PIN or a &quot;number lock&quot; that must be given before the number moves. Ask for it by name.</li>
+<li><strong>Don&#39;t give account details to callers.</strong> The FBI&#39;s advice is simple: if someone calls about your mobile account, hang up and call the carrier&#39;s own number.</li>
+<li><strong>Use a phone number you don&#39;t share</strong> for account recovery, if your carrier and accounts allow it, and keep your main number off public profiles.</li>
+<li><strong>Don&#39;t advertise holdings.</strong> The FBI also advises against posting about cryptocurrency ownership on social media and forums. It tells attackers who&#39;s worth the effort.</li>
+<li><strong>Watch for &quot;No service&quot;.</strong> An unexplained loss of signal, especially with a &quot;your SIM was changed&quot; text just before, is the classic sign. Call your carrier from another phone immediately.</li>
+</ol>
+<p>Rules are tightening too. In the US, the FCC adopted rules in November 2023 requiring wireless carriers to use secure ways of authenticating customers before a SIM change or port-out, and to notify customers when one is requested (<a href="https://www.federalregister.gov/documents/2023/12/08/2023-26338/protecting-consumers-from-sim-swap-and-port-out-fraud" rel="noopener">Federal Register, &quot;Protecting Consumers from SIM-Swap and Port-Out Fraud&quot;</a>, checked November 2026). Check what your own carrier offers rather than assuming it&#39;s on.</p>
+<h2 id="protecting-your-accounts">Protecting your accounts</h2>
+<ul>
+<li><strong>Replace SMS codes with an authenticator app or a hardware security key</strong> on every account that matters, email first. Security keys are the strongest option: they can&#39;t be phished or swapped.</li>
+<li><strong>Remove the phone number as a recovery option</strong> where the service lets you. A strong second factor doesn&#39;t help if &quot;lost access? we&#39;ll text you&quot; is still on.</li>
+<li><strong>Turn on withdrawal allow-lists</strong> on exchanges, so coins can only go to addresses you&#39;ve approved in advance, ideally with a waiting period for new ones.</li>
+<li><strong>Keep only what you&#39;re trading on an exchange.</strong> Everything else belongs in a wallet whose keys you hold.</li>
+</ul>
+<h2 id="if-it-happens-to-you">If it happens to you</h2>
+<ol>
+<li><strong>Call your carrier from another phone</strong> and get the number back. Ask them to note the fraud and add a port-out PIN.</li>
+<li><strong>Secure your email first,</strong> since it unlocks everything else: change the password, sign out other sessions, check the recovery options and forwarding rules.</li>
+<li><strong>Check every financial and crypto account</strong> for logins, changed settings and withdrawals, and change their passwords.</li>
+<li><strong>Report it</strong> to the police and, in the US, to the FBI&#39;s IC3. The FBI notes that once crypto transfers start, the assets are very hard to recover, so speed matters.</li>
+<li><strong>Expect follow-up scams.</strong> People who&#39;ve just been robbed are prime targets for fake &quot;recovery services&quot;. <a href="https://trikey.app/blog/seed-phrase-phishing">Seed phrase phishing</a> covers that script.</li>
+</ol>
+<h2 id="how-trikey-avoids-the-phone-number-entirely">How Trikey avoids the phone number entirely</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. Nothing in it depends on a phone number:</p>
+<ul>
+<li><strong>No accounts and no SMS.</strong> There&#39;s no Trikey company and no login to recover. The phone talks to your own guardian over encrypted nostr messages: outbound-only connections with no accounts (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>).</li>
+<li><strong>The phone key lives in the phone, not the number.</strong> Key 2 is encrypted with a key from the phone&#39;s secure chip and unlocked with biometrics. A SIM swap moves your number, not that key (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>).</li>
+<li><strong>Recovery doesn&#39;t trust a text.</strong> Replacing a lost phone means the hardware wallet and the guardian together, after a waiting period with alerts, or restoring from your encrypted backup with its recovery code (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows" rel="noopener">recovery flows</a>). <a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a> explains the waiting period.</li>
+<li><strong>Alerts go to channels you choose:</strong> nostr messages, email through your own account, ntfy, a webhook or Telegram. None of them is SMS. A Telegram account is tied to a phone number, though, so if you use it for alerts, turn on Telegram&#39;s own two-step password as well (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#alerts-beyond-nostr-email-ntfy-webhook-telegram" rel="noopener">alerts beyond nostr</a>).</li>
+</ul>
+<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-a-sim-swap-steal-bitcoin-from-a-hardware-wallet">Can a SIM swap steal bitcoin from a hardware wallet?</h3>
+<p>No. The keys are on the device and in your seed backup, neither of which depends on your phone number. A SIM swap is a risk to accounts that trust your number, such as exchanges and email.</p>
+<h3 id="is-sms-two-factor-authentication-better-than-nothing">Is SMS two-factor authentication better than nothing?</h3>
+<p>Yes, against password guessing. But against a targeted attacker it&#39;s the weak point, because the code goes to whoever holds your number. Use an authenticator app or a security key instead.</p>
+<h3 id="how-do-i-know-if-i-ve-been-sim-swapped">How do I know if I&#39;ve been SIM swapped?</h3>
+<p>Your phone suddenly shows no service, often after a text about a SIM change, and you start getting password-reset emails you didn&#39;t ask for. Call your carrier from another phone straight away.</p>
+<h3 id="does-an-esim-prevent-sim-swaps">Does an eSIM prevent SIM swaps?</h3>
+<p>Not by itself. The attack targets your carrier&#39;s records, not the physical card, so an eSIM can be moved too. A port-out PIN or SIM lock is what helps.</p>
+<h3 id="should-i-keep-my-crypto-on-an-exchange-with-sms-security">Should I keep my crypto on an exchange with SMS security?</h3>
+<p>Keep only what you&#39;re actively trading there, protected by an authenticator app or a security key. Move the rest to a wallet whose keys you hold.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Fake Wallet Apps: How to Check an Android App Is Real</title>
+      <link>https://trikey.app/blog/fake-wallet-apps-apk-signature</link>
+      <guid isPermaLink="true">https://trikey.app/blog/fake-wallet-apps-apk-signature</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Fake bitcoin wallet apps steal seed phrases. How to check an Android wallet app is real: where to get it, and how to verify its signing certificate.</description>
+      <category>fake bitcoin wallet app</category>
+      <category>fake crypto wallet app</category>
+      <category>verify apk signature</category>
+      <category>android app signing certificate</category>
+      <category>apksigner</category>
+      <content:encoded><![CDATA[<p>A fake wallet app doesn&#39;t need to hack anything. It just looks like the real one, waits for you to type in your seed phrase &quot;to restore your wallet&quot;, and sends it to its owner. Fakes turn up in official app stores, in search ads and as links on social media. The good news is that Android gives you a solid way to tell a real app from a copy: every app is signed with its developer&#39;s key, and that signature can&#39;t be faked. This post explains where fakes come from, how app signing works, and how to check an app before you trust it with your bitcoin.</p>
+<h2 id="where-fake-wallet-apps-come-from">Where fake wallet apps come from</h2>
+<ul>
+<li><strong>Official app stores.</strong> Store review catches a lot, not everything. In 2025, researchers at Cyble reported around 20 fake crypto wallet and exchange apps on Google Play that asked users for their 12-word phrase. Some were uploaded through developer accounts that had been taken over (<a href="https://hackread.com/malicious-apps-google-play-users-for-seed-phrases/" rel="noopener">Hackread&#39;s report</a>, checked November 2026).</li>
+<li><strong>Search ads and look-alike sites.</strong> Searching for a wallet&#39;s name can put an ad for a copy above the real site, with a download button for a modified app.</li>
+<li><strong>Links in messages.</strong> &quot;Download the new version&quot; from a fake support account, or a link in a group chat.</li>
+<li><strong>Modified apps.</strong> A real wallet, rebuilt with a few lines changed to send your seed somewhere. It looks and works exactly like the original.</li>
+</ul>
+<p>That last kind is why looks, reviews and download counts prove nothing. A copy can look identical. What a copy can&#39;t do is carry the real developer&#39;s signature.</p>
+<h2 id="how-android-app-signing-works">How Android app signing works</h2>
+<p>Every Android app (an APK file) is signed by its developer with a private key that only they hold. The signature covers the app&#39;s contents. The matching <strong>signing certificate</strong>, which is public, travels inside the APK.</p>
+<p>Two rules make this useful:</p>
+<ol>
+<li><strong>A changed app needs a new signature.</strong> If someone modifies an APK, the original signature no longer matches. They must re-sign it with their own key, which gives a different certificate.</li>
+<li><strong>Android only installs updates signed with the same key.</strong> Once you&#39;ve installed the real app, Android refuses to update it with an APK signed by anyone else. Google&#39;s <a href="https://developer.android.com/studio/publish/app-signing" rel="noopener">app signing documentation</a> describes this rule (checked November 2026).</li>
+</ol>
+<p>So an app&#39;s identity is really two things: its <strong>package name</strong> (such as <code>com.example.wallet</code>) and its <strong>signing certificate</strong>, usually shown as a SHA-256 fingerprint, a 64-character code. The package name can be copied; the certificate can&#39;t.</p>
+<p>The second rule protects you only after the first install. The first install is where you need to check.</p>
+<h2 id="before-you-install">Before you install</h2>
+<ul>
+<li><strong>Start from the developer&#39;s own website,</strong> typed in or bookmarked, not from a search ad or a link someone sent you. Follow its link to the app store listing or its download page.</li>
+<li><strong>Check the developer name</strong> on the store listing against the one the website names.</li>
+<li><strong>Be wary of a listing that&#39;s very new</strong> for a wallet that has existed for years, or that has very few reviews.</li>
+<li><strong>Find the published certificate fingerprint.</strong> Serious open-source wallets publish their signing certificate&#39;s SHA-256, often on their website or in their repository. That&#39;s what you&#39;ll compare against.</li>
+</ul>
+<h2 id="checking-the-certificate-on-your-phone">Checking the certificate on your phone</h2>
+<p>You don&#39;t need a computer for this.</p>
+<ul>
+<li><strong>AppVerifier</strong> is an open-source Android app that shows the signing certificate of any installed app and compares it with a value you paste in (<a href="https://github.com/soupslurpr/AppVerifier" rel="noopener">AppVerifier on GitHub</a>). Install your wallet, but don&#39;t open it or enter anything yet. Open AppVerifier, find the wallet, and compare its fingerprint with the one the developer published.</li>
+<li><strong>Obtainium</strong>, an open-source app that installs and updates apps straight from their releases, can be told the expected certificate fingerprint for an app. It then refuses to install an APK signed by anything else.</li>
+<li><strong>Some stores show it too.</strong> Store pages for open-source apps sometimes list the signing certificate. Use it as a second source, alongside the developer&#39;s site.</li>
+</ul>
+<p>If the fingerprint doesn&#39;t match, uninstall the app straight away and don&#39;t enter anything into it.</p>
+<h2 id="checking-the-certificate-on-a-computer">Checking the certificate on a computer</h2>
+<p>If you downloaded an APK file, Android&#39;s own SDK tools can show who signed it. Google documents <code>apksigner</code> as the tool for this (<a href="https://developer.android.com/tools/apksigner" rel="noopener">apksigner documentation</a>, checked November 2026):</p>
+<pre><code>apksigner verify --print-certs wallet.apk
+</code></pre>
+<p>Look for the line <code>Signer #1 certificate SHA-256 digest:</code> and compare it with the developer&#39;s published fingerprint, all 64 characters.</p>
+<h2 id="red-flags-inside-an-app">Red flags inside an app</h2>
+<p>Even an app that passed the checks above should never:</p>
+<ul>
+<li><strong>ask for your seed phrase as soon as it opens,</strong> when you didn&#39;t choose to restore a wallet;</li>
+<li><strong>ask you to &quot;verify&quot; or &quot;sync&quot; your wallet by typing your words;</strong></li>
+<li><strong>show your seed on screen when you didn&#39;t ask,</strong> or offer to &quot;back it up to our servers&quot;;</li>
+<li><strong>push you to install another app</strong> or an &quot;update&quot; from a link.</li>
+</ul>
+<p>Any of these is a reason to stop. <a href="https://trikey.app/blog/seed-phrase-phishing">Seed phrase phishing</a> covers the scripts fake apps and fake support use.</p>
+<h2 id="if-you-ve-already-typed-your-seed-into-a-fake-app">If you&#39;ve already typed your seed into a fake app</h2>
+<p>Assume it&#39;s stolen. On a device you trust, set up a new wallet with a new seed and move everything that&#39;s left, straight away. Then uninstall the fake app and report it to the store. Never reuse the old words. A hardware wallet helps here: its keys never touch your phone, so a fake phone app can&#39;t take them unless you type the words in. <a href="https://trikey.app/blog/lost-hardware-wallet-phone-or-seed-phrase">Lost your hardware wallet, phone or seed phrase?</a> covers what to do next for each case.</p>
+<h2 id="how-trikey-handles-it">How Trikey handles it</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. Its Android app isn&#39;t on Google Play yet. It&#39;s published as APK files with each release, and through Obtainium and Zapstore.</p>
+<ul>
+<li><strong>One published certificate.</strong> Every Trikey APK is signed with the same release key, and its certificate&#39;s SHA-256 is published on <a href="https://trikey.app/obtainium">the Obtainium page</a> and in the repository. You can paste it into Obtainium or AppVerifier. A release is only published once both APKs are confirmed to be signed by that certificate (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>).</li>
+<li><strong>Signed releases and rebuildable APKs.</strong> Each release carries a list of its files&#39; checksums, signed with Trikey&#39;s publisher key outside GitHub. The Android APKs can be rebuilt from source and compared (<a href="https://github.com/TheIcarusWings/trikey/blob/main/packaging/VERIFY.md" rel="noopener">verify a release</a>).</li>
+<li><strong>The app&#39;s own update check</strong> shows the release certificate built into the app, and warns when an APK would install as a different app, which Android can&#39;t catch on its own (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>).</li>
+<li><strong>One phished phone isn&#39;t everything.</strong> A fake app that steals the phone key gets one key of three. <a href="https://trikey.app/blog/single-sig-vs-multisig">Single-sig or multisig</a> explains why that matters.</li>
+</ul>
+<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-an-app-safe-just-because-it-s-on-google-play">Is an app safe just because it&#39;s on Google Play?</h3>
+<p>No. Store review lowers the risk, but fake wallet apps have repeatedly made it onto official stores. Check the developer and, for open-source wallets, the signing certificate.</p>
+<h3 id="what-is-an-apk-signing-certificate">What is an APK signing certificate?</h3>
+<p>The public half of the developer&#39;s signing key, stored inside the app. Its SHA-256 fingerprint identifies who signed the app. A modified or fake app has a different one.</p>
+<h3 id="can-someone-fake-the-signing-certificate">Can someone fake the signing certificate?</h3>
+<p>Not without the developer&#39;s private key. They can copy the app&#39;s name, icon and package name, but if they re-sign it, the fingerprint changes.</p>
+<h3 id="i-already-have-the-app-installed-is-it-real">I already have the app installed. Is it real?</h3>
+<p>Check it with AppVerifier against the developer&#39;s published fingerprint. If the first install was genuine, Android only accepts updates signed with the same key.</p>
+<h3 id="does-this-apply-to-iphone">Does this apply to iPhone?</h3>
+<p>iPhone apps are signed too, but iOS doesn&#39;t let you inspect the certificate the same way. Install only from links on the developer&#39;s own site, check the developer name on the App Store listing, and be wary of any app asking for your seed.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Seed Phrase Phishing: The Scripts Scammers Use</title>
+      <link>https://trikey.app/blog/seed-phrase-phishing</link>
+      <guid isPermaLink="true">https://trikey.app/blog/seed-phrase-phishing</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The seed phrase phishing scams that work: fake security letters, fake support, wallet validation sites and recovery services, how to spot them, and what to do.</description>
+      <category>seed phrase phishing scam</category>
+      <category>seed phrase scam</category>
+      <category>crypto phishing</category>
+      <category>fake wallet support</category>
+      <category>recovery scam</category>
+      <content:encoded><![CDATA[<p>Almost nobody loses bitcoin because someone cracked their seed phrase. People lose it because someone <strong>asked</strong> for the phrase, convincingly, at a moment when handing it over seemed reasonable. The asking follows a small number of scripts, used again and again with new logos and new excuses. Once you know the scripts, they&#39;re much easier to spot. This post walks through the common ones, the signs they share, and what to do if you&#39;ve already typed your words somewhere.</p>
+<h2 id="the-one-rule-that-defeats-all-of-them">The one rule that defeats all of them</h2>
+<p><strong>No legitimate company, support team, app, website or person will ever need your seed phrase.</strong> Not to fix a problem, not to verify your wallet, not to upgrade it, not to recover lost coins. The only place your seed phrase is ever typed is into your own wallet or device, when <strong>you</strong> decided to restore it, on a device you trust.</p>
+<p>Every script below is an attempt to make you forget that rule for a few minutes. Wallet makers say the same in their own warnings: Ledger&#39;s standard line is that it will never call, message or ask for your 24-word recovery phrase, as <a href="https://www.theblock.co/post/352479/ledger-confirms-physical-scam-letters-requesting-seed-phrase" rel="noopener">reported when fake Ledger letters circulated</a> in 2025.</p>
+<h2 id="script-1-a-security-update-is-required">Script 1: &quot;A security update is required&quot;</h2>
+<p>You receive an email, a text, an app notification or even a <strong>paper letter</strong> saying your wallet needs an urgent security update, a &quot;verification&quot; or a migration. It may use real logos, a real company address and a reference number. It tells you to scan a QR code or visit a page and enter your recovery phrase to complete the update.</p>
+<p>This isn&#39;t hypothetical. In 2025, Ledger users reported receiving printed letters that asked them to scan a QR code and enter their 24 words for a &quot;critical security update&quot;. Ledger confirmed it was a scam (<a href="https://www.theblock.co/post/352479/ledger-confirms-physical-scam-letters-requesting-seed-phrase" rel="noopener">The Block</a>, checked November 2026).</p>
+<p><strong>The tell:</strong> a real firmware or app update never asks for your seed. It arrives through the device&#39;s own app, and the device itself shows what&#39;s being installed.</p>
+<h2 id="script-2-fake-support">Script 2: Fake support</h2>
+<p>You post a question on social media or a forum: &quot;my transaction is stuck&quot;, &quot;my balance shows zero&quot;. Within minutes, a helpful &quot;support agent&quot; replies or messages you. Sometimes they reach out first after seeing your complaint. They&#39;re polite and patient. Eventually they need you to &quot;sync&quot;, &quot;validate&quot; or &quot;restore&quot; your wallet on a page they send, or to read them your words &quot;so we can check&quot;.</p>
+<p>A variation abuses real support systems. In 2025, attackers used Trezor&#39;s contact form to trigger genuine automated replies, then followed up with phishing emails that looked like part of a real support thread (<a href="https://cointelegraph.com/news/trezor-phishing-emails-days-after-support-portal-breach" rel="noopener">Cointelegraph</a>, checked November 2026).</p>
+<p><strong>The tell:</strong> real support never contacts you first through direct messages, and never asks for your seed. If you need help, start from the company&#39;s official website, which you type in yourself, not from a link someone sent you.</p>
+<h2 id="script-3-validate-your-wallet-and-fake-airdrops">Script 3: &quot;Validate your wallet&quot; and fake airdrops</h2>
+<p>A website offers something: a free airdrop, a wallet &quot;health check&quot;, unclaimed rewards, a tool to &quot;fix&quot; a stuck payment. To use it, you &quot;connect your wallet&quot; by typing your seed phrase into a box. The page may look exactly like a well-known wallet&#39;s site, often found through a search ad or a look-alike domain.</p>
+<p><strong>The tell:</strong> any web page that asks for your words is stealing them. Real web apps ask your wallet to sign something, and the wallet shows you what. They never ask for the phrase itself.</p>
+<h2 id="script-4-the-fake-app">Script 4: The fake app</h2>
+<p>You search an app store or the web for your wallet&#39;s app and install the first result. It looks right. When you open it, it asks you to &quot;restore&quot; your wallet with your seed phrase. The coins are gone within minutes.</p>
+<p><strong>The tell:</strong> you didn&#39;t need to restore anything, so why are you being asked? Install wallet apps only from links on the maker&#39;s own website, and check the developer&#39;s name in the store. Restoring a seed into a new app is something you choose to do, deliberately, not something an app prompts you into.</p>
+<h2 id="script-5-recovery-services">Script 5: Recovery services</h2>
+<p>You&#39;ve already been scammed, or you&#39;ve lost access to a wallet. Now someone offers to help: a &quot;blockchain investigator&quot;, a &quot;recovery firm&quot;, even someone claiming to be from a law enforcement agency. For a fee, and often for your seed phrase or remote access to your computer, they promise to get the coins back.</p>
+<p>This is one of the cruellest scripts, because it targets people who&#39;ve just lost money. The FBI&#39;s 2025 Internet Crime Report counted more than 10,000 complaints about crypto recovery scams in the US alone, with losses around $1.4 billion. Scammers posed as law firms, government officials and even the FBI&#39;s own complaint center (<a href="https://www.theblock.co/post/397134/fbi-says-crypto-related-fraud-losses-hit-record-11-4-billion-in-2025-with-seniors-bearing-the-brunt" rel="noopener">The Block&#39;s summary of the report</a>, checked November 2026).</p>
+<p><strong>The tell:</strong> nobody can reverse a bitcoin payment, and nobody needs your seed to &quot;trace&quot; coins. Real law enforcement does not charge you a fee to investigate.</p>
+<h2 id="the-signs-they-share">The signs they share</h2>
+<p>Whatever the story, phishing scripts tend to have the same features:</p>
+<ul>
+<li><strong>Urgency.</strong> &quot;Within 24 hours&quot;, &quot;or your funds will be lost&quot;, &quot;final notice&quot;.</li>
+<li><strong>Contact that came to you.</strong> A message, a call, a letter, a reply to your post, rather than something you went looking for.</li>
+<li><strong>A link or QR code</strong> that leads somewhere to type something.</li>
+<li><strong>A request for the words</strong>, however it&#39;s worded: &quot;recovery phrase&quot;, &quot;backup&quot;, &quot;secret phrase&quot;, &quot;verify&quot;, &quot;sync&quot;, &quot;import&quot;.</li>
+<li><strong>Secrecy or flattery.</strong> &quot;Don&#39;t tell anyone&quot;, &quot;you&#39;ve been selected&quot;, &quot;you&#39;re one of our priority customers&quot;.</li>
+</ul>
+<p>If you see one of these signs, slow down. If you see the last-but-one, stop: that&#39;s the whole scam.</p>
+<h2 id="if-you-ve-already-entered-your-seed-somewhere">If you&#39;ve already entered your seed somewhere</h2>
+<p>Act as if the attacker has the wallet right now, because they may be draining it while you read this.</p>
+<ol>
+<li><strong>Set up a new wallet with a new seed,</strong> on a device you trust, and write the new words down offline.</li>
+<li><strong>Move everything that&#39;s left</strong> from the old wallet to the new one, immediately. Speed matters more than fees.</li>
+<li><strong>Never reuse the old seed</strong>, or any passphrase you used with it.</li>
+<li><strong>Report it</strong>: to the platform where the scam reached you, to the wallet maker, and to your country&#39;s fraud reporting service. It rarely brings coins back, but it helps others.</li>
+<li><strong>Expect a follow-up &quot;recovery&quot; offer.</strong> Scammers share lists of victims. Anyone who contacts you offering to get the coins back is script 5.</li>
+</ol>
+<h2 id="habits-that-make-phishing-much-less-likely-to-work">Habits that make phishing much less likely to work</h2>
+<ul>
+<li><strong>Go to wallet websites by typing the address or using a bookmark,</strong> never through ads or links in messages.</li>
+<li><strong>Treat every unexpected contact about your wallet as fake</strong> until you&#39;ve checked it through the official site.</li>
+<li><strong>Keep the seed offline,</strong> on paper or metal, so there&#39;s no copy on a phone or computer that you could paste into a page.</li>
+<li><strong>Tell your family the rule</strong>, especially older relatives. Scammers target them deliberately.</li>
+<li><strong>Consider a setup where one seed isn&#39;t enough.</strong> <a href="https://trikey.app/blog/single-sig-vs-multisig">Single-sig or multisig</a> explains how a multisig wallet makes one leaked seed survivable, and <a href="https://trikey.app/blog/address-poisoning-clipboard-malware-daily-limit">address poisoning and clipboard malware</a> covers the related tricks that target the address you pay rather than your seed.</li>
+</ul>
+<h2 id="how-trikey-is-designed-around-phishing">How Trikey is designed around phishing</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key.</p>
+<ul>
+<li><strong>One phished seed doesn&#39;t empty the wallet.</strong> Any payment needs two of the three keys, so a scammer who tricks you out of one seed still can&#39;t spend, and you can move everything to a new wallet with your own keys (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>).</li>
+<li><strong>Alerts never carry a link.</strong> Trikey&#39;s alerts, by nostr message, email, ntfy, Telegram or webhook, never include a link or a button and never ask anyone to sign in. The guardian breaks up anything link-like before it sends a message, so a message with a link is not from it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>).</li>
+<li><strong>No company to impersonate.</strong> No Trikey company runs a server or holds a key for anyone, so there&#39;s no &quot;Trikey support&quot; that could ever need your words.</li>
+</ul>
+<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-it-ever-safe-to-type-my-seed-phrase-on-a-computer">Is it ever safe to type my seed phrase on a computer?</h3>
+<p>Only to restore into wallet software you deliberately installed from the maker&#39;s own site, on a computer you trust. Even then, a hardware wallet that takes the words on its own screen is safer. Never into a web page.</p>
+<h3 id="can-someone-steal-my-bitcoin-with-just-my-wallet-address">Can someone steal my bitcoin with just my wallet address?</h3>
+<p>No. An address is public and only receives. Scammers who know it may use it to target you, though, so keep it as private as you reasonably can.</p>
+<h3 id="the-message-came-from-the-real-company-s-email-address-is-it-real">The message came from the real company&#39;s email address. Is it real?</h3>
+<p>Not necessarily. Sender addresses can be faked, and real company systems can be abused to send messages. Judge the request, not the sender: if it asks for your seed, it&#39;s a scam.</p>
+<h3 id="what-if-someone-calls-and-says-my-wallet-is-compromised">What if someone calls and says my wallet is compromised?</h3>
+<p>Hang up. If you&#39;re worried, check the device and the company&#39;s official website yourself. A real company will never ask you to read your words aloud.</p>
+<h3 id="can-a-recovery-service-get-my-stolen-bitcoin-back">Can a recovery service get my stolen bitcoin back?</h3>
+<p>Almost never, and those that ask for an upfront fee or your seed are scams. Report the theft to your country&#39;s police or fraud reporting service instead.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Umbrel, Start9 or Docker for a Bitcoin Home Server</title>
+      <link>https://trikey.app/blog/umbrel-vs-start9-vs-docker</link>
+      <guid isPermaLink="true">https://trikey.app/blog/umbrel-vs-start9-vs-docker</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Umbrel vs Start9 vs plain Docker for running a Bitcoin node at home: how they differ in setup, apps, openness, backups and upkeep, and how to choose.</description>
+      <category>umbrel vs start9</category>
+      <category>bitcoin home server</category>
+      <category>run your own bitcoin node</category>
+      <category>start9</category>
+      <category>umbrel</category>
+      <category>docker bitcoin node</category>
+      <content:encoded><![CDATA[<p>Running your own Bitcoin node used to mean a weekend with a terminal. Today you can buy or build a small computer, install a system made for it, and have a node, an Electrum server and a block explorer running from a web page. The two best-known systems are <strong>Umbrel</strong> and <strong>Start9</strong>. The third option is no special system at all: <strong>plain Docker</strong> on a computer you already have. This post compares the three for someone whose main goal is bitcoin self-custody, and helps you pick.</p>
+<p>Product details change. The facts below about Umbrel and Start9 come from their own pages and source code as of November 2026; check their current pages before deciding.</p>
+<h2 id="what-each-one-is">What each one is</h2>
+<p><strong>Umbrel</strong> (umbrelOS) is an operating system for a home server, with a web dashboard and an app store. You can run it on your own hardware or buy the company&#39;s own box. Bitcoin was its starting point, and its app store now covers much more: media servers, file sync, home automation and so on. Apps install with a click and are listed at <a href="https://apps.umbrel.com" rel="noopener">apps.umbrel.com</a>, and you can add community app stores alongside the official one.</p>
+<p><strong>Start9</strong> (StartOS) is also an operating system for a home server, with its own dashboard and a registry of service packages. It&#39;s built around privacy and self-hosting: each service runs in its own container, and the system ships with Tor support. Like Umbrel, it runs on your own hardware or on the company&#39;s boxes. Its packages come from Start9&#39;s registry or a community registry, and anyone can run a registry of their own.</p>
+<p><strong>Plain Docker</strong> means installing Docker on an ordinary computer, such as a Mac, a Windows PC, a Linux machine or a NAS, and running bitcoin software from container images with Docker Compose. There&#39;s no dashboard or app store unless you add one; you write or download a configuration file and run it.</p>
+<h2 id="setup-and-day-to-day-use">Setup and day-to-day use</h2>
+<ul>
+<li><strong>Umbrel</strong> aims to be the easiest. You flash an image or plug in its box, open a web page, and install a Bitcoin node, then Electrs, then whatever else from the store. Updates arrive through the dashboard.</li>
+<li><strong>Start9</strong> is similar in spirit: a browser-based setup, then services installed from a marketplace. Each service tends to come with health checks and configuration screens, and its docs lean towards explaining what each setting does.</li>
+<li><strong>Docker</strong> asks more of you. You choose images, edit a configuration file, decide where data lives, open the right ports on your own network and run updates yourself. In return, nothing is hidden: you can see and change everything.</li>
+</ul>
+<p>If you&#39;ve never used a terminal, Umbrel or Start9 is the right starting point. If you already run a NAS or a Linux machine, Docker may be the least new thing to learn.</p>
+<h2 id="openness">Openness</h2>
+<p>For software that holds or watches your bitcoin, it matters what you&#39;re allowed to read, change and redistribute.</p>
+<ul>
+<li><strong>umbrelOS</strong> is published on GitHub under the <a href="https://github.com/getumbrel/umbrel#license" rel="noopener">PolyForm Noncommercial 1.0.0 license</a>. You can read, modify and redistribute it for personal and nonprofit use, but commercial use needs an agreement with Umbrel. It&#39;s source-available, not open source in the OSI sense.</li>
+<li><strong>StartOS</strong> is published under the <a href="https://github.com/Start9Labs/start-os/blob/master/LICENSE" rel="noopener">MIT license</a>, a standard open-source licence with very few restrictions.</li>
+<li><strong>Docker Engine</strong>, the part that runs containers on Linux, is open source; Docker Desktop, the usual way to run it on a Mac or Windows PC, is not. With plain Docker you run images directly from each project. For bitcoin software those are usually open source too, and you can build them yourself.</li>
+</ul>
+<p>The bitcoin software you install (Bitcoin Core, Electrs, Fulcrum and others) is open source on all three. The licence difference is about the system around it.</p>
+<h2 id="backups-and-moving-to-new-hardware">Backups and moving to new hardware</h2>
+<p>A home server holds things you&#39;ll want back if the disk dies: Lightning channel backups, configuration, app data.</p>
+<ul>
+<li><strong>Start9</strong> has system backups to an external drive or network share. Its <a href="https://docs.start9.com/start-os/0.4.0.x/backup-create.html" rel="noopener">0.4 documentation</a> describes them as encrypted with your master password.</li>
+<li><strong>Umbrel</strong> has its own backup and migration features. Check its current documentation for what each app includes, because apps can choose to leave data out.</li>
+<li><strong>Docker</strong> has no built-in backup. You back up the data folders yourself, and the right method depends on what&#39;s in them.</li>
+</ul>
+<p>For any of them, remember one thing: <strong>a backup of something that holds keys is another copy of those keys.</strong> Store it accordingly, or leave it out on purpose.</p>
+<h2 id="bitcoin-specifics-worth-checking">Bitcoin specifics worth checking</h2>
+<p>Whichever you pick, check these before you rely on it:</p>
+<ul>
+<li><strong>Which node and Electrum server it runs,</strong> and whether you can choose (Electrs or Fulcrum, for example).</li>
+<li><strong>Whether the node is pruned.</strong> Many Electrum servers need a full, unpruned node.</li>
+<li><strong>How you reach it from outside home:</strong> Tor, a VPN, or a tunnel the system provides. Avoid opening its dashboard to the internet.</li>
+<li><strong>How updates arrive,</strong> and whether you can see what changed before you apply them.</li>
+<li><strong>What runs alongside it.</strong> Every app you add to the box is code with access to your network, and to whatever keys live there. <a href="https://trikey.app/blog/self-hosted-bitcoin-cosigner-umbrel-start9">A bitcoin co-signer on your home server</a> covers what that means once a key lives on the box.</li>
+</ul>
+<h2 id="which-one-to-choose">Which one to choose</h2>
+<ul>
+<li><strong>Choose Umbrel</strong> if you want the easiest start, a big app store beyond bitcoin, and don&#39;t mind a non-commercial licence.</li>
+<li><strong>Choose Start9</strong> if you want a fully open-source system, built-in Tor, and encrypted system backups, and you&#39;re happy with a smaller, more curated catalogue.</li>
+<li><strong>Choose plain Docker</strong> if you already run a NAS or a Linux machine, are comfortable editing a configuration file, and want to see and control everything.</li>
+</ul>
+<p>All three can run a node and an Electrum server well. For privacy, the important step is running one at all and pointing your wallets at it. For security, the important step is keeping spending keys off the box, or keeping them limited by rules when they&#39;re there. <a href="https://trikey.app/blog/2-of-3-multisig-explained">2-of-3 multisig explained</a> shows how a key on a server can be one of three rather than the only one.</p>
+<h2 id="trikey-on-all-three">Trikey on all three</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the <strong>Trikey Guardian</strong>, an app on your own home server. The guardian is one container image, packaged three ways (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#trikey-guardian-docker-container" rel="noopener">Trikey Guardian</a>):</p>
+<ul>
+<li><strong>Umbrel:</strong> an app that depends on the box&#39;s Bitcoin node and Electrs, installed for now through Trikey&#39;s own community app store.</li>
+<li><strong>Start9:</strong> a service package you build yourself for now.</li>
+<li><strong>Plain Docker:</strong> a Docker Compose file for a Mac, a PC, Linux or a NAS, pointed at your own Electrum server or Bitcoin Core, with an optional node of its own.</li>
+</ul>
+<p>On Umbrel and Start9 the guardian reads the chain from the box&#39;s own node by default. One decision cuts across all three: <strong>the platforms&#39; backups leave the guardian out.</strong> Its data holds key 3 (under your passphrase), and a restored copy would roll back the daily-limit accounting. So after a restore you set up a fresh guardian and move the wallet to it with your phone and hardware wallet, exactly as after a lost box (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#trikey-guardian-docker-container" rel="noopener">Trikey Guardian</a>).</p>
+<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-switch-from-umbrel-to-start9-or-the-other-way-later">Can I switch from Umbrel to Start9 (or the other way) later?</h3>
+<p>Yes, but plan it. Your bitcoin isn&#39;t on the box if your keys are on a hardware wallet, so switching mostly means syncing a new node and reconfiguring apps. Move Lightning funds and anything with keys first.</p>
+<h3 id="do-i-need-dedicated-hardware">Do I need dedicated hardware?</h3>
+<p>Not with Docker, which runs on a computer you already have, as long as it stays on and has the disk space. Umbrel and Start9 are designed for a dedicated machine.</p>
+<h3 id="is-one-of-them-more-secure">Is one of them more secure?</h3>
+<p>They make different trade-offs: Start9 puts more emphasis on isolation and privacy features, Umbrel on ease and breadth. The biggest factors are the same on all three: keep it updated, install few apps, don&#39;t expose it to the internet, and keep spending keys off it.</p>
+<h3 id="can-i-run-lightning-on-it">Can I run Lightning on it?</h3>
+<p>All three can run Lightning software. Treat a home Lightning node as a hot wallet: keep a spending amount in it, not savings.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>What Your Wallet Tells a Server, and Why Run Your Own</title>
+      <link>https://trikey.app/blog/electrum-server-privacy</link>
+      <guid isPermaLink="true">https://trikey.app/blog/electrum-server-privacy</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Electrum server privacy: what a wallet reveals to the server it asks about addresses, what that server can and can&apos;t do, and the options for running your own.</description>
+      <category>electrum server privacy</category>
+      <category>run your own electrum server</category>
+      <category>bitcoin wallet privacy</category>
+      <category>electrs</category>
+      <category>bitcoin node privacy</category>
+      <content:encoded><![CDATA[<p>A bitcoin wallet app on your phone or computer doesn&#39;t download the whole blockchain. To show your balance, it asks a server: &quot;has anything been paid to these addresses?&quot; That&#39;s quick and convenient, and it means some server, usually run by someone you&#39;ve never met, gets a complete list of your addresses. This post explains what a wallet reveals to the server it uses, what the server can and can&#39;t do with that, and how running your own fixes it.</p>
+<h2 id="how-a-light-wallet-finds-your-coins">How a light wallet finds your coins</h2>
+<p>Most mobile and desktop wallets are <strong>light wallets</strong>. They hold your keys (or a hardware wallet does), derive your addresses, and then look those addresses up on a server that has indexed the whole blockchain.</p>
+<p>The most widely used kind of server speaks the <strong>Electrum protocol</strong>, named after the wallet that introduced it. The wallet sends the server a fingerprint of each address it cares about. The <a href="https://github.com/spesmilo/electrum-protocol/blob/master/docs/protocol-basics.rst#script-hashes" rel="noopener">protocol&#39;s documentation</a> defines it as a hash of the address&#39;s script (checked November 2026), and the server answers with the matching transactions. It also tells the wallet when anything new arrives. Other servers, such as Esplora-based block explorer APIs, work the same way over plain web requests.</p>
+<p>A hash sounds private, but it isn&#39;t here. The server indexes every script on the blockchain by that same hash, which is exactly how it can answer. To the server, a script hash is as good as the address itself.</p>
+<h2 id="what-the-server-learns">What the server learns</h2>
+<p>From those lookups, a server can learn:</p>
+<ul>
+<li><strong>Every address in your wallet,</strong> including ones you haven&#39;t used yet, because wallets ask about a few addresses ahead.</li>
+<li><strong>That all those addresses belong together.</strong> They arrive from one connection, in one session, so the server can link them into a single wallet, even if you&#39;ve been careful never to reuse an address on-chain.</li>
+<li><strong>Your balance and full payment history.</strong> Once it has the addresses, the blockchain tells it the rest.</li>
+<li><strong>Your IP address,</strong> unless you connect through Tor or a VPN, and with it a rough location and your internet provider.</li>
+<li><strong>When you&#39;re active,</strong> and which transaction you broadcast, since the wallet usually sends new payments through the same server.</li>
+</ul>
+<p>Put together, that&#39;s a record saying a person at this IP address holds this much bitcoin and paid these addresses. Whether the operator is honest or not, that record can leak, be sold, or be handed over.</p>
+<h2 id="what-the-server-can-t-do">What the server can&#39;t do</h2>
+<p>It&#39;s just as important to be clear about the limits. A server that only answers address lookups:</p>
+<ul>
+<li><strong>can&#39;t spend your coins.</strong> It never sees a private key.</li>
+<li><strong>can&#39;t change a transaction you&#39;ve signed.</strong> Any change would invalidate the signature.</li>
+</ul>
+<p>It can, however, <strong>lie by omission</strong>. It can leave out a payment you received, report a payment as unconfirmed, or refuse to broadcast your transaction. Wallets that check the server&#39;s answers against block headers catch some of this, but a server can still hide things it doesn&#39;t tell you about. So a public server is a privacy problem first, and a reliability problem second.</p>
+<h2 id="your-options-from-least-to-most-private">Your options, from least to most private</h2>
+<h3 id="1-a-public-server-through-tor">1. A public server, through Tor</h3>
+<p>Using Tor hides your IP address from the server. It doesn&#39;t hide your addresses: the server still sees the whole wallet, just not where you are. It&#39;s an improvement, not a solution.</p>
+<h3 id="2-several-public-servers">2. Several public servers</h3>
+<p>Some wallets connect to several servers and spread their questions out, so no single server sees everything. This helps against one curious operator, but not against one who runs several servers.</p>
+<h3 id="3-compact-block-filters">3. Compact block filters</h3>
+<p>A different design, described in <a href="https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki" rel="noopener">BIP 157</a> and <a href="https://github.com/bitcoin/bips/blob/master/bip-0158.mediawiki" rel="noopener">BIP 158</a>, flips the question around. The wallet downloads a small filter for each block, checks locally whether the block might involve its addresses, and only then fetches whole blocks. The server never receives a list of your addresses. BIP 157 itself explains this as a privacy improvement over older approaches, in which clients revealed what they were looking for. The costs are more data and slower syncing, and fewer wallets support it.</p>
+<h3 id="4-your-own-server">4. Your own server</h3>
+<p>The complete answer is to ask your own server. Run a Bitcoin node, add an Electrum server on top of it, and point your wallets there. Then the only machine that learns your addresses is yours. Electrs, one popular Electrum server, gives exactly this as its reason to exist: the <a href="https://github.com/romanz/electrs/blob/master/README.md" rel="noopener">project&#39;s README</a> says a self-hosted server means the wallet doesn&#39;t have to talk to external servers, &quot;thus preserving the privacy of the user&#39;s addresses and balances&quot;. Fulcrum is another common choice.</p>
+<p>You don&#39;t need much to do it. Home server systems such as Umbrel and Start9 install a node and an Electrum server with a few clicks, and plain Linux or Docker works too. Expect the first sync of the blockchain to take a long time on modest hardware, and check your system&#39;s current disk requirements: the full chain is large. A pruned node saves space, but many Electrum servers need a full, unpruned one, so check yours.</p>
+<h2 id="connecting-your-wallets">Connecting your wallets</h2>
+<p>Once your server is running:</p>
+<ul>
+<li><strong>Point every wallet at it,</strong> including on your phone. Most wallets have a server setting that takes an address and port. Leaving one wallet on a public server undoes much of the benefit.</li>
+<li><strong>Reach it from outside your home over Tor or a VPN,</strong> rather than opening a port to the internet.</li>
+<li><strong>Check the connection.</strong> Many wallets show which server they&#39;re using, often with a green or red indicator. If the wallet falls back to a public server when yours is down, turn that fallback off.</li>
+<li><strong>Remember the server learns everything for you now.</strong> Protect the box: if it&#39;s ever compromised, your addresses and balances are what&#39;s exposed. A hardware wallet still keeps the coins safe.</li>
+</ul>
+<h2 id="how-trikey-handles-it">How Trikey handles it</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key.</p>
+<ul>
+<li><strong>With a home server,</strong> the guardian reads the chain from the box&#39;s own node by default: the Electrs server that comes with Umbrel and Start9, or your own Bitcoin Core on its own. A public Electrum server is possible for people without a node, but only behind a warning, because it &quot;sees the wallets&#39; addresses and could hide coins (it cannot spend or change rules)&quot;. Every change of server is announced on every channel, and switching to a public server is blocked during a recovery (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>, <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#trikey-guardian-docker-container" rel="noopener">Trikey Guardian</a>).</li>
+<li><strong>In Recovery Key mode</strong> (no home server), the phone reads the chain from a block explorer API. Today the defaults are public servers, and the design says plainly what that costs. A public server &quot;learns every address of the vault and the spending balance and the phone&#39;s IP address&quot;, but &quot;cannot move or freeze coins&quot;. The setting should point at your own server, and Umbrel and Start9 both run one (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server" rel="noopener">Recovery Key mode</a>).</li>
+</ul>
+<p><a href="https://trikey.app/blog/self-hosted-bitcoin-cosigner-umbrel-start9">A bitcoin co-signer on your home server</a> covers the rest of what a home server adds, and <a href="https://trikey.app/blog/2-of-3-multisig-explained">2-of-3 multisig explained</a> covers why a multisig wallet has even more addresses to protect.</p>
+<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-a-public-electrum-server-steal-my-bitcoin">Can a public Electrum server steal my bitcoin?</h3>
+<p>No. It never sees your private keys and can&#39;t alter what you&#39;ve signed. It can see your whole wallet, link it to your IP address, and hide or delay information.</p>
+<h3 id="does-using-tor-make-a-public-server-private">Does using Tor make a public server private?</h3>
+<p>It hides where you are, not what you own. The server still sees every address and can link them together.</p>
+<h3 id="do-i-need-my-own-node-if-i-use-a-hardware-wallet">Do I need my own node if I use a hardware wallet?</h3>
+<p>The hardware wallet protects your keys, not your privacy. Its companion app still looks up your addresses somewhere. Point it at your own node to keep them private.</p>
+<h3 id="is-a-pruned-node-enough">Is a pruned node enough?</h3>
+<p>For a wallet inside the node itself, often yes. Many Electrum servers need the full, unpruned blockchain to build their index, so check your server&#39;s requirements.</p>
+<h3 id="what-about-a-block-explorer-website">What about a block explorer website?</h3>
+<p>Pasting your address into a public explorer tells that site you&#39;re interested in it, along with your IP address. Use your own explorer (many home servers offer one), or Tor, when looking up your own addresses.</p>]]></content:encoded>
+    </item>
     <item>
       <title>If Your Home Server Is Hacked, What Happens to Your Bitcoin?</title>
       <link>https://trikey.app/blog/home-server-hacked-bitcoin</link>

@@ -1,11 +1,10 @@
 ---
 title: "SIM Swaps: Why a Text Message Can't Protect Bitcoin"
 description: "How a SIM swap works, why SMS codes can't protect bitcoin, what the FBI recommends, and how to set up accounts and wallets so a lost number costs nothing."
-date: 2026-11-21
+date: 2026-11-29
 slug: sim-swap-bitcoin
 keywords: [sim swap bitcoin, sim swap attack, sms two factor authentication, crypto exchange security, self-custody]
-draft: true
-queue: 19
+draft: false
 ---
 One morning your phone shows "No service". You restart it and nothing changes. Meanwhile, someone else's phone has your phone number. They're resetting your email password with the code texted to "you", and then your exchange account, and then withdrawing. This is a **SIM swap**, and it has emptied a lot of crypto accounts without anyone touching a seed phrase or a wallet. This post explains how it works, why a text message is the weak point, and how to set things up so losing your number is an annoyance, not a disaster.
 
