@@ -85,7 +85,7 @@ Lots of small coins of your own cost more to spend, because each one adds an inp
 
 - **Dust doesn't block a recovery.** If you recover through the guardian ([Delay & Notify](/blog/delay-and-notify-time-locked-recovery)), coins that arrive after the recovery starts, dust or a late deposit, can be added to the sweep to the same destination ([rules the guardian enforces](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 
