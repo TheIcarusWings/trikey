@@ -95,7 +95,7 @@ Practise this once while everything still works, on a test network first (signet
 - **The descriptor travels with the phone's key.** The phone's backup is an encrypted file holding key 2 and the descriptor, opened with a recovery code you keep ([mobile app](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native)).
 - **Standard formats throughout.** The wallet core writes descriptors with the BIP 389 `<0;1>` form and the BIP 380 checksum, and devices sign standard PSBTs.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 
