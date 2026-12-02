@@ -1,11 +1,10 @@
 ---
 title: "Is It Safe to Keep Bitcoin on Your Phone?"
 description: "Is it safe to keep bitcoin on your phone? What a phone wallet protects well, the four ways people lose coins from one, and how much belongs on it."
-date: 2026-11-24
+date: 2026-12-02
 slug: bitcoin-wallet-on-phone-safe
 keywords: [is it safe to keep bitcoin on my phone, mobile bitcoin wallet security, phone wallet vs hardware wallet, stolen phone bitcoin, bitcoin spending wallet]
-draft: true
-queue: 22
+draft: false
 ---
 A phone wallet is how most people first hold bitcoin of their own. It's free, it's always with you, and paying with it takes seconds. Sooner or later the question comes: is it actually safe to keep bitcoin there? The honest answer is "yes, for an amount you could lose", and this post explains where that line comes from. It covers what a modern phone protects well, the ways people really lose coins from phones, and how to size what you keep on one.
 
