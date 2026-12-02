@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "2-of-3 multisig, bitcoin multisig explained, singlesig vs multisig, multisig wallet descriptor, is multisig worth it",
-      "wordCount": 1658,
+      "wordCount": 1659,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -195,7 +195,7 @@
 </ul>
 <p>Phone plus guardian is the everyday pair: the guardian co-signs phone payments only within a daily limit you set. Phone plus hardware wallet is the big-decision pair: larger payments and any loosening of the rules. Hardware wallet plus guardian is the recovery pair for a lost phone, behind a waiting period with daily alerts.</p>
 <p>Under the hood every Trikey wallet is a plain <code>wsh(sortedmulti(2,…))</code> descriptor on BIP 48 paths, the same kind of script shown above. That choice is deliberate: it is the multisig script every major hardware wallet can co-sign, and it means any multisig-capable wallet can recover the coins with two of your keys, without Trikey. The reasons, and what was left out (taproot multisig, miniscript, MuSig2), are in the <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design document&#39;s decisions</a>.</p>
-<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Use it on test networks (signet, testnet4 or regtest); if you try mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how to try it.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Use it on test networks (signet, testnet4 or regtest); if you try mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how to try it.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="is-2-of-3-multisig-safer-than-a-single-hardware-wallet">Is 2-of-3 multisig safer than a single hardware wallet?</h3>
 <p>It removes the single point of failure: one lost or stolen key no longer decides the outcome. It is only safer if you keep the three keys apart and back up the descriptor. Done carelessly, it adds ways to make mistakes.</p>

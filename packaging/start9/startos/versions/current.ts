@@ -6,7 +6,7 @@ export const current = VersionInfo.of({
   version: '1.0.0:0',
   releaseNotes: {
     en_US:
-      'Trikey 1.0. Open source and not independently audited: on mainnet, Trikey works only with your own guardian, behind a warning in the app, so use an amount you can afford to lose. In the guardian, nothing changes in how it guards your wallet: its web page no longer says "pre-alpha" ("not audited, open source" instead), and its libraries are updated. Update the guardian, then the app.',
+      'Trikey 1.0. Open source and not independently audited: on mainnet, Trikey works only with your own guardian, behind a warning in the app, so use an amount you can afford to lose. In the guardian, nothing changes in how it guards your wallet: its web page now says "not audited, open source", and its libraries are updated. Update the guardian, then the app.',
   },
   migrations: {
     up: async ({ effects }) => {},

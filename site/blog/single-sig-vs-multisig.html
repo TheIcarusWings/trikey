@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "singlesig vs multisig, single-sig vs multisig, is multisig worth it, bitcoin self-custody, 2-of-3 multisig",
-      "wordCount": 1830,
+      "wordCount": 1831,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -191,7 +191,7 @@
 <li><strong>With a home server</strong>, the phone pays alone up to a daily limit you set, because the guardian co-signs those payments. Larger payments, and any loosening of the rules, need the hardware wallet (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>). Recovering from a lost phone waits out a delay with daily alerts, which <a href="/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a> explains.</li>
 <li><strong>Without a home server</strong>, Recovery Key mode gives the phone a separate single-key spending balance, refilled from the 2-of-3 vault by a chain of payments the phone and hardware wallet pre-sign, at most one refill per period, enforced by Bitcoin&#39;s timelock rules (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server" rel="noopener">Recovery Key mode</a>). The spending balance is exactly the &quot;one key is enough&quot; pocket described above, and it restores in any BIP 84 wallet.</li>
 </ul>
-<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="is-a-hardware-wallet-with-one-seed-safe-enough">Is a hardware wallet with one seed safe enough?</h3>
 <p>For many people and many amounts, yes, if the seed backup is written down, kept private and tested. Its limit is that one lost or seen backup decides the outcome. If that risk worries you more than added complexity does, consider multisig for the larger part.</p>

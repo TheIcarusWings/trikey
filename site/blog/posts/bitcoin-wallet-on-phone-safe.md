@@ -77,7 +77,7 @@ If your phone is lost or stolen, [lost your hardware wallet, phone or seed phras
 - **A stolen phone reaches the limit, not the vault.** The thief can't raise the limit without the hardware wallet. If you have turned the limit off (a choice the hardware wallet must approve), that protection is gone. A recovery started from a phone waits out a delay with alerts to you and your contacts ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model); [Delay & Notify](/blog/delay-and-notify-time-locked-recovery)).
 - **A lost phone isn't a lost key.** The phone's backup is an encrypted file holding key 2 and the wallet's descriptor, opened with a recovery code you keep. Without it, the hardware wallet and the guardian together still move the coins.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

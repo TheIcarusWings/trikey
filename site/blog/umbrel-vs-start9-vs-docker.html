@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "umbrel vs start9, bitcoin home server, run your own bitcoin node, start9, umbrel, docker bitcoin node",
-      "wordCount": 1416,
+      "wordCount": 1417,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -184,7 +184,7 @@
 <li><strong>Plain Docker:</strong> a Docker Compose file for a Mac, a PC, Linux or a NAS, pointed at your own Electrum server or Bitcoin Core, with an optional node of its own.</li>
 </ul>
 <p>On Umbrel and Start9 the guardian reads the chain from the box&#39;s own node by default. One decision cuts across all three: <strong>the platforms&#39; backups leave the guardian out.</strong> Its data holds key 3 (under your passphrase), and a restored copy would roll back the daily-limit accounting. So after a restore you set up a fresh guardian and move the wallet to it with your phone and hardware wallet, exactly as after a lost box (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#trikey-guardian-docker-container" rel="noopener">Trikey Guardian</a>).</p>
-<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="can-i-switch-from-umbrel-to-start9-or-the-other-way-later">Can I switch from Umbrel to Start9 (or the other way) later?</h3>
 <p>Yes, but plan it. Your bitcoin isn&#39;t on the box if your keys are on a hardware wallet, so switching mostly means syncing a new node and reconfiguring apps. Move Lightning funds and anything with keys first.</p>

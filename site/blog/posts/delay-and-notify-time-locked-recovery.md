@@ -95,7 +95,7 @@ The honest limit is the one above: if someone took over your home server *and* h
 
 Trikey also uses Bitcoin's own timelocks, in its **Recovery Key mode** for people without a home server: the phone's small spending balance is refilled by a chain of pre-signed refills, each of which can confirm only 1,008 blocks (about a week) after the one before it (a BIP 68 relative timelock), so even a phone thief holding every refill gets at most one per period. Recovery in that mode needs any two keys and has no waiting period. Recovery Key mode is for test networks only.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) suggests starting a recovery as if you had lost your phone and letting it run in the background.
+**Status:** Trikey is open source and has **not been independently audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) suggests starting a recovery as if you had lost your phone and letting it run in the background.
 
 ## FAQ
 
