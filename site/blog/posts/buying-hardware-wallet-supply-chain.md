@@ -63,7 +63,7 @@ No checklist makes a single device certain. A subtle hardware flaw, or a weaknes
 - **The device confirms the vault.** On devices that need it, the app registers the wallet on the hardware wallet and shows the first address on its own screen for you to compare ([mobile app](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native)).
 - **Big payments go through the device's screen.** The phone pays alone only up to a daily limit you set. Anything larger, and any loosening of the rules, needs the hardware wallet, which shows the payment or the new rules for you to check ([rules the guardian enforces](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 
