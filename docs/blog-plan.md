@@ -36,7 +36,7 @@ link, and becomes a link the day that post is published (the build regenerates e
   and phrased so a reader checks the current version. No claims about anyone's security record without a source.
 - **Teach, then mention Trikey.** Most of the post is useful to someone who will never use Trikey. Trikey gets one
   section near the end.
-- **Say the status.** The end of the post says Trikey is pre-alpha and not audited, and points to test networks (the
+- **Say the status.** The end of the post says Trikey is open source and not independently audited, and points to test networks (the
   page template adds the standard box too).
 - **Safe advice only.** Never ask readers for seeds, PINs or keys, never suggest typing a seed into a website, and on
   physical attacks (wrench attacks) describe what limits and delays do without dramatising.
