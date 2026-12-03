@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Trikey: 2-of-3 multisig bitcoin wallet with no company key</title>
 <meta name="description" content="Trikey is an open source 2-of-3 multisig bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server. No company key. Open source, not independently audited.">
-<meta name="dcterms.modified" content="2026-12-01">
+<meta name="dcterms.modified" content="2026-12-03">
 <link rel="canonical" href="https://trikey.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trikey">
@@ -120,7 +120,15 @@
       "name": "Can the nostr relays see my wallet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Every message is end-to-end encrypted to the other side. A relay can drop messages, but it can't read or forge them. You can use several relays, or run your own."
+        "text": "No. Every message is end-to-end encrypted to the other side. A relay can drop messages, but it can't read or forge them. Like all nostr encryption, that isn't quantum-safe: someone who keeps copies could read them with a future quantum computer. You can use several relays, or run your own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Trikey quantum-safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No bitcoin wallet is yet. Bitcoin's signatures use elliptic curves, the fix has to come from bitcoin itself, and no quantum computer that can break them is known today. Trikey's plain multisig keeps your public keys hidden behind a hash until you spend, and the app gives you a fresh address every time. When bitcoin adds a quantum-safe address type, wallets and hardware wallets will have to move to it. More in the design doc."
       }
     },
     {
@@ -891,7 +899,11 @@
         </details>
         <details>
           <summary>Can the nostr relays see my wallet?</summary>
-          <p>No. Every message is end-to-end encrypted to the other side. A relay can drop messages, but it can't read or forge them. You can use several relays, or run your own.</p>
+          <p>No. Every message is end-to-end encrypted to the other side. A relay can drop messages, but it can't read or forge them. Like all nostr encryption, that isn't quantum-safe: someone who keeps copies could read them with a future quantum computer. You can use several relays, or run your own.</p>
+        </details>
+        <details>
+          <summary>Is Trikey quantum-safe?</summary>
+          <p>No bitcoin wallet is yet. Bitcoin's signatures use elliptic curves, the fix has to come from bitcoin itself, and no quantum computer that can break them is known today. Trikey's plain multisig keeps your public keys hidden behind a hash until you spend, and the app gives you a fresh address every time. When bitcoin adds a quantum-safe address type, wallets and hardware wallets will have to move to it. More in the <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#quantum-computers">design doc</a>.</p>
         </details>
         <details>
           <summary>What if someone hacks my home server?</summary>

@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://trikey.app/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://trikey.app/obtainium</loc>
@@ -11,7 +11,15 @@
   </url>
   <url>
     <loc>https://trikey.app/blog</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/rehearse-bitcoin-recovery</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/bitcoin-wallet-on-phone-safe</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://trikey.app/blog/lost-phone-first-hour</loc>

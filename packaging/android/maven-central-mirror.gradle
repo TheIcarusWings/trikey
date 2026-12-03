@@ -1,0 +1,40 @@
+// Gradle init script for the Android build in CI (.github/workflows/android-build.yml copies it into ~/.gradle/init.d/).
+// Every Maven Central repository the build declares (mavenCentral(), or a maven { url } on repo.maven.apache.org or
+// repo1.maven.org) is fetched from Google's public mirror of Maven Central instead, the mirror Maven's own docs list.
+//
+// Why: Maven Central answers GitHub's runners with "429 Too Many Requests" at times (144 of them in one APK build on
+// 2026-12-03), and a wait of a few minutes does not clear it. Google's mirror is not rate-limited that way.
+//
+// What it changes: only who serves the files. The same coordinates resolve to the same files, and the build command is
+// unchanged. Anyone rebuilding the APK with packaging/VERIFY.md fetches from Maven Central itself, so a mirror serving
+// a different file would make their rebuild differ from the published APK. Google's own repository (google()), the
+// Gradle Plugin Portal and every other repository are left as they are. Off CI nothing changes: only the workflow
+// installs this script.
+
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def CENTRAL_HOSTS = ['repo.maven.apache.org', 'repo1.maven.org'] as Set
+
+// configureEach: repositories declared later (in a project's build file, or by a plugin) are caught too. A repository
+// is configured before it is added, so its URL is already set here.
+def mirror = { RepositoryHandler repositories, String where ->
+  repositories.withType(MavenArtifactRepository).configureEach { repo ->
+    if (repo.url?.host in CENTRAL_HOSTS) {
+      logger.info("Maven Central mirror: ${where}: ${repo.name} ${repo.url} -> ${MIRROR}")
+      repo.url = MIRROR
+    }
+  }
+}
+
+// Each build of the composite (the app, and included builds such as React Native's Gradle plugin) runs this script.
+beforeSettings { settings ->
+  def build = settings.rootDir.name
+  logger.lifecycle("Maven Central mirror: ${build} fetches Maven Central's files from ${MIRROR}")
+  mirror(settings.buildscript.repositories, "${build} settings buildscript")
+  mirror(settings.pluginManagement.repositories, "${build} pluginManagement")
+  mirror(settings.dependencyResolutionManagement.repositories, "${build} dependencyResolutionManagement")
+}
+
+allprojects { project ->
+  mirror(project.buildscript.repositories, "${project.path} buildscript")
+  mirror(project.repositories, "${project.path}")
+}

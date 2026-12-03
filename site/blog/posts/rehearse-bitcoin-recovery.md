@@ -1,11 +1,10 @@
 ---
 title: "Rehearse Your Recovery Before You Need It"
 description: "How to test a bitcoin wallet recovery safely: what a rehearsal proves, how to run one for a single key or a multisig, and the mistakes it catches in time."
-date: 2026-11-25
+date: 2026-12-03
 slug: rehearse-bitcoin-recovery
 keywords: [test bitcoin wallet recovery, test seed phrase backup, bitcoin recovery rehearsal, multisig recovery test, signet testnet4]
-draft: true
-queue: 23
+draft: false
 ---
 Most people write down their seed phrase once, put it somewhere safe, and never look at it again. Then one day the phone breaks or the hardware wallet goes missing, and that sheet of paper is all they have. That's a bad moment to find out a word was misspelled, the passphrase was never written down, or nobody remembers which wallet app made the multisig. A backup you have never restored from is a guess. This post shows how to turn it into a fact: what a recovery rehearsal checks, how to run one safely for a single key and for a multisig, and how often to repeat it.
 
