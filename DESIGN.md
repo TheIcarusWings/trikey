@@ -621,7 +621,8 @@ printed and kept with the hardware wallet.
   on it.
 - **A Jade over Bluetooth and its PIN server** ("Jade over Bluetooth"). Unlocking it sends an encrypted exchange from the phone to the PIN server the Jade names (Blockstream's by default): that server learns the phone's IP address, when this Jade unlocks and failed PIN counts, never the PIN, keys or wallet. It cannot unlock the Jade without the PIN, and a server that is down or refuses only keeps the Jade locked (the passphrase and the other keys are unaffected; QR mode works without Trikey contacting it). The phone reaches only Blockstream's PIN server or one the owner said is their own, over https, with no redirect, and calls nothing on the Jade but `pin` with the answer. Payments over Bluetooth do not use Jade's anti-exfil (its PSBT path has none), so a Jade with malicious firmware could in theory leak key 1 through its signature nonces: alone that moves nothing, with a stolen phone it would.
 - **Strangers cannot fill the log** (security sweep 2). Anyone with the guardian's npub can send it DMs and requests. A `CANCEL` DM from someone who is not the wallet's phone or contact is dropped before anything else, logged at debug level only, and a refused `recovery.access` reaches the log at most 20 times an hour (the next line says how many were left out), so the container log cannot be grown without limit on the node's disk.
-- **Malicious relays** can drop messages but can't read or forge them. A relay change from the web UI (a security event in the activity log) can at worst move the phone to relays that drop everything; the old relays stay watched until the owner stops them and the phone moves only to relays the guardian answered it over.
+- **Malicious relays** can drop messages but can't read or forge them, short of an archive kept until a large quantum
+  computer exists ("Quantum computers"). A relay change from the web UI (a security event in the activity log) can at worst move the phone to relays that drop everything; the old relays stay watched until the owner stops them and the phone moves only to relays the guardian answered it over.
 - **Contested recovery** (a thief cancels a genuine recovery): phone-only spending stays paused, so the thief can't drain either. Same as Bitkey.
 - **After a recovery the guardian trusts its outcome:** the phone that started it becomes the new wallet's paired phone. That is what the Delay & Notify period protects; a thief who gets that far already holds the new wallet's keys. The hardware wallet must re-prove its authorization key for the new wallet before it can loosen anything, and the old wallet's recovery access grants are revoked.
 - **Retired wallets are dead to the guardian:** no co-signing, no recovery, no re-pairing of the same key set, under any descriptor (another origin fingerprint, chaincode or role order is the same keys to key 3). The hardware authorization key must derive from the hardware account, so a phone thief cannot pair a retired (or any) key set with an authorization key of its own. Coins sent to a retired wallet's address later can only move with two of its own keys.
@@ -741,6 +742,58 @@ printed and kept with the hardware wallet.
     `REQUEST_INSTALL_PACKAGES` permission and a FileProvider, i.e. a wallet that can ask to install apps, and it can
     only be tested on devices; until then the browser downloads the APK and Android's own signature check on updates,
     plus the warning and AppVerifier for a new app, are what stand between a replaced file and a phone.
+- **A large quantum computer** would break every elliptic-curve key, Trikey's among all of bitcoin's, and could open
+  nostr messages recorded today: "Quantum computers", next.
+
+## Quantum computers
+
+Assessed 2026-12-03, after the joint statement of the NSA, CISA and the US National Cyber Director on cryptography
+findings disclosed by AI companies (2 December) and Cloudflare moving its post-quantum deadline to 2027. Nothing here
+changes code: it records what a large quantum computer would break in Trikey, what limits it, and what waits for
+bitcoin. No such computer is publicly known, and nobody knows when one arrives.
+
+- **What breaks.** Shor's algorithm recovers an elliptic-curve private key from its public key. In Trikey that is every
+  secp256k1 key (the three vault keys, the nostr keys and NIP-44's key agreement, the BIP 137 approval key, the silent
+  payment keys), the optional key 2 lock's P-256 slot (`piv-ecdh`), and the hardware wallets' own channels (the
+  BitBox02's Noise handshake, the Jade's PIN server exchange). Hashes (SHA-256) and the symmetric encryption
+  (XChaCha20-Poly1305 under Argon2id or HKDF keys: the key 2 backup, the key 2 lock's envelope, the notes, the Recovery
+  Key state) only lose half their bits to Grover's algorithm, 256 to 128, which stays out of reach.
+- **The vault: the same exposure as all bitcoin, and no fix inside Trikey.** A coin can only be taken once its keys are
+  known. `wsh(sortedmulti(…))` commits to them by hash, so an unspent coin at an address never spent from shows none of
+  its three public keys; they appear in the witness when it is spent, and sit in the mempool until it confirms (a window
+  a fast enough machine could use too). The app receives at the next unused address and sends change to a new one, so
+  Trikey does not reuse vault addresses itself. The fix has to come from bitcoin: a new output type with post-quantum
+  signatures (BIP-360, Pay-to-Merkle-Root, still a draft, with no signature scheme chosen and no activation), then hardware
+  wallets that sign it, then every holder moving their coins.
+  - **xpubs undo the hash.** An account xpub gives the public key of every address of the wallet, spent or not. Trikey's
+    xpubs are on the phone, on the guardian, in the key 2 backup (encrypted), in Recovery Key mode's printed kit, and in
+    the nostr messages between phone and guardian (below). Treat them as private.
+  - **Taproot puts the key on-chain.** A P2TR output holds its (tweaked) key in the address: one more reason the default
+    stays P2WSH ("Later: Taproot and threshold signatures"). Silent payments are P2TR by design, so a found coin shows its
+    key until it is swept into the vault ("Silent payments").
+- **The nostr messages: harvest now, decrypt later.** Every gift wrap names its recipient in its `p` tag, and NIP-44 is
+  secp256k1 key agreement. Anyone can subscribe to a public relay and keep the wraps (Trikey's expire after about 70
+  minutes, alerts after days, but expiry is a request to the relay, not a guarantee). With a large quantum computer they could later derive
+  the guardian's and the phone's nostr keys and open every message they kept:
+  - the descriptor with all three xpubs (`pair`, `recovery.access`), every PSBT (inputs, change and their key
+    derivations), balances and history (`wallet.sync`), the rules and the contacts;
+  - sealed unlocks too: sealing is NIP-44 to a one-time secp256k1 key, so the guardian passphrase or a slot signature;
+  - never a private key: none travels.
+
+  The cost is the wallet's privacy for good, and the xpubs, which turn every unspent coin of the wallet into one whose
+  keys are known. That matters for money only if a quantum computer arrives before those coins move to a quantum-safe
+  output. Whether to add a post-quantum layer is open question 5. The alerts to contacts (NIP-17 DMs read by ordinary
+  nostr apps) stay as they are whatever the answer.
+- **Signatures a quantum computer could forge later, not now.** Hardware approvals (BIP 137), nostr requests and the
+  release signatures (the publisher's nostr key over `SHA256SUMS`, the APK signing certificate) can only be forged once
+  the machine exists; recording them today gives nothing. They change when bitcoin, nostr and Android offer post-quantum
+  signatures.
+- **Recovery Key mode's refills** are signed now and broadcast later. If bitcoin ever stops accepting today's
+  signatures (BIP-361, a draft, proposes that), the unsent refills stop being valid and the chain has to be signed
+  again, for the new output type.
+- **Moving to a quantum-safe output type**, once bitcoin has one, takes what a recovery or "Replace guardian" already
+  does: a new 2-of-3 descriptor and a sweep into it. It needs every hardware wallet in the wallet to sign the new type,
+  so it moves at their pace. Not designed further until BIP-360 settles.
 
 ## Entropy
 
@@ -1411,7 +1464,8 @@ signatures plus the script cost more than one key's signature. Two ways to fix t
   key and cost the least; script leaves for the pairs with the hardware wallet. MuSig2 runs only between the phone and
   the guardian, both our code. The blocker is the hardware wallet's side: Taproot multisig script paths, which Trezor
   does not sign and other devices have to be checked for. A choice next to the default, never a replacement while
-  devices are missing. Revisit with the device list.
+  devices are missing. Revisit with the device list. Since 2026-12 there is one more cost: a Taproot output shows its
+  key on-chain, where a large quantum computer could use it ("Quantum computers").
 
 ## Later: several wallets in one app (proposal)
 
@@ -1469,6 +1523,13 @@ and the guardian as the pocket's watchtower (Spark's watchtower "holds no toxic 
    project's own, which stores only gift wraps), relay.damus.io, nos.lol and relay.primal.net.
 4. **Start9 packaging details** (SDK version), and how the official Umbrel store submission works. For the beta (decided
    2026-11-09) Start9 is "build it yourself": the package builds in CI, publishing it waits until after the beta.
+5. **A post-quantum layer for the phone and the guardian** ("Quantum computers"). Undecided. What it would take:
+   - an ML-KEM-768 key agreed at pairing, inside NIP-44 and never instead of it, so a break of the lattice math (a
+     theoretical one was published on 2026-11-30) leaves the messages no weaker than today. The guardian's ML-KEM key
+     would come in `pair.prepare`, its hash in the pairing QR;
+   - the pairing secret alone is not enough: it travels in `pair.prepare` inside NIP-44 today, and a phone that starts
+     from a recovery sheet has none;
+   - a feature flag and a protocol version like the others, and about 1 KB more at pairing.
 
 ## Repository state
 
