@@ -70,7 +70,7 @@ For a multisig vault you use a few times a year, the extra seconds of QR are rar
 - **Not in the public app yet.** The QR devices are at the `preview` stage, so the public app doesn't offer them until they've been tested on real devices. Today the public app pairs with Ledger ([feature stages](https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md)).
 - **Some devices only co-sign payments.** SeedSigner can't sign Trikey's approval messages at the multisig path without signing blind, so the design offers it for payments only, rather than trade a clear on-screen check for convenience ([hardware wallets by feature](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#hardware-wallets-by-feature)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 
