@@ -57,10 +57,11 @@ describe('maven-central-mirror.gradle', () => {
 
   const gradle = spawnSync('gradle', ['--version'], { encoding: 'utf8' }).status === 0;
 
-  // A small composite build shaped like the app's: an included build (as React Native's Gradle plugin is),
-  // pluginManagement, settings and project buildscripts, and a repository added after the build files ran.
+  // A small composite build shaped like the app's: the app's settings declare no plugin repositories (as Expo's
+  // don't) and include a plugin build that declares its own (as React Native's does: mavenCentral, google, the portal);
+  // projects declare repositories in buildscript and later, after their build files ran.
   it.skipIf(!gradle)(
-    'rewrites every Maven Central repository in a composite build and leaves the others alone',
+    'puts the mirror first, keeps the default portal for the app, and rewrites only Maven Central',
     () => {
       const dir = mkdtempSync(join(tmpdir(), 'trikey-mirror-'));
       mkdirSync(join(dir, 'sub'));
@@ -68,7 +69,8 @@ describe('maven-central-mirror.gradle', () => {
       writeFileSync(
         join(dir, 'plugin-build', 'settings.gradle.kts'),
         `pluginManagement { repositories { mavenCentral(); google(); gradlePluginPortal() } }
-rootProject.name = "plugin-build"`,
+rootProject.name = "plugin-build"
+gradle.settingsEvaluated { pluginManagement.repositories.forEach { println("PLUGINS plugin-build \${(it as MavenArtifactRepository).url}") } }`,
       );
       writeFileSync(
         join(dir, 'plugin-build', 'build.gradle.kts'),
@@ -77,14 +79,14 @@ tasks.register("urls") { doLast { project.repositories.forEach { println("REPO p
       );
       writeFileSync(
         join(dir, 'settings.gradle'),
-        `pluginManagement { includeBuild('plugin-build'); repositories { mavenCentral(); google() } }
+        `pluginManagement { includeBuild('plugin-build') }
 include 'sub'
 rootProject.name = 'app'
-gradle.settingsEvaluated { s -> s.pluginManagement.repositories.each { println "REPO pluginManagement \${it.url}" } }`,
+gradle.settingsEvaluated { s -> s.pluginManagement.repositories.each { println "PLUGINS app \${it.url}" } }`,
       );
       writeFileSync(
         join(dir, 'build.gradle'),
-        `buildscript { repositories { maven { url 'https://repo.maven.apache.org/maven2/' } } }
+        `buildscript { repositories { google(); maven { url 'https://repo.maven.apache.org/maven2/' } } }
 allprojects { repositories { google(); mavenCentral(); maven { url 'https://example.org/m2' } } }
 subprojects { afterEvaluate { repositories { mavenCentral() } } }
 tasks.register('urls') {
@@ -101,17 +103,23 @@ tasks.register('urls') {
         encoding: 'utf8',
       });
       expect(r.status, r.stderr).toBe(0);
-      const repos = r.stdout.split('\n').filter((l) => l.startsWith('REPO ')).sort();
-      expect(repos).toEqual(
+      const lines = r.stdout.split('\n');
+      const GOOGLE = 'https://dl.google.com/dl/android/maven2/';
+      const PORTAL = 'https://plugins.gradle.org/m2';
+      // Plugin repositories, in the order Gradle tries them.
+      expect(lines.filter((l) => l.startsWith('PLUGINS app '))).toEqual([`PLUGINS app ${MIRROR}`, `PLUGINS app ${PORTAL}`]);
+      expect(lines.filter((l) => l.startsWith('PLUGINS plugin-build '))).toEqual(
+        [MIRROR, MIRROR, GOOGLE, PORTAL].map((u) => `PLUGINS plugin-build ${u}`),
+      );
+      expect(lines.filter((l) => l.startsWith('REPO ')).sort()).toEqual(
         [
-          `REPO pluginManagement ${MIRROR}`,
-          'REPO pluginManagement https://dl.google.com/dl/android/maven2/',
           `REPO plugin-build ${MIRROR}`,
+          `REPO buildscript ${GOOGLE}`,
           `REPO buildscript ${MIRROR}`,
-          'REPO : https://dl.google.com/dl/android/maven2/',
+          `REPO : ${GOOGLE}`,
           `REPO : ${MIRROR}`,
           'REPO : https://example.org/m2',
-          'REPO :sub https://dl.google.com/dl/android/maven2/',
+          `REPO :sub ${GOOGLE}`,
           `REPO :sub ${MIRROR}`,
           'REPO :sub https://example.org/m2',
           `REPO :sub ${MIRROR}`,
