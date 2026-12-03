@@ -76,7 +76,7 @@ A test network is where to practise the things you hope never to do for real:
 - for multisig, import the descriptor into another app and sign with two keys;
 - lose a device on purpose and recover without it.
 
-[Rehearse your recovery](/blog/rehearse-bitcoin-recovery) walks through that safely, and [what a wallet descriptor is](/blog/wallet-descriptor-explained) explains the file a multisig restore depends on.
+[Rehearse your recovery](/blog/rehearse-bitcoin-recovery) walks through that safely, and [recovering a multisig wallet without the app that made it](/blog/recover-multisig-without-app) covers the descriptor route.
 
 ## Where Trikey fits
 
