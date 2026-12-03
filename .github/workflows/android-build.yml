@@ -182,6 +182,16 @@ jobs:
           cache-read-only: false
           cache-disabled: ${{ !inputs.gradle-cache }}
 
+      # Maven Central rate-limits GitHub's runners ("429 Too Many Requests"), so in CI its files come from Google's
+      # mirror of it; packaging/android/maven-central-mirror.gradle says why that is safe. An init script, so the
+      # Gradle command below stays the one in packaging/VERIFY.md.
+      - name: Fetch Maven Central's files from Google's mirror
+        run: |
+          set -euo pipefail
+          dir="${GRADLE_USER_HOME:-${HOME}/.gradle}/init.d"
+          mkdir -p "${dir}"
+          cp packaging/android/maven-central-mirror.gradle "${dir}/"
+
       - name: Build the release APK
         working-directory: apps/mobile/android
         run: |
