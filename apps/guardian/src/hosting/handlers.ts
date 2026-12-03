@@ -396,12 +396,22 @@ function pairingHandlers(g: Guardian, h: Hosting) {
   return {
     'hosted.prepare': (params: Params<'hosted.prepare'>, ctx: HandlerContext) =>
       h.registry.mutex.run(async () => {
+        const preflight = () => {
+          requireUnlocked(g);
+          notTaken(ctx.sender);
+          if (params.network !== g.config.network) throw new RpcError(ErrorCode.InvalidParams, `This guardian runs on ${g.config.network}, not ${params.network}.`);
+          if (/^([0-9a-f]{2})\1*$/i.test(params.entropy))
+            throw new RpcError(ErrorCode.InvalidParams, "The phone's random contribution is one byte repeated, so its random generator looks broken. Nothing was registered.");
+        };
+        // Public test mode: the published invite opens this phone's own slot, after the same checks, so a request that
+        // would fail anyway uses up no slot (docs/design/public-test-guardian.md).
+        if (h.registry.isPublicSecret(params.inviteSecret)) {
+          preflight();
+          const opened = await h.registry.openPublic(ctx.sender, g.clock.now());
+          if (!opened.ok) throw new RpcError(ErrorCode.PairingRejected, opened.message);
+        }
         const slot = check(params.inviteSecret, ctx.sender);
-        requireUnlocked(g);
-        notTaken(ctx.sender);
-        if (params.network !== g.config.network) throw new RpcError(ErrorCode.InvalidParams, `This guardian runs on ${g.config.network}, not ${params.network}.`);
-        if (/^([0-9a-f]{2})\1*$/i.test(params.entropy))
-          throw new RpcError(ErrorCode.InvalidParams, "The phone's random contribution is one byte repeated, so its random generator looks broken. Nothing was registered.");
+        preflight();
         await h.registry.bind(slot.slotId, ctx.sender, params.entropy);
         const key = g.hostedKey3(h.key3Record(slot.slotId, ctx.sender, params.entropy));
         const pub = key.pub.accountPubkey;
@@ -422,7 +432,7 @@ function pairingHandlers(g: Guardian, h: Hosting) {
         if (slot.invite?.boundTo !== ctx.sender || !slot.invite.entropy) return reject('Send hosted.prepare with this invite first.');
         if (params.network !== g.config.network) return reject(`This guardian runs on ${g.config.network}, not ${params.network}.`);
         if (params.phoneNostrPubkey !== ctx.sender) return reject('phoneNostrPubkey must be the key this request is signed with.');
-        if (h.liveSlots().length >= 8) return reject('This guardian hosts as many wallets as it can.');
+        if (h.liveSlots().length >= h.registry.maxWallets) return reject('This guardian hosts as many wallets as it can.');
         // The guest's rules, approved on its hardware wallet (rule 4); an app from before that sends none.
         if (!params.rulesApproval) return reject(APP_UPDATE_REQUIRED_TEXT, ErrorCode.InvalidParams, APP_UPDATE_REQUIRED);
         const mix = h.key3Record(slot.slotId, ctx.sender, slot.invite.entropy);
