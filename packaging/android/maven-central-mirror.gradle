@@ -8,8 +8,8 @@
 // What it changes: only who serves the files. The same coordinates resolve to the same files, and the build command is
 // unchanged. Anyone rebuilding the APK with packaging/VERIFY.md fetches from Maven Central itself, so a mirror serving
 // a different file would make their rebuild differ from the published APK. Google's own repository (google()), the
-// Gradle Plugin Portal and every other repository are left as they are. Off CI nothing changes: only the workflow
-// installs this script.
+// Gradle Plugin Portal and every other repository stay; for plugins, the mirror is tried before them (see
+// beforeSettings). Off CI nothing changes: only the workflow installs this script.
 
 def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
 def CENTRAL_HOSTS = ['repo.maven.apache.org', 'repo1.maven.org'] as Set
@@ -31,6 +31,14 @@ beforeSettings { settings ->
   logger.lifecycle("Maven Central mirror: ${build} fetches Maven Central's files from ${MIRROR}")
   mirror(settings.buildscript.repositories, "${build} settings buildscript")
   mirror(settings.pluginManagement.repositories, "${build} pluginManagement")
+  // Plugins (and their own libraries) resolve through pluginManagement's repositories, which are the Gradle Plugin
+  // Portal alone when a settings file declares none, as the app's (Expo's) does. The portal sends a request for a
+  // library to repo.maven.apache.org, where a 429 fails the whole resolution: Gradle doesn't try the next repository
+  // after an error. So the mirror goes first, before the settings file runs. In the app's own build the portal follows
+  // it, as the default it replaces; the included builds (React Native's and Expo's Gradle plugins) declare their own
+  // list, which then follows the mirror as written.
+  settings.pluginManagement.repositories.maven { name = 'MavenCentralMirror'; url = MIRROR }
+  if (settings.gradle.parent == null) settings.pluginManagement.repositories.gradlePluginPortal()
   mirror(settings.dependencyResolutionManagement.repositories, "${build} dependencyResolutionManagement")
 }
 
