@@ -23,6 +23,13 @@ import type {
 
 /** Hosted wallets a guardian keeps at most (active, leaving and invited together; decision 6). */
 export const MAX_HOSTED_WALLETS = 8;
+/**
+ * Public test mode (docs/design/public-test-guardian.md): a guardian on a test network that hosts any tester who
+ * scans its published invite. Default and largest number of wallets it hosts, and of new slots it opens per hour.
+ */
+export const PUBLIC_TEST_DEFAULT_MAX_WALLETS = 50;
+export const PUBLIC_TEST_MAX_WALLETS_LIMIT = 500;
+export const PUBLIC_TEST_DEFAULT_NEW_PER_HOUR = 20;
 /** Pending invites at most (decision 6). */
 export const MAX_PENDING_INVITES = 4;
 /** An invite is valid this long, once (decision 6). */
@@ -64,6 +71,11 @@ export interface SlotRecord {
     boundTo?: string;
     /** The phone's key 3 contribution from its last `hosted.prepare` (not secret on its own). */
     entropy?: string;
+    /**
+     * Public test mode: a slot opened for one phone by the published invite. Its `secretHash` is of a random secret
+     * nobody knows, so only the public secret together with `boundTo` reaches it (registry.ts, `check`).
+     */
+    public?: true;
   };
   acceptedAt?: number;
   /** The guest phone's nostr pubkey (x-only hex), once paired. */
