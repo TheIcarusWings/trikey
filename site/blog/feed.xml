@@ -7,7 +7,98 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Recovering a Multisig Wallet Without the App That Made It</title>
+      <link>https://trikey.app/blog/recover-multisig-without-app</link>
+      <guid isPermaLink="true">https://trikey.app/blog/recover-multisig-without-app</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to recover a multisig wallet without its coordinator app: what you need, how to import the descriptor elsewhere, and how two keys sign and send.</description>
+      <category>recover multisig wallet without coordinator</category>
+      <category>multisig recovery</category>
+      <category>import multisig descriptor</category>
+      <category>wallet descriptor</category>
+      <category>psbt</category>
+      <category>2-of-3 multisig</category>
+      <content:encoded><![CDATA[<p>A multisig wallet is usually run by one app, the <strong>coordinator</strong>: it knows every key, builds payments, and passes them to each device to sign. Apps get discontinued, companies close, phones break and app stores remove listings. The coins don&#39;t depend on any of that. They sit on the bitcoin network, locked by a script that any software following the standards can rebuild. This post explains what you need to get them out without the original app, how the process works step by step, and where it usually goes wrong.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<p>To spend from a multisig wallet without its original app, you need three things:</p>
+<ol>
+<li><strong>The wallet&#39;s descriptor</strong>, or the facts it contains: every key&#39;s extended public key (xpub), its fingerprint and derivation path, the script type, and how many signatures are required.</li>
+<li><strong>Enough keys to sign</strong>: two of three for a 2-of-3. Each one can be a hardware wallet that still works, or its seed words entered into a replacement device.</li>
+<li><strong>Another wallet program that supports multisig descriptors and PSBTs.</strong> Bitcoin Core does, and several desktop wallets do as well.</li>
+</ol>
+<p>With those, recovery is mechanical: import the descriptor, check the first address, build a payment, sign it with two keys, and send it.</p>
+<h2 id="why-the-app-was-never-the-wallet">Why the app was never the wallet</h2>
+<p>A coordinator app is a convenience. It stores the wallet&#39;s public setup, watches the blockchain for its addresses, and moves a payment between devices. It doesn&#39;t hold the coins and, in a well-designed self-custody setup, holds none of the keys either.</p>
+<p>What locks the coins is a script on the blockchain, built from the keys. A <strong>descriptor</strong> is the standard way to write that script down as one line of text (<a href="https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki" rel="noopener">BIP 380</a>), for example <code>wsh(sortedmulti(2, key A, key B, key C))</code> with each key&#39;s origin and path. Any program that reads descriptors rebuilds the same addresses from it. <a href="https://trikey.app/blog/wallet-descriptor-explained">What a wallet descriptor is</a> reads one line by line.</p>
+<p>That&#39;s why the descriptor matters more than the app. With it, switching software is an afternoon&#39;s work. Without it, you have to rebuild it from the keys, which is harder and sometimes not possible at all (see &quot;If the descriptor is lost&quot; below).</p>
+<h2 id="step-1-gather-what-you-have">Step 1: gather what you have</h2>
+<p>Before installing anything, lay out what&#39;s available:</p>
+<ul>
+<li><strong>Descriptor copies.</strong> Paper, a PDF, a QR code, a file exported from the old app, a &quot;wallet backup&quot; or &quot;setup file&quot; from a hardware wallet&#39;s registration. Several formats exist. Most carry the same facts, and a descriptor with its checksum (the <code>#</code> and eight characters at the end) is the easiest to use.</li>
+<li><strong>The first receive address</strong>, if you wrote it down. It&#39;s the best check that an import worked.</li>
+<li><strong>Keys.</strong> Which hardware wallets still turn on and unlock? Which seed phrases do you have, with passphrases if any?</li>
+<li><strong>The network and the rough balance</strong>, so you&#39;ll know when you&#39;ve found the coins.</li>
+</ul>
+<h2 id="step-2-import-the-descriptor-as-a-watch-only-wallet">Step 2: import the descriptor as a watch-only wallet</h2>
+<p>In the new software, create a wallet that holds no private keys and import the descriptor into it. Bitcoin Core calls this a watch-only descriptor wallet: create a blank wallet with private keys disabled, then import the descriptor with <code>importdescriptors</code> (<a href="https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md" rel="noopener">Bitcoin Core descriptors guide</a>). Desktop wallets usually offer an &quot;import wallet&quot; or &quot;new multisig wallet from file or text&quot; option.</p>
+<p>Then check two things before going further:</p>
+<ul>
+<li><strong>The first receive address matches</strong> the one you wrote down, or the one the old app and your hardware wallets showed. If it doesn&#39;t, stop. A wrong script type, a missing key, a different path or a typo gives a perfectly valid wallet that has never seen your coins.</li>
+<li><strong>The balance appears</strong> once the software has scanned the blockchain. Bitcoin Core may need a rescan from the wallet&#39;s creation date.</li>
+</ul>
+<p>A watch-only wallet holds nothing that can spend, so this step is safe for your coins. It does reveal your balance and history to that software, so use your own node or a server you trust where you can.</p>
+<h2 id="step-3-build-the-payment-as-a-psbt">Step 3: build the payment as a PSBT</h2>
+<p>Spending from a multisig means collecting signatures from several devices. The standard container for that is a <strong>PSBT</strong>, a partially signed bitcoin transaction (<a href="https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki" rel="noopener">BIP 174</a>). The watch-only wallet creates it: choose where the coins go (preferably a fresh wallet you control and have verified) and the fee, and save the unsigned payment. Bitcoin Core does this with <code>walletcreatefundedpsbt</code>, or in its Send tab by creating an unsigned transaction (<a href="https://github.com/bitcoin/bitcoin/blob/master/doc/psbt.md" rel="noopener">PSBT guide</a>). <a href="https://trikey.app/blog/psbt-explained">PSBTs explained</a> covers the format.</p>
+<p>If a key is lost, send everything to a <strong>new</strong> wallet whose keys you all hold now. Don&#39;t keep using a multisig with a missing or exposed key: losing one more would leave you below the threshold.</p>
+<h2 id="step-4-sign-with-two-keys">Step 4: sign with two keys</h2>
+<p>Pass the PSBT to the first device, by USB, a QR code or a microSD card depending on the device:</p>
+<ul>
+<li><strong>Check the screen.</strong> The device shows the destination address and the amount. Compare them with what you meant to send, character by character.</li>
+<li><strong>Register the wallet if the device asks.</strong> Many hardware wallets want to know the multisig setup before they&#39;ll sign for it, so they can check that change returns to the same wallet. Registration takes the same descriptor or setup file.</li>
+<li><strong>Sign, then repeat</strong> with the second device. Some software signs in turn (one device after another), and some collects separate signatures and combines them. Bitcoin Core&#39;s guide describes both ways.</li>
+</ul>
+<p>A seed phrase without its device can sign too: restore it onto a replacement hardware wallet, never into a website or a computer you don&#39;t fully trust.</p>
+<h2 id="step-5-finalise-send-and-check">Step 5: finalise, send, and check</h2>
+<p>Once enough signatures are in, the software finalises the PSBT into an ordinary transaction and broadcasts it. In Bitcoin Core, that&#39;s <code>finalizepsbt</code> and then <code>sendrawtransaction</code>, which its PSBT guide lists. Then watch for the payment to confirm and check that it arrived in the new wallet.</p>
+<h2 id="if-the-descriptor-is-lost">If the descriptor is lost</h2>
+<p>All is not lost, but it gets harder:</p>
+<ul>
+<li><strong>With all three seeds</strong>, you can rebuild it: each seed gives its xpub at the usual multisig path (for most wallets today, <a href="https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki" rel="noopener">BIP 48</a>), and you try the common script types until the first address matches your records.</li>
+<li><strong>With two seeds and the third key&#39;s xpub</strong> (from an old export, a hardware wallet&#39;s registration, or a printout), the same works.</li>
+<li><strong>With two seeds and nothing about the third key</strong>, the addresses can&#39;t be rebuilt, because each one depends on all three public keys. The coins are still there, but nothing can find them.</li>
+</ul>
+<p>That last case is why every key&#39;s backup should carry a copy of the descriptor.</p>
+<h2 id="where-it-goes-wrong">Where it goes wrong</h2>
+<ul>
+<li><strong>The wrong script type.</strong> Native segwit (<code>wsh</code>), nested segwit (<code>sh(wsh(…))</code>) and legacy (<code>sh</code>) give different addresses from the same keys.</li>
+<li><strong><code>multi</code> vs <code>sortedmulti</code>.</strong> One keeps the keys in the listed order, the other sorts them. Mixing them up changes every address.</li>
+<li><strong>A missing passphrase</strong> on one of the seeds gives a different key, so a different wallet.</li>
+<li><strong>Testnet keys on mainnet</strong>, or the reverse. The xpub prefix (<code>xpub</code> vs <code>tpub</code>) is a clue.</li>
+<li><strong>A gap in the address history.</strong> If the old app skipped many addresses, the new software may stop scanning too early. Raise its look-ahead (often called the gap limit) and rescan.</li>
+</ul>
+<p>Practise this once while everything still works, on a test network first (signet or testnet4), so the steps aren&#39;t new on the day you need them. <a href="https://trikey.app/blog/rehearse-bitcoin-recovery">Rehearse your recovery</a> shows how to do it safely.</p>
+<h2 id="how-trikey-plans-for-this">How Trikey plans for this</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. It was designed to be left: everything in this post works for a Trikey wallet in other software.</p>
+<ul>
+<li><strong>A plain, standard script.</strong> Every Trikey wallet is a <code>wsh(sortedmulti(2,…))</code> descriptor on BIP 48 paths, chosen because it&#39;s the one script every major hardware wallet can co-sign. Any multisig-capable wallet can import it and spend with two keys (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>).</li>
+<li><strong>The descriptor travels with the phone&#39;s key.</strong> The phone&#39;s backup is an encrypted file holding key 2 and the descriptor, opened with a recovery code you keep (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>).</li>
+<li><strong>Standard formats throughout.</strong> The wallet core writes descriptors with the BIP 389 <code>&lt;0;1&gt;</code> form and the BIP 380 checksum, and devices sign standard PSBTs.</li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-recover-a-multisig-with-just-two-seed-phrases">Can I recover a multisig with just two seed phrases?</h3>
+<p>Only if you also have the descriptor or the third key&#39;s xpub. The two seeds can sign, but the addresses depend on all three public keys, so without the third the software can&#39;t find the coins.</p>
+<h3 id="which-software-can-import-a-multisig-descriptor">Which software can import a multisig descriptor?</h3>
+<p>Bitcoin Core can, as a watch-only descriptor wallet, and so can several desktop wallets that support multisig. Check the current documentation of the one you choose for &quot;import descriptor&quot; or &quot;multisig from file&quot;.</p>
+<h3 id="do-i-need-the-same-hardware-wallet-brand-as-before">Do I need the same hardware wallet brand as before?</h3>
+<p>No. Any device that supports the script type and multisig signing can sign for any key, once its seed is restored on it.</p>
+<h3 id="is-it-safe-to-paste-my-descriptor-into-a-new-wallet">Is it safe to paste my descriptor into a new wallet?</h3>
+<p>Into software you trust and run yourself, yes: it can&#39;t spend. Never into a website offering to &quot;recover&quot; or &quot;check&quot; your coins. It shows them exactly what you hold.</p>
+<h3 id="should-i-move-the-coins-after-recovering">Should I move the coins after recovering?</h3>
+<p>If a key was lost or may have been seen, yes: to a new wallet whose keys you all hold. If you only changed software, you can keep the wallet as it is.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Rehearse Your Recovery Before You Need It</title>
       <link>https://trikey.app/blog/rehearse-bitcoin-recovery</link>
