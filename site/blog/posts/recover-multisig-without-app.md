@@ -1,11 +1,10 @@
 ---
 title: "Recovering a Multisig Wallet Without the App That Made It"
 description: "How to recover a multisig wallet without its coordinator app: what you need, how to import the descriptor elsewhere, and how two keys sign and send."
-date: 2026-11-26
+date: 2026-12-04
 slug: recover-multisig-without-app
 keywords: [recover multisig wallet without coordinator, multisig recovery, import multisig descriptor, wallet descriptor, psbt, 2-of-3 multisig]
-draft: true
-queue: 24
+draft: false
 ---
 A multisig wallet is usually run by one app, the **coordinator**: it knows every key, builds payments, and passes them to each device to sign. Apps get discontinued, companies close, phones break and app stores remove listings. The coins don't depend on any of that. They sit on the bitcoin network, locked by a script that any software following the standards can rebuild. This post explains what you need to get them out without the original app, how the process works step by step, and where it usually goes wrong.
 
