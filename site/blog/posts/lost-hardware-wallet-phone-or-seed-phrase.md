@@ -90,7 +90,7 @@ Because the wallet is a standard `wsh(sortedmulti(2,…))` descriptor, any two o
 
 The full table, including the cases where a thief and the owner each hold one key, is in the design document's [recovery flows](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows) and [threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model). The site's [pick a key to lose](/#missing) section walks through it with short videos.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) includes a step where you delete the app and restore from your backup, which is worth rehearsing with any wallet.
+**Status:** Trikey is open source and has **not been independently audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) includes a step where you delete the app and restore from your backup, which is worth rehearsing with any wallet.
 
 ## FAQ
 

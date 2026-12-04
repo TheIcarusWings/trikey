@@ -120,7 +120,7 @@ describe('PSBTs to the hosting guardian', () => {
 });
 
 describe('accepting an invite: what is refused before anything is sent', () => {
-  it('needs the disclosure acknowledged, the network right, and on mainnet the pre-alpha consent', async () => {
+  it('needs the disclosure acknowledged, the network right, and on mainnet the not-audited consent', async () => {
     const clock = new ManualClock(Date.now());
     for (const net of ['regtest', 'bitcoin'] as const) {
       const device = new SoftwareHardwareSigner({ mnemonic: MNEMONICS.hardware, network: 'regtest', kind: 'ledger' });

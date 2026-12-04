@@ -35,7 +35,7 @@ and data) or from the small "wallet mode" link on the first screen.
 |---|---|---|
 | **Demo** | Sample data and timers (`src/data/mock.ts`) | development builds and the web |
 | **Simulator** | The real wallet with a software "hardware wallet" and throwaway keys, on regtest: guardian mode (`src/data/real.ts` on `@trikey/wallet`) against a guardian you run on your computer, Recovery Key mode (`src/data/rk-service.ts` on `@trikey/recovery-key`) against the simulated chain from `npm run rk-sim` | |
-| **Real** | The real wallet (either kind) with Ledger, Trezor and QR devices, this phone's secure storage and the network chosen at onboarding: testnet (the default), signet or regtest, or mainnet in guardian mode only, behind a pre-alpha warning the person accepts | release builds on a phone |
+| **Real** | The real wallet (either kind) with Ledger, Trezor and QR devices, this phone's secure storage and the network chosen at onboarding: testnet (the default), signet or regtest, or mainnet in guardian mode only, behind a warning ("not audited, open source") the person accepts | release builds on a phone |
 
 Real needs secure key storage, so the browser preview offers Demo and Simulator only. In the browser the simulator
 keeps everything in memory (a reload starts over).
@@ -80,9 +80,9 @@ not send, vault spends it did not make, stuck refills) runs:
   the scheduler too. Not tried on a device yet; `npm test` runs the same code (`src/data/rk-background-run.ts`) against the
   simulated chain.
 
-## Alpha without developer accounts
+## Without developer accounts
 
-The alpha needs **no Apple Developer, Google Play or Google Cloud account**. What that takes away, and what replaces it:
+Trikey needs **no Apple Developer, Google Play or Google Cloud account**. What that takes away, and what replaces it:
 
 | | Without accounts | Why |
 |---|---|---|

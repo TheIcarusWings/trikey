@@ -8,7 +8,7 @@ describe('Report a problem', () => {
   it('says what the wallet is, never which wallet it is', () => {
     const state = createDemoState('android');
     const text = diagnostics(state, app).join('\n');
-    expect(text).toContain('Trikey 0.1.0 (pre-alpha)');
+    expect(text).toContain('Trikey 0.1.0');
     expect(text).toContain('Phone: android 34');
     const secrets = [
       state.receiveAddress,
@@ -23,8 +23,8 @@ describe('Report a problem', () => {
   });
 
   it('fills in the new-issue page', () => {
-    const url = issueUrl(['Trikey 0.1.0 (pre-alpha)']);
+    const url = issueUrl(['Trikey 0.1.0']);
     expect(url.startsWith('https://github.com/TheIcarusWings/trikey/issues/new?title=')).toBe(true);
-    expect(decodeURIComponent(url.split('&body=')[1])).toContain('```\nTrikey 0.1.0 (pre-alpha)\n```');
+    expect(decodeURIComponent(url.split('&body=')[1])).toContain('```\nTrikey 0.1.0\n```');
   });
 });

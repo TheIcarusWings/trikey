@@ -74,7 +74,7 @@ All three can run a node and an Electrum server well. For privacy, the important
 
 On Umbrel and Start9 the guardian reads the chain from the box's own node by default. One decision cuts across all three: **the platforms' backups leave the guardian out.** Its data holds key 3 (under your passphrase), and a restored copy would roll back the daily-limit accounting. So after a restore you set up a fresh guardian and move the wallet to it with your phone and hardware wallet, exactly as after a lost box ([Trikey Guardian](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#trikey-guardian-docker-container)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

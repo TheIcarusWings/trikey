@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "electrum server privacy, run your own electrum server, bitcoin wallet privacy, electrs, bitcoin node privacy",
-      "wordCount": 1416,
+      "wordCount": 1417,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -178,7 +178,7 @@
 <li><strong>In Recovery Key mode</strong> (no home server), the phone reads the chain from a block explorer API. Today the defaults are public servers, and the design says plainly what that costs. A public server &quot;learns every address of the vault and the spending balance and the phone&#39;s IP address&quot;, but &quot;cannot move or freeze coins&quot;. The setting should point at your own server, and Umbrel and Start9 both run one (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server" rel="noopener">Recovery Key mode</a>).</li>
 </ul>
 <p><a href="/blog/self-hosted-bitcoin-cosigner-umbrel-start9">A bitcoin co-signer on your home server</a> covers the rest of what a home server adds, and <a href="/blog/2-of-3-multisig-explained">2-of-3 multisig explained</a> covers why a multisig wallet has even more addresses to protect.</p>
-<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="can-a-public-electrum-server-steal-my-bitcoin">Can a public Electrum server steal my bitcoin?</h3>
 <p>No. It never sees your private keys and can&#39;t alter what you&#39;ve signed. It can see your whole wallet, link it to your IP address, and hide or delay information.</p>
@@ -192,7 +192,7 @@
 <p>Pasting your address into a public explorer tells that site you&#39;re interested in it, along with your IP address. Use your own explorer (many home servers offer one), or Tor, when looking up your own addresses.</p>
     </div>
     <aside class="post-note" aria-label="About Trikey">
-      <p><strong>Trikey is pre-alpha and not audited.</strong> Don't use it with real funds yet. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
+      <p><strong>Trikey is not independently audited.</strong> Anyone can check its code, but on mainnet use only an amount you can afford to lose. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
       <p class="post-note-links"><a href="/">How Trikey works</a> <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">Help test it</a> <a href="https://github.com/TheIcarusWings/trikey">Source on GitHub</a></p>
     </aside>
   </article>
@@ -266,7 +266,7 @@
         </div>
       </nav>
     </div>
-    <p class="foot-fine">Pre-alpha, not audited: don't use it with real funds. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
+    <p class="foot-fine">Not independently audited: on mainnet, use only an amount you can afford to lose. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
   </div>
 </footer>
 </body>

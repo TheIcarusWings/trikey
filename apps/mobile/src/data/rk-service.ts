@@ -266,7 +266,7 @@ class Service implements RkWalletService {
       const saved = (await kv.get(networkPrefKey(this.mode)).catch(() => null)) as NetworkName | null;
       this.network = found ?? (saved && RK_NETWORKS.includes(saved) ? saved : (this.deps.network ?? 'testnet'));
       // Whatever was asked for (the guardian mode may have saved mainnet), Recovery Key mode stays on the test networks
-      // while the project is pre-alpha (and the app never sets allowMainnet).
+      // (docs/design/public-release.md; the app never sets allowMainnet).
       if (!RK_NETWORKS.includes(this.network)) this.network = 'testnet';
     }
 
@@ -345,7 +345,7 @@ class Service implements RkWalletService {
       esplora: this.esplora(),
       clock: this.deps.clock,
       storageKey: this.walletKey,
-      // The app never sets `allowMainnet`: Recovery Key mode is for test networks while the project is pre-alpha.
+      // The app never sets `allowMainnet`: Recovery Key mode is for test networks only (docs/design/public-release.md).
       config: { refillAmountSats: this.doc.defaults.amountSats, refillCount: this.doc.defaults.count, topUpBelowSats: this.doc.defaults.amountSats },
     };
   }

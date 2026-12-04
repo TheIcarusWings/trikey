@@ -114,7 +114,7 @@ const device = new SoftwareHardwareSigner({ mnemonic: MNEMONICS.hardware, networ
 const provider = new SoftwareHardwareProvider(device);
 const cloud = new MemoryCloudBackupStore();
 const passkey = new MemoryPasskeyPrf();
-passkey.supported = false; // the alpha without developer accounts: no passkeys
+passkey.supported = false; // a build without developer accounts: no passkeys
 const opened: RealWalletService[] = [];
 
 interface Phone {
