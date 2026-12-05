@@ -1,11 +1,10 @@
 ---
 title: "Choosing a Daily Spending Limit for a Bitcoin Wallet"
 description: "How to choose a daily spending limit for a bitcoin wallet: what a limit protects against, what it can't, and a simple way to pick a number you'll live with."
-date: 2026-11-28
+date: 2026-12-05
 slug: daily-spending-limit-bitcoin
 keywords: [daily spending limit bitcoin wallet, bitcoin spending limit, co-signer, stolen phone bitcoin, multisig daily limit]
-draft: true
-queue: 25
+draft: false
 ---
 Bank cards have had daily limits for decades: a stolen card can empty the ATM only so far before the bank says no. Bitcoin itself has no such brake. A valid signature moves any amount, at once and for good. Some self-custody wallets add one back: a co-signer, usually a server or a device you run, that signs everyday payments only up to a limit you set. This post explains what such a limit does, what it can't do, and how to choose a number that protects you without getting in your way.
 
