@@ -7,7 +7,85 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Dust Attacks and Coin Control</title>
+      <link>https://trikey.app/blog/dust-attacks-coin-control</link>
+      <guid isPermaLink="true">https://trikey.app/blog/dust-attacks-coin-control</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What a bitcoin dust attack is, what tiny unexpected payments can reveal about your wallet, and how coin control (labels and freezing) keeps them harmless.</description>
+      <category>bitcoin dust attack</category>
+      <category>dust attack</category>
+      <category>coin control</category>
+      <category>freeze utxo</category>
+      <category>bitcoin privacy</category>
+      <category>utxo labels</category>
+      <content:encoded><![CDATA[<p>You open your wallet and see a payment you didn&#39;t expect: a few hundred satoshis from an address you don&#39;t know. It looks harmless, even generous. Often it is harmless. Sometimes it&#39;s a <strong>dust attack</strong>: a tiny payment sent to watch what you do with it. This post explains what dust is, what such an attack can and can&#39;t do, and how <strong>coin control</strong> (seeing your coins one by one, labelling them, and freezing the ones you don&#39;t want to spend) makes it a non-event.</p>
+<h2 id="coins-not-a-balance">Coins, not a balance</h2>
+<p>A bitcoin wallet doesn&#39;t hold a balance the way a bank account does. It holds separate <strong>coins</strong>, called UTXOs (unspent transaction outputs). Each payment you receive is one coin. When you pay, your wallet picks one or more coins, spends them whole, and sends the leftover back to you as a new coin, the <strong>change</strong>.</p>
+<p>Most wallets do this picking for you and show only the total. That&#39;s convenient, and it&#39;s why a dust attack can work: you don&#39;t see which coins your wallet chose.</p>
+<h2 id="what-dust-means">What &quot;dust&quot; means</h2>
+<p><strong>Dust</strong> is a coin so small that spending it would cost more in fees than it&#39;s worth. Bitcoin Core, the most widely used node software, defines it that way in its relay policy: an output is dust if spending it would cost more than its value at a minimum &quot;dust relay&quot; fee rate. At the default rate, that comes to 546 satoshis for an old-style address and 294 for a native segwit single-key address (<a href="https://github.com/bitcoin/bitcoin/blob/master/src/policy/policy.cpp" rel="noopener">Bitcoin Core&#39;s policy code</a>; checked November 2026). Nodes running that policy won&#39;t relay a new transaction that creates outputs below it.</p>
+<p>In everyday talk, &quot;dust&quot; also means any coin too small to be worth spending at today&#39;s fees, which can be thousands of satoshis when fees are high.</p>
+<h2 id="how-a-dust-attack-works">How a dust attack works</h2>
+<p>The attacker sends tiny coins to many addresses, and then waits.</p>
+<ol>
+<li><strong>The dust lands</strong> as a new coin in your wallet, next to your others.</li>
+<li><strong>You make an ordinary payment</strong> later. Your wallet, picking coins automatically, may include the dust along with your real coins to cover the amount.</li>
+<li><strong>The attacker watches the blockchain.</strong> A transaction that spends several coins together suggests they all belong to one owner. That common assumption is how chain-analysis companies group addresses into wallets.</li>
+<li><strong>Your addresses are linked.</strong> The address that got the dust is now publicly tied to the others in that payment, and to the change. If any of them is already linked to your name (an exchange withdrawal, an invoice, a donation page), the rest may be too.</li>
+</ol>
+<p>The goal is information: which addresses belong together, how much they hold, and who might own them. That can feed targeted phishing, scams that know your balance, or worse.</p>
+<h2 id="what-a-dust-attack-can-t-do">What a dust attack can&#39;t do</h2>
+<ul>
+<li><strong>It can&#39;t take your coins.</strong> Receiving a payment gives nobody any power over your wallet. Your keys are untouched.</li>
+<li><strong>It can&#39;t spend the dust for you.</strong> Only your wallet can include it in a payment.</li>
+<li><strong>It does nothing if you never spend the dust.</strong> An unspent coin reveals no more than the address it sits at.</li>
+</ul>
+<p>So the defence is simple: don&#39;t let the dust be spent together with your other coins.</p>
+<h2 id="look-alike-dust-a-different-trick">Look-alike dust: a different trick</h2>
+<p>Some tiny payments aren&#39;t about privacy at all. In <strong>address poisoning</strong>, the attacker sends dust from an address that starts and ends like one you use, so it shows up in your history. Later, you copy &quot;the usual address&quot; from that list and pay the attacker. <a href="https://trikey.app/blog/address-poisoning-clipboard-malware-daily-limit">Address poisoning and clipboard malware</a> covers that attack. The fix there is never to copy an address from your transaction history.</p>
+<h2 id="coin-control-the-defence">Coin control: the defence</h2>
+<p><strong>Coin control</strong> means managing your coins individually instead of letting the wallet pick blindly. Three tools do most of the work.</p>
+<h3 id="labels">Labels</h3>
+<p>Give each coin a short note when it arrives: &quot;salary&quot;, &quot;exchange withdrawal&quot;, &quot;from Alex&quot;, &quot;unknown dust&quot;. Labels show you at a glance which coins are safe to spend together and which aren&#39;t. <a href="https://github.com/bitcoin/bips/blob/master/bip-0329.mediawiki" rel="noopener">BIP 329</a> is a standard format for exporting labels, so they can move with you between wallets that support it.</p>
+<h3 id="freezing">Freezing</h3>
+<p><strong>Freeze</strong> a coin you don&#39;t want to spend: unexpected dust, or a coin whose history you&#39;d rather keep apart from the rest. A frozen coin stays in your wallet, but automatic selection skips it. This is the main defence against a dust attack: freeze the dust and forget it.</p>
+<h3 id="choosing-coins-by-hand">Choosing coins by hand</h3>
+<p>For a payment where privacy matters, pick the coins yourself. Avoid spending coins with different origins together, such as a coin from a KYC exchange alongside one you received privately, because the payment will link them on-chain for good.</p>
+<h2 id="what-to-do-when-unexpected-dust-arrives">What to do when unexpected dust arrives</h2>
+<ol>
+<li><strong>Don&#39;t spend it, and don&#39;t send it back.</strong> Returning it is a transaction that links your coin publicly, which is exactly what the sender wants.</li>
+<li><strong>Freeze it</strong> if your wallet supports coin control, and label it &quot;unknown dust&quot;.</li>
+<li><strong>Don&#39;t trust any address it came from.</strong> Never copy that address, or anything that looks like one of yours, from your history.</li>
+<li><strong>Ignore any message that comes with it.</strong> A transaction can carry text, and some dust arrives with &quot;claim your reward&quot; links. They lead to phishing sites. <a href="https://trikey.app/blog/seed-phrase-phishing">Seed phrase phishing</a> shows the scripts they follow.</li>
+</ol>
+<p>If the dust is large enough to be worth having one day, you can spend it later on its own, to an address you don&#39;t mind linking. Most of the time, leaving it frozen is the right answer.</p>
+<h2 id="consolidating-small-coins-carefully">Consolidating small coins, carefully</h2>
+<p>Lots of small coins of your own cost more to spend, because each one adds an input to a payment. <strong>Consolidating</strong> them (sending them together to yourself in one transaction, when fees are low) saves fees later. Just remember it also links every coin you include, so leave out frozen dust and coins you want to keep apart. In a multisig wallet this matters more: a 2-of-3 native segwit input is about 105 virtual bytes against about 68 for a single key, so each extra coin costs more to spend.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. The app has coin control built in (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#coin-control-decided-2026-11-05-built" rel="noopener">coin control</a>):</p>
+<ul>
+<li><p><strong>A coin list</strong> with each coin&#39;s amount, confirmations and where it came from (a payment you made, one you received, or change), and a label you set.</p></li>
+<li><p><strong>Freeze.</strong> A frozen coin is skipped by automatic selection, &quot;Send max&quot; and Consolidate, and the app refuses a manual pick of it until you unfreeze it.</p></li>
+<li><p><strong>Pick coins on Send.</strong> If the coins you pick carry different labels, the review screen warns that spending them together links them on-chain.</p></li>
+<li><p><strong>Consolidate</strong>, by default at the slow fee speed, and the app says whether fees are low right now. A consolidation counts against the daily limit only by its fee, because its output returns to the wallet as change.</p></li>
+<li><p><strong>Labels travel with you.</strong> Labels and freezes live on the phone and in its encrypted backup, and export and import in BIP 329.</p></li>
+<li><p><strong>Dust doesn&#39;t block a recovery.</strong> If you recover through the guardian (<a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a>), coins that arrive after the recovery starts, dust or a late deposit, can be added to the sweep to the same destination (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>).</p></li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-a-dust-attack-dangerous">Is a dust attack dangerous?</h3>
+<p>Not to your coins directly: nobody can take anything by sending you a payment. The risk is to your privacy, if the dust is spent together with your other coins, and to your attention, if it comes with a phishing message.</p>
+<h3 id="should-i-send-the-dust-back">Should I send the dust back?</h3>
+<p>No. Sending it anywhere links it to your other coins, and to you, on-chain. Freeze it and leave it.</p>
+<h3 id="my-wallet-has-no-coin-control-what-can-i-do">My wallet has no coin control. What can I do?</h3>
+<p>Avoid spending until you can choose coins, or move to a wallet that offers coin control and freezing. Some wallets let you send &quot;all coins except&quot; particular ones; check yours.</p>
+<h3 id="can-i-get-rid-of-dust">Can I get rid of dust?</h3>
+<p>You don&#39;t need to. A frozen coin costs nothing to keep. If you ever empty the wallet, you can spend it then, knowing it links to whatever it&#39;s spent with.</p>
+<h3 id="why-did-i-receive-a-few-hundred-sats-from-a-stranger">Why did I receive a few hundred sats from a stranger?</h3>
+<p>Often because your address was public (a donation page, a forum post, an old transaction) and someone sent dust to many addresses at once. It doesn&#39;t mean your wallet was hacked.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Choosing a Daily Spending Limit for a Bitcoin Wallet</title>
       <link>https://trikey.app/blog/daily-spending-limit-bitcoin</link>
