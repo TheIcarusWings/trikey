@@ -257,6 +257,81 @@
 <p>Don&#39;t set the device up. Photograph the package, contact the maker through its official site, and follow its advice.</p>]]></content:encoded>
     </item>
     <item>
+      <title>Bitcoin Timelocks Explained: CSV, CLTV and Waiting Periods</title>
+      <link>https://trikey.app/blog/timelocks-explained</link>
+      <guid isPermaLink="true">https://trikey.app/blog/timelocks-explained</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Bitcoin timelocks explained in plain words: absolute and relative locks, CLTV and CSV, how they&apos;re used for vaults and inheritance, and their limits.</description>
+      <category>bitcoin timelock explained</category>
+      <category>CheckLockTimeVerify</category>
+      <category>CheckSequenceVerify</category>
+      <category>nLockTime</category>
+      <category>relative timelock</category>
+      <category>bitcoin inheritance</category>
+      <content:encoded><![CDATA[<p>Bitcoin can say &quot;not yet&quot;. A payment can be valid only after a certain block or date, and a coin can be locked so it can&#39;t move until some time has passed. These <strong>timelocks</strong> are behind many of the safety features people want from self-custody: inheritance plans that open after a year, vaults that give you time to react to a theft, and spending limits that hold even without a server. This post explains the four kinds of timelock in plain words, how they&#39;re used, and what they can&#39;t do.</p>
+<h2 id="two-questions-when-and-since-when">Two questions: when, and since when</h2>
+<p>Every timelock answers one of two questions.</p>
+<ul>
+<li><strong>Absolute:</strong> &quot;not before block 950,000&quot; or &quot;not before 1 June 2027&quot;. The lock points at a fixed moment on the blockchain&#39;s clock.</li>
+<li><strong>Relative:</strong> &quot;not until 1,008 blocks after the coin was received&quot;. The lock counts from when the coin being spent was confirmed.</li>
+</ul>
+<p>And each can be set in one of two places.</p>
+<ul>
+<li><strong>On the transaction:</strong> the payment itself says it can&#39;t be mined before a certain time. Anyone holding the keys can simply make a different payment without the lock.</li>
+<li><strong>In the script:</strong> the coin&#39;s spending conditions include the lock, so <em>every</em> payment from it must respect it. This is the kind that protects you from someone who has your keys.</li>
+</ul>
+<p>Two places times two kinds gives the four tools below.</p>
+<h2 id="absolute-locks-nlocktime-and-cltv">Absolute locks: nLockTime and CLTV</h2>
+<p><strong>nLockTime</strong> is a field every bitcoin transaction has. If it&#39;s set, the transaction can&#39;t be included in a block until the chain reaches that height or time. A value below 500,000,000 is read as a block height, and anything above it as a Unix timestamp. Wallets often set it to the current height as a small privacy and fee-sniping measure.</p>
+<p>On its own, nLockTime doesn&#39;t lock a coin. It&#39;s a property of one signed transaction. Whoever holds the keys can sign another transaction without it.</p>
+<p><strong>CHECKLOCKTIMEVERIFY (CLTV)</strong>, added by <a href="https://github.com/bitcoin/bips/blob/master/bip-0065.mediawiki" rel="noopener">BIP 65</a>, puts an absolute lock into the coin&#39;s script. The script says, in effect, &quot;this key can only spend after block X&quot;. Any transaction spending it must carry an nLockTime at least that late, so no one can move the coin early, whatever keys they hold.</p>
+<p>Typical use: <strong>inheritance</strong>. A wallet can have a normal spending path for you and a second path, say an heir&#39;s key, that only becomes valid after a date. If you&#39;re still around, you move the coins to a fresh wallet before that date to reset it.</p>
+<h2 id="relative-locks-nsequence-and-csv">Relative locks: nSequence and CSV</h2>
+<p><strong>Relative lock-time</strong> (<a href="https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki" rel="noopener">BIP 68</a>) reuses each input&#39;s sequence number to say &quot;this input can&#39;t be mined until N blocks (or N × 512 seconds) after the coin it spends was confirmed&quot;. Only 16 bits are used, so the longest relative lock is 65,535 blocks, about a year and three months, or about a year in time units.</p>
+<p><strong>CHECKSEQUENCEVERIFY (CSV)</strong>, added by <a href="https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki" rel="noopener">BIP 112</a>, puts that relative lock into the script, the same way CLTV does for absolute time. A coin locked with CSV can&#39;t move until it has been confirmed for long enough, however many keys you hold.</p>
+<p>Typical uses:</p>
+<ul>
+<li><strong>Vaults and recovery paths:</strong> &quot;the backup key can spend, but only after the coin has sat still for 30 days&quot;. If someone starts using the backup key, the owner has a month to notice and move the coins first.</li>
+<li><strong>Lightning channels</strong>, which use CSV to give each side time to respond to an old, cheating channel state.</li>
+</ul>
+<h2 id="which-clock">Which clock?</h2>
+<p>Time-based locks don&#39;t use your phone&#39;s clock, or even the latest block&#39;s own timestamp. Since <a href="https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki" rel="noopener">BIP 113</a>, they use the <strong>median time past</strong>: the median timestamp of the last 11 blocks. It runs about an hour behind real time and can&#39;t be pushed forward by a single miner.</p>
+<p>Block-based locks count blocks. On average a block comes every 10 minutes, about 144 a day, but the pace varies. A lock of 1,008 blocks is &quot;about a week&quot;, not exactly a week.</p>
+<h2 id="what-timelocks-can-t-do">What timelocks can&#39;t do</h2>
+<ul>
+<li><strong>They can&#39;t be undone.</strong> A coin locked until next year stays locked until next year, even if you need it today. Test any timelocked setup with small amounts first, ideally on a test network.</li>
+<li><strong>They don&#39;t watch for you.</strong> A recovery path that opens after 30 days only helps if someone notices within those 30 days. A lock needs alerts, or a habit of checking, to protect anything.</li>
+<li><strong>They need wallet support.</strong> A script with timelocks has to be understood by every device that signs for it. Many wallets and hardware wallets support descriptors and <a href="https://bitcoin.sipa.be/miniscript/" rel="noopener">miniscript</a> for this today, but not all. Check every device before you rely on one.</li>
+<li><strong>Lock times are limits, not schedules.</strong> A transaction that becomes valid after a lock still needs someone to sign it, or to have signed it in advance, and broadcast it.</li>
+</ul>
+<h2 id="timelocks-you-sign-and-waiting-periods-a-co-signer-enforces">Timelocks you sign, and waiting periods a co-signer enforces</h2>
+<p>Not every &quot;waiting period&quot; in a bitcoin wallet is an on-chain timelock. There are two different designs:</p>
+<ul>
+<li><strong>A timelock in the script or in pre-signed transactions.</strong> Bitcoin itself enforces it. Nobody can shorten it, and nobody needs to be online for it to hold. The cost is the limits above: support from every signing device, and no way to change your mind.</li>
+<li><strong>A delay enforced by a co-signer.</strong> A key holder (a server, or a box you run) refuses to sign a recovery until a waiting period has passed, and sends alerts in the meantime. It works with the plainest multisig script, which every hardware wallet supports, and it can be cancelled. The cost is that it depends on that co-signer following its rules.</li>
+</ul>
+<p>Both are useful, and they protect different things. The first is stronger against someone who compromises the co-signer. The second is more flexible, and works with every device.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. It uses both kinds of waiting period, in different places.</p>
+<ul>
+<li><strong>The guardian&#39;s Delay &amp; Notify is a co-signer delay.</strong> If your phone is lost, a recovery waits 7, 14 or 30 days with daily alerts, and any of your devices or alert contacts can cancel it. The guardian co-signs only once three clocks agree: its own clock, the chain&#39;s median time past, and the number of blocks since the start (144 per day on public networks). So a box with a wrong clock can&#39;t shorten it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>). The script stays plain <code>wsh(sortedmulti(2,…))</code> so every major hardware wallet can co-sign it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>). <a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a> explains the whole flow.</li>
+<li><strong>Recovery Key mode uses BIP 68 relative timelocks.</strong> For people without a home server, the phone&#39;s spending balance is refilled from the vault by a chain of payments the phone and the hardware wallet sign in advance. Each refill carries a relative lock of 1,008 blocks, so at most one refill confirms in any 1,008-block window, whoever holds the chain (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server" rel="noopener">Recovery Key mode</a>). This mode is built, and for now it is in the separate Trikey Test app (<a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md" rel="noopener">feature stages</a>).</li>
+</ul>
+<p><a href="https://trikey.app/blog/bitcoin-inheritance-without-a-company">Bitcoin inheritance without a company</a> covers how a waiting period fits into an inheritance plan.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-s-the-difference-between-cltv-and-csv">What&#39;s the difference between CLTV and CSV?</h3>
+<p>CLTV locks a coin until a fixed block height or date. CSV locks it until a number of blocks or a length of time has passed since the coin was confirmed. Both are in the coin&#39;s script, so they bind every payment from it.</p>
+<h3 id="can-i-lock-my-own-bitcoin-so-i-can-t-spend-it-for-a-year">Can I lock my own bitcoin so I can&#39;t spend it for a year?</h3>
+<p>Yes, with a CLTV script, but wallets rarely offer it, and there&#39;s no undo. If you lose access to the script details, the coins can be stuck for good. Try it with a small amount on a test network first.</p>
+<h3 id="how-long-can-a-relative-timelock-be">How long can a relative timelock be?</h3>
+<p>Up to 65,535 blocks (roughly 15 months) or 65,535 units of 512 seconds (roughly a year), because BIP 68 uses only 16 bits of the sequence number.</p>
+<h3 id="do-timelocks-cost-more-in-fees">Do timelocks cost more in fees?</h3>
+<p>A little. The script gets longer, and so does the data needed to spend it. For a few extra conditions the difference is small, but it adds up over many payments.</p>
+<h3 id="does-my-wallet-use-timelocks-already">Does my wallet use timelocks already?</h3>
+<p>Probably, without your noticing: many wallets set nLockTime to the current block height on every transaction. That&#39;s a small anti-fee-sniping measure, not a lock on your coins.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Dust Attacks and Coin Control</title>
       <link>https://trikey.app/blog/dust-attacks-coin-control</link>
       <guid isPermaLink="true">https://trikey.app/blog/dust-attacks-coin-control</guid>
