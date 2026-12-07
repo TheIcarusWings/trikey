@@ -2,6 +2,7 @@
 title: "Reproducible Builds: Checking the App Matches the Code"
 description: "What a reproducible build is, why it matters for a bitcoin wallet, what it proves and doesn't, and how to check a release yourself or trust someone who did."
 date: 2026-11-30
+updated: 2026-12-07
 slug: reproducible-builds-wallets
 keywords: [reproducible builds bitcoin wallet, reproducible builds, verify wallet app, open source wallet, supply chain security]
 draft: false
@@ -61,7 +62,7 @@ Expect it to take from a few minutes to an hour or so, and a fair amount of disk
 
 ## How Trikey does it
 
-[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. Two of those keys are made by software Trikey ships, so its releases are built to be checked:
+[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. (A printed Recovery Key in place of the home server is built too, and for now it is in the separate Trikey Test app: [feature stages](https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md).) Two of those keys are made by software Trikey ships, so its releases are built to be checked:
 
 - **The guardian image is reproducible.** Building a release tag gives the same Docker image, byte for byte, as the one published. A release's image is only shipped once two more clean builds of the tag in CI gave exactly the same digest ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)). The steps to check it yourself take about fifteen minutes ([verify a release](https://github.com/TheIcarusWings/trikey/blob/main/packaging/VERIFY.md)).
 - **The Android APKs can be rebuilt and compared,** from the first release after 0.1.27-alpha: every byte matches except the signature, and the published APK's signature is valid and the release key's ([verify a release](https://github.com/TheIcarusWings/trikey/blob/main/packaging/VERIFY.md#rebuild-the-android-apk)).
