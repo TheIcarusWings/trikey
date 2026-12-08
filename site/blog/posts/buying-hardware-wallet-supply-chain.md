@@ -1,11 +1,10 @@
 ---
 title: "Buying a Hardware Wallet: Supply-Chain Checks That Matter"
 description: "How to buy a hardware wallet safely: where to buy, what to check when it arrives, the pre-set seed scam, and why your own setup steps matter most."
-date: 2026-12-01
+date: 2026-12-08
 slug: buying-hardware-wallet-supply-chain
 keywords: [hardware wallet supply chain attack, buy hardware wallet safely, tampered hardware wallet, pre-seeded hardware wallet scam, hardware wallet setup]
-draft: true
-queue: 28
+draft: false
 ---
 A hardware wallet is meant to be the one device you can trust when your computer and phone can't be. That trust starts before you ever turn it on: with where you bought it, what was in the box, and how you set it up. A **supply-chain attack** is any attack that happens between the factory and your first use, from a tampered package to a fake device to a "helpful" pre-written seed phrase. This post covers what those attacks look like, which checks really matter, and which worries you can drop.
 
