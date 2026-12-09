@@ -11,7 +11,11 @@
   </url>
   <url>
     <loc>https://trikey.app/blog</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/air-gapped-qr-signing</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://trikey.app/blog/buying-hardware-wallet-supply-chain</loc>

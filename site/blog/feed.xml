@@ -7,7 +7,87 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Air-Gapped Signing with QR Codes: What It Protects</title>
+      <link>https://trikey.app/blog/air-gapped-qr-signing</link>
+      <guid isPermaLink="true">https://trikey.app/blog/air-gapped-qr-signing</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What an air-gapped bitcoin wallet with QR codes protects, what it doesn&apos;t, how animated QR PSBTs work, and the checks that matter on the device&apos;s screen.</description>
+      <category>air gapped bitcoin wallet qr</category>
+      <category>air-gapped signing</category>
+      <category>animated qr psbt</category>
+      <category>BBQr</category>
+      <category>UR</category>
+      <category>hardware wallet camera</category>
+      <content:encoded><![CDATA[<p>Some hardware wallets never plug into anything. They have a camera and a screen, and every payment travels between them and your phone or computer as <strong>QR codes</strong>: the app shows a code, the device scans it, and the device shows a code back. This is called <strong>air-gapped signing</strong>, because there&#39;s no cable or radio link, only light. It sounds like the most secure option, and in some ways it is. This post explains what an air gap protects, what it doesn&#39;t, and how to use one well.</p>
+<h2 id="how-qr-signing-works">How QR signing works</h2>
+<p>A payment from a hardware wallet is usually a <strong>PSBT</strong>, a partially signed bitcoin transaction (<a href="https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki" rel="noopener">BIP 174</a>): the app builds it, the device signs it, the app sends it. <a href="https://trikey.app/blog/psbt-explained">PSBTs explained</a> covers the format. With QR codes, the round trip looks like this:</p>
+<ol>
+<li>The wallet app builds the PSBT and shows it as a QR code on its screen.</li>
+<li>The hardware wallet&#39;s camera scans it. The device shows what it&#39;s about to sign: each output&#39;s address and amount, and the fee.</li>
+<li>You check that on the device&#39;s screen and approve.</li>
+<li>The device shows the signed PSBT as a QR code, and the app scans it back.</li>
+</ol>
+<p>A PSBT is often too big for one QR code, especially for multisig, which carries several keys and scripts. So it&#39;s split into a series of codes that play as an <strong>animation</strong>. Two formats are common:</p>
+<ul>
+<li><strong>UR</strong> (Uniform Resources), from Blockchain Commons, splits data into parts the reader can collect in any order (<a href="https://github.com/BlockchainCommons/Research/blob/master/papers/bcr-2020-005-ur.md" rel="noopener">UR specification</a>).</li>
+<li><strong>BBQr</strong>, from Coinkite, encodes PSBTs and transactions into a series of QR codes, with optional compression, designed to work on devices with very little memory (<a href="https://github.com/coinkite/BBQr" rel="noopener">BBQr</a>).</li>
+</ul>
+<p>Your app and your device need to speak the same one. Many speak both.</p>
+<h2 id="what-an-air-gap-protects">What an air gap protects</h2>
+<ul>
+<li><strong>No data channel for malware.</strong> A USB or Bluetooth connection is a two-way link that a compromised computer or phone can probe, attack, or use to send malformed data. A camera only accepts images, and the device decides what to show back. That&#39;s a much smaller surface.</li>
+<li><strong>No drivers or pairing.</strong> Nothing to install, no Bluetooth pairing to spoof, and no cable that might carry power or data you didn&#39;t expect.</li>
+<li><strong>A clear moment of intent.</strong> Every signature needs you to hold the device up and scan. Nothing can be signed silently in the background.</li>
+<li><strong>Easy inspection.</strong> Anyone can read what the QR codes contain. With a cable, you&#39;d need special tools to see what passes between the two devices.</li>
+</ul>
+<h2 id="what-it-doesn-t-protect">What it doesn&#39;t protect</h2>
+<p>An air gap removes a channel. It doesn&#39;t fix the reasons people actually lose money.</p>
+<ul>
+<li><strong>A swapped address is still a swapped address.</strong> If malware on your phone builds a PSBT that pays the attacker, the QR code carries that PSBT faithfully. Only your check of the address on the device&#39;s screen catches it. <a href="https://trikey.app/blog/verify-bitcoin-address-hardware-wallet">How to check a bitcoin address on your hardware wallet</a> covers that check.</li>
+<li><strong>Change still needs proof.</strong> In a multisig, the device can confirm that change returns to your wallet only if the wallet is registered on it. Otherwise it may show the change as an unknown output, or not check it at all.</li>
+<li><strong>The seed is the seed.</strong> An air-gapped device whose seed words are photographed, typed into a website, or stored badly is no safer than any other. <a href="https://trikey.app/blog/seed-phrase-storage">Storing a seed phrase</a> covers that part.</li>
+<li><strong>Firmware and supply chain.</strong> An air gap doesn&#39;t help if the device itself, or its firmware, isn&#39;t genuine. Buy from the maker and update only through its official process.</li>
+<li><strong>Data can leave through the screen.</strong> In principle, malicious firmware could leak information through the QR codes it shows. Open-source, reproducible firmware and a device from a trusted source are what protect against that, not the air gap itself.</li>
+</ul>
+<p>So an air gap is a real improvement against one kind of attack: a compromised computer reaching into the device over a cable. It&#39;s not a substitute for checking what you sign.</p>
+<h2 id="using-an-air-gapped-device-well">Using an air-gapped device well</h2>
+<ol>
+<li><strong>Register the multisig wallet on the device</strong> before using it, by scanning the wallet&#39;s descriptor or setup file. The device can then check addresses and change for itself.</li>
+<li><strong>Check the first receive address</strong> on the device&#39;s own screen against the app.</li>
+<li><strong>On every payment, read the destination and amount on the device</strong>, not on the phone. Check the fee too.</li>
+<li><strong>Keep the camera&#39;s view clean.</strong> Scan in good light, and if a scan stalls, let the animation loop rather than restarting the app. Fountain-coded formats fill in the missing parts as they loop.</li>
+<li><strong>Update firmware from the maker&#39;s site</strong>, usually by a microSD card for air-gapped devices, and verify the file if the maker tells you how.</li>
+</ol>
+<h2 id="qr-usb-or-bluetooth">QR, USB or Bluetooth?</h2>
+<p>Each link has trade-offs, and none replaces the screen check.</p>
+<ul>
+<li><strong>QR:</strong> the smallest attack surface and easy to audit. It&#39;s slower for big multisig payments, and needs a camera and decent light.</li>
+<li><strong>USB:</strong> fast and reliable. The cable is a full data channel to the computer.</li>
+<li><strong>Bluetooth:</strong> convenient with a phone. Adds pairing and a radio link, which the device&#39;s own security has to handle.</li>
+</ul>
+<p>For a multisig vault you use a few times a year, the extra seconds of QR are rarely a burden. For a device you sign with daily, convenience matters more. <a href="https://trikey.app/blog/hardware-wallet-for-multisig">Choosing a hardware wallet for multisig</a> covers the other features to compare.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server.</p>
+<ul>
+<li><strong>QR support is built.</strong> The app signs PSBTs with air-gapped devices over animated QR, in both UR and BBQr. It also signs messages over a text QR, which the guardian uses to check approvals, on the models that can (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>; <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#hardware-wallets-by-feature" rel="noopener">hardware wallets by feature</a>).</li>
+<li><strong>Not in the public app yet.</strong> The QR devices are at the <code>preview</code> stage, so the public app doesn&#39;t offer them until they&#39;ve been tested on real devices. Today the public app pairs with Ledger (<a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md" rel="noopener">feature stages</a>).</li>
+<li><strong>Some devices only co-sign payments.</strong> SeedSigner can&#39;t sign Trikey&#39;s approval messages at the multisig path without signing blind, so the design offers it for payments only, rather than trade a clear on-screen check for convenience (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#hardware-wallets-by-feature" rel="noopener">hardware wallets by feature</a>).</li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-an-air-gapped-hardware-wallet-more-secure">Is an air-gapped hardware wallet more secure?</h3>
+<p>It removes one way to attack the device: a direct data link from a compromised computer or phone. It doesn&#39;t stop you approving a payment to a wrong address, so the screen check matters just as much.</p>
+<h3 id="why-does-the-qr-code-keep-changing">Why does the QR code keep changing?</h3>
+<p>The payment is too large for one code, so it&#39;s split into parts shown as an animation. The device collects them as they loop. With fountain-coded formats, parts can arrive in any order.</p>
+<h3 id="my-device-won-t-read-the-animated-qr-what-can-i-try">My device won&#39;t read the animated QR. What can I try?</h3>
+<p>More light, a steadier hand, the phone&#39;s screen brightness up, and a little distance so the whole code fits in the camera&#39;s view. Check that the app and the device use the same format (UR or BBQr).</p>
+<h3 id="can-a-qr-code-contain-malware">Can a QR code contain malware?</h3>
+<p>A QR code is just data. What matters is how the device parses it, which is why firmware updates and open-source code matter. A well-built device treats every scanned code as untrusted input and shows you what it means before signing.</p>
+<h3 id="do-i-still-need-to-check-the-address-on-the-device">Do I still need to check the address on the device?</h3>
+<p>Yes. An air gap protects the channel, not the content. If the phone built a payment to the wrong address, the device will faithfully show it, and only you can catch it.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Buying a Hardware Wallet: Supply-Chain Checks That Matter</title>
       <link>https://trikey.app/blog/buying-hardware-wallet-supply-chain</link>

@@ -1,11 +1,10 @@
 ---
 title: "Air-Gapped Signing with QR Codes: What It Protects"
 description: "What an air-gapped bitcoin wallet with QR codes protects, what it doesn't, how animated QR PSBTs work, and the checks that matter on the device's screen."
-date: 2026-12-02
+date: 2026-12-09
 slug: air-gapped-qr-signing
 keywords: [air gapped bitcoin wallet qr, air-gapped signing, animated qr psbt, BBQr, UR, hardware wallet camera]
-draft: true
-queue: 29
+draft: false
 ---
 Some hardware wallets never plug into anything. They have a camera and a screen, and every payment travels between them and your phone or computer as **QR codes**: the app shows a code, the device scans it, and the device shows a code back. This is called **air-gapped signing**, because there's no cable or radio link, only light. It sounds like the most secure option, and in some ways it is. This post explains what an air gap protects, what it doesn't, and how to use one well.
 
