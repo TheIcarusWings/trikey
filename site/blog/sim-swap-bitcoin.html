@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The Trikey logo, a triangle of three dots, next to the words: A 2-of-3 multisig bitcoin wallet. No company holds a key.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-29">
-<meta property="article:modified_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-11-30">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -42,11 +42,11 @@
       "url": "https://trikey.app/blog/sim-swap-bitcoin",
       "mainEntityOfPage": "https://trikey.app/blog/sim-swap-bitcoin",
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-11-30",
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "sim swap bitcoin, sim swap attack, sms two factor authentication, crypto exchange security, self-custody",
-      "wordCount": 1374,
+      "wordCount": 1394,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -128,7 +128,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trikey</a></li><li><a href="/blog">Blog</a></li></ol></nav>
       <h1>SIM Swaps: Why a Text Message Can&#39;t Protect Bitcoin</h1>
       <p class="post-dek">How a SIM swap works, why SMS codes can&#39;t protect bitcoin, what the FBI recommends, and how to set up accounts and wallets so a lost number costs nothing.</p>
-      <p class="post-meta"><time datetime="2026-11-29">29 November 2026</time> · 6 min read</p>
+      <p class="post-meta"><time datetime="2026-11-29">29 November 2026</time> · Updated <time datetime="2026-11-30">30 November 2026</time> · 6 min read</p>
     </header>
     <div class="prose">
 <p>One morning your phone shows &quot;No service&quot;. You restart it and nothing changes. Meanwhile, someone else&#39;s phone has your phone number. They&#39;re resetting your email password with the code texted to &quot;you&quot;, and then your exchange account, and then withdrawing. This is a <strong>SIM swap</strong>, and it has emptied a lot of crypto accounts without anyone touching a seed phrase or a wallet. This post explains how it works, why a text message is the weak point, and how to set things up so losing your number is an annoyance, not a disaster.</p>
@@ -182,7 +182,7 @@
 <li><strong>Expect follow-up scams.</strong> People who&#39;ve just been robbed are prime targets for fake &quot;recovery services&quot;. <a href="/blog/seed-phrase-phishing">Seed phrase phishing</a> covers that script.</li>
 </ol>
 <h2 id="how-trikey-avoids-the-phone-number-entirely">How Trikey avoids the phone number entirely</h2>
-<p><a href="/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. Nothing in it depends on a phone number:</p>
+<p><a href="/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. (A printed Recovery Key in place of the home server is built too, and for now it is in the separate Trikey Test app: <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md" rel="noopener">feature stages</a>.) Nothing in it depends on a phone number:</p>
 <ul>
 <li><strong>No accounts and no SMS.</strong> There&#39;s no Trikey company and no login to recover. The phone talks to your own guardian over encrypted nostr messages: outbound-only connections with no accounts (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>).</li>
 <li><strong>The phone key lives in the phone, not the number.</strong> Key 2 is encrypted with a key from the phone&#39;s secure chip and unlocked with biometrics. A SIM swap moves your number, not that key (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>).</li>

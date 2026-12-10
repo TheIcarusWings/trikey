@@ -2,6 +2,7 @@
 title: "SIM Swaps: Why a Text Message Can't Protect Bitcoin"
 description: "How a SIM swap works, why SMS codes can't protect bitcoin, what the FBI recommends, and how to set up accounts and wallets so a lost number costs nothing."
 date: 2026-11-29
+updated: 2026-11-30
 slug: sim-swap-bitcoin
 keywords: [sim swap bitcoin, sim swap attack, sms two factor authentication, crypto exchange security, self-custody]
 draft: false
@@ -68,7 +69,7 @@ Rules are tightening too. In the US, the FCC adopted rules in November 2023 requ
 
 ## How Trikey avoids the phone number entirely
 
-[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. Nothing in it depends on a phone number:
+[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. (A printed Recovery Key in place of the home server is built too, and for now it is in the separate Trikey Test app: [feature stages](https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md).) Nothing in it depends on a phone number:
 
 - **No accounts and no SMS.** There's no Trikey company and no login to recover. The phone talks to your own guardian over encrypted nostr messages: outbound-only connections with no accounts ([design decisions](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far)).
 - **The phone key lives in the phone, not the number.** Key 2 is encrypted with a key from the phone's secure chip and unlocked with biometrics. A SIM swap moves your number, not that key ([mobile app](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native)).
