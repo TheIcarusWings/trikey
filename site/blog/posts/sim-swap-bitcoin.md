@@ -75,7 +75,7 @@ Rules are tightening too. In the US, the FCC adopted rules in November 2023 requ
 - **Recovery doesn't trust a text.** Replacing a lost phone means the hardware wallet and the guardian together, after a waiting period with alerts, or restoring from your encrypted backup with its recovery code ([recovery flows](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows)). [Delay & Notify](/blog/delay-and-notify-time-locked-recovery) explains the waiting period.
 - **Alerts go to channels you choose:** nostr messages, email through your own account, ntfy, a webhook or Telegram. None of them is SMS. A Telegram account is tied to a phone number, though, so if you use it for alerts, turn on Telegram's own two-step password as well ([alerts beyond nostr](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#alerts-beyond-nostr-email-ntfy-webhook-telegram)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

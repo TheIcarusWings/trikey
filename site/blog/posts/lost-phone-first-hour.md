@@ -71,7 +71,7 @@ People who've just lost a phone get targeted:
 - **A new phone with your backup is immediate.** Restore the phone key from your encrypted backup file and recovery code. There's no waiting ([recovery flows](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows)).
 - **A new phone without a backup takes the waiting period.** Your hardware wallet and the guardian move everything to a new wallet after a delay of 7, 14 or 30 days, with daily alerts to you and your contacts, so a thief can't do the same quietly ([Delay & Notify](/blog/delay-and-notify-time-locked-recovery)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

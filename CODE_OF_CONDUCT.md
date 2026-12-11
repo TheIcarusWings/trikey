@@ -22,7 +22,8 @@ Examples of unacceptable behaviour:
 - Harassment, trolling, insulting or derogatory comments, and personal or political attacks
 - Publishing others' private information without permission
 - Conduct that would be inappropriate in a professional setting
-- Encouraging anyone to put real funds at risk while Trikey is pre-alpha and unaudited
+- Encouraging anyone to put more real funds at risk than they can afford to lose while Trikey is not independently
+  audited
 
 ## Security reports
 

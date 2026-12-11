@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "what is a psbt, partially signed bitcoin transaction, multisig signing, air-gapped signing, hardware wallet",
-      "wordCount": 1667,
+      "wordCount": 1668,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -189,7 +189,7 @@
 <li><strong>The vault is a standard script.</strong> <code>wsh(sortedmulti(2,…))</code> on BIP 48 paths, so any multisig-capable wallet can build and sign PSBTs for it without Trikey (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>).</li>
 </ul>
 <p><a href="/blog/hardware-wallet-for-multisig">Choosing a hardware wallet for multisig</a> compares what different devices show when they sign.</p>
-<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="is-a-psbt-file-dangerous-to-share">Is a PSBT file dangerous to share?</h3>
 <p>It holds no private keys, so it can&#39;t be used to spend on its own. It does reveal the coins and addresses involved, so treat it as private, like a bank statement.</p>
@@ -203,7 +203,7 @@
 <p>The PSBT is larger than one QR code can hold, so it&#39;s split into frames. Hold the camera steady until every frame has been read; the order doesn&#39;t matter.</p>
     </div>
     <aside class="post-note" aria-label="About Trikey">
-      <p><strong>Trikey is pre-alpha and not audited.</strong> Don't use it with real funds yet. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
+      <p><strong>Trikey is not independently audited.</strong> Anyone can check its code, but on mainnet use only an amount you can afford to lose. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
       <p class="post-note-links"><a href="/">How Trikey works</a> <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">Help test it</a> <a href="https://github.com/TheIcarusWings/trikey">Source on GitHub</a></p>
     </aside>
   </article>
@@ -277,7 +277,7 @@
         </div>
       </nav>
     </div>
-    <p class="foot-fine">Pre-alpha, not audited: don't use it with real funds. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
+    <p class="foot-fine">Not independently audited: on mainnet, use only an amount you can afford to lose. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
   </div>
 </footer>
 </body>

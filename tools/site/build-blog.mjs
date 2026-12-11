@@ -315,7 +315,7 @@ function footer() {
         </div>
       </nav>
     </div>
-    <p class="foot-fine">Pre-alpha, not audited: don't use it with real funds. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
+    <p class="foot-fine">Not independently audited: on mainnet, use only an amount you can afford to lose. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
   </div>
 </footer>`;
 }
@@ -451,7 +451,7 @@ ${related.map((r) => listItem(r, 'h3')).join('\n')}
 ${post.html}
     </div>
     <aside class="post-note" aria-label="About Trikey">
-      <p><strong>Trikey is pre-alpha and not audited.</strong> Don't use it with real funds yet. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
+      <p><strong>Trikey is not independently audited.</strong> Anyone can check its code, but on mainnet use only an amount you can afford to lose. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
       <p class="post-note-links"><a href="/">How Trikey works</a> <a href="${REPO}/blob/main/docs/testers.md">Help test it</a> <a href="${REPO}">Source on GitHub</a></p>
     </aside>
   </article>${relatedHtml}

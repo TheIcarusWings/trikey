@@ -4,7 +4,7 @@ import { NetworkPill } from '@/components/network-pill';
 /** Every page's h1, in the app and on the sign-in, setup and locked screens: 26px on a phone, 28px from `sm` up. */
 export const PAGE_TITLE_CLASS = 'm-0 text-[26px] leading-8 font-semibold tracking-[-0.02em] sm:text-[28px] sm:leading-[34px]';
 
-/** Page title. `pill` adds the network pill ("Mainnet · pre-alpha · not audited · open source") next to it, on Home and Recovery; test networks get the strip instead. */
+/** Page title. `pill` adds the network pill ("Mainnet · not audited · open source") next to it, on Home and Recovery; test networks get the strip instead. */
 export function PageHeader({ title, pill, description }: { title: string; pill?: boolean; description?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">

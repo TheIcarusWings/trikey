@@ -1,10 +1,42 @@
 # Changelog
 
-Trikey is pre-alpha and not audited. Each release has a guardian image
+Trikey is open source and not independently audited. Each release has a guardian image
 (`ghcr.io/theicaruswings/trikey-guardian`, pinned by digest in the
-[Umbrel community store](https://github.com/TheIcarusWings/trikey-umbrel-store)) and an Android test APK on its
-[GitHub release](https://github.com/TheIcarusWings/trikey/releases). How to install and test:
-[docs/alpha-test-plan.md](docs/alpha-test-plan.md).
+[Umbrel community store](https://github.com/TheIcarusWings/trikey-umbrel-store)) and the Android APKs on its
+[GitHub release](https://github.com/TheIcarusWings/trikey/releases). How to install: [README.md](README.md); how to
+test: [docs/alpha-test-plan.md](docs/alpha-test-plan.md).
+
+## [1.0.0] - 2026-12-01
+
+Trikey 1.0, the first public release: a 2-of-3 bitcoin wallet in which every key is yours (a hardware wallet, your
+phone, and the Trikey Guardian on your own Umbrel, Start9 or Docker box). **Open source and not independently
+audited:** no paid or independent security review has been done; anyone can check the code, but a bug could still lose
+what you put in. Update the guardian, then the app.
+
+- **Networks.** Mainnet and the test networks (testnet4, signet). **On mainnet, guardian mode only**, behind the warning
+  you accept before making a wallet: use only an amount you can afford to lose. Recovery Key mode (no home server)
+  stays on the test networks.
+- **Platforms.** Android: Trikey and Trikey FOSS from the GitHub release, [Zapstore](docs/zapstore.md) or
+  [Obtainium](https://trikey.app/obtainium). The APK names keep their `alpha` (`trikey-alpha-v1.0.0.apk`,
+  `trikey-alpha-foss-v1.0.0.apk`, `trikey-test-alpha-v1.0.0.apk`): installed apps and Obtainium find updates by that
+  name, so there is nothing to change. iPhone: build it from the `v1.0.0` tag with a free Apple ID
+  ([apps/mobile/README.md](apps/mobile/README.md)); there is no App Store app, and the README says why (#339).
+- **Only what was tested is in the app** (docs/design/public-release.md). Hardware wallets for a new wallet:
+  <!-- TODO before merging: the hardware wallets confirmed by the owner's tests (#273 Ledger, #274 Trezor, the QR model) -->
+  Every other device, Savings, receiving silent payments, Recovery Key mode, invites to someone else's guardian and
+  several wallets stay in **Trikey Test** until they are tested. Nothing is taken away: a wallet that already uses one
+  keeps it, and restoring, the recoveries and Replace guardian list every device the phone can talk to.
+- **Says 1.0, not pre-alpha.** The test-network strip reads "Signet · coins here have no value"; the mainnet warning
+  says Trikey has not been independently audited; Settings shows "1.0.0 · not audited"; the guardian's page shows
+  "Mainnet · not audited · open source". The tag, the guardian image and the Umbrel version drop `-alpha` (`v1.0.0`,
+  `trikey-guardian:1.0.0`), and the release notes say what 1.0 is (#348, #349). The README, SECURITY.md, the site and
+  the store listings say the same.
+- **Tested end to end on an emulator** (#318). CI drives Trikey Test on Android through the guardian-mode core path
+  (create, pair, set the limit, back up, receive, pay inside and over the limit), removing and restoring the wallet,
+  Replace guardian and the lost-phone recovery, against regtest and the real guardian. The simulated hardware wallet now
+  keeps a wallet it registered across an app restart, as a Ledger does (#323).
+- For maintainers: the iPhone instructions build from a release tag and say which app it makes (#324); release builds
+  keep the unsigned APKs 7 days, so a late approval still signs them (#327); dependency updates (#312, #313, #352).
 
 ## [0.1.32-alpha] - 2026-11-21
 

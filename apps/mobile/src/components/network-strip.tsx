@@ -11,8 +11,8 @@ import { pick } from '@/lib/platform';
 
 /**
  * The thin strip across the top of every screen on a test network or in the demo, so test coins are never mistaken for
- * real ones: "Signet · pre-alpha · coins here have no value". A tap explains it. On mainnet there is no strip (the
- * pre-alpha warning on Welcome says what needs saying there).
+ * real ones: "Signet · coins here have no value". A tap explains it. On mainnet there is no strip (the mainnet
+ * warning, "not audited · open source", says what needs saying there).
  */
 export function NetworkStrip() {
   const { backing, network } = useWallet();
@@ -20,7 +20,7 @@ export function NetworkStrip() {
   const label = networkLabel(backing, network);
   if (!label) return null;
   const demo = backing === 'demo';
-  const text = demo ? 'Demo · sample data, nothing here is real' : `${label} · pre-alpha · coins here have no value`;
+  const text = demo ? 'Demo · sample data, nothing here is real' : `${label} · coins here have no value`;
 
   return (
     <>
@@ -37,7 +37,7 @@ export function NetworkStrip() {
         <Text className={pick('text-muted-foreground text-[15px] leading-[22px]', 'text-muted-foreground text-sm leading-5')}>
           {demo
             ? 'Everything here is sample data. Nothing is sent and no bitcoin moves.'
-            : "Coins here are test coins with no value, and Trikey is pre-alpha. Don't send real bitcoin to these addresses: it would be lost."}
+            : "Coins here are test coins with no value. Don't send real bitcoin to these addresses: it would be lost."}
         </Text>
         <Text className={pick('text-muted-foreground text-[15px] leading-[22px]', 'text-muted-foreground text-sm leading-5')}>
           The strip stays on every screen until the wallet is on the real network.

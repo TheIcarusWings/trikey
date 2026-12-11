@@ -85,7 +85,7 @@ If a key is already missing, skip ahead: [lost your hardware wallet, phone or se
 - **Test networks in the published app.** The app runs on signet and testnet4 as well as mainnet, so the whole recovery, Delay & Notify included, can be rehearsed with worthless coins. The delay runs in real days there too, so plan a week ([mobile app](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native); [Delay & Notify](/blog/delay-and-notify-time-locked-recovery)).
 - **Recovery without Trikey.** The wallet is a plain `wsh(sortedmulti(2,…))` descriptor on BIP 48 paths, so any multisig-capable wallet can import it and spend with two keys, and step 3 above works in other software ([design decisions](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

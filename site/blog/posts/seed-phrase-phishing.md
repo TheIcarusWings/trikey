@@ -88,7 +88,7 @@ Act as if the attacker has the wallet right now, because they may be draining it
 - **Alerts never carry a link.** Trikey's alerts, by nostr message, email, ntfy, Telegram or webhook, never include a link or a button and never ask anyone to sign in. The guardian breaks up anything link-like before it sends a message, so a message with a link is not from it ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)).
 - **No company to impersonate.** No Trikey company runs a server or holds a key for anyone, so there's no "Trikey support" that could ever need your words.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

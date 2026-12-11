@@ -173,8 +173,8 @@ app, and the compose files byte for byte what `docker.yml` makes from the tag's 
 pushed (`packaging/compose/release-compose.sh`, run again: so a swapped file cannot add a mount, a command or a privilege
 to the guardian, even with a matching `.sha256`). Only then does it publish the release.
 
-It publishes it as a **normal** GitHub release, marked latest, not a pre-release: the version still ends in `-alpha`,
-and the notes, the app and the site still say pre-alpha. Up to 0.1.25-alpha every release was a GitHub pre-release, and
+It publishes it as a **normal** GitHub release, marked latest, not a pre-release. Up to 0.1.32 the version ended in
+`-alpha`; from 1.0.0 the tag doesn't, but the APK names keep `trikey-alpha-` (DESIGN.md, "Decisions so far"). Up to 0.1.25-alpha every release was a GitHub pre-release, and
 Zapstore's indexer, which is meant to publish each release by itself, never picked one up (zapstore/relay#16); the
 older releases stay pre-releases. The app's **Check for updates** reads GitHub's release list, which has both kinds.
 
