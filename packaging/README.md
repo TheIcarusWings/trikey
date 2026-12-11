@@ -13,6 +13,8 @@ that image; `compose/` runs it with Docker Compose.
   `compose/release-compose.sh` (`docker.yml`, job `compose-files`); `publish-release.yml` runs that script again and
   publishes only if the release's files are byte for byte the same. `.github/workflows/compose.yml` runs
   `compose/smoke-test.sh` against the regtest stack.
+- `test-guardian/`: the project's public signet test guardian (docs/design/public-test-guardian.md): the server runbook
+  and a compose override that adds public test mode to the release's compose file. Not for users' own guardians.
 - `start9/`: the StartOS package (TypeScript SDK 3.1). It has its own `package.json`, and is not
   one of the monorepo's npm workspaces (`packages/*`, `apps/*`), so a root `npm install` does not touch it.
 

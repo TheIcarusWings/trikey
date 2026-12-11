@@ -70,6 +70,8 @@ export interface GuardianRigOptions {
   notifyTestServers?: boolean;
   /** With `notifyTestServers`: the address of a fake Telegram Bot API (support/telegram-server.ts). */
   telegramApi?: string;
+  /** Public test mode (TRIKEY_PUBLIC_TEST_INVITE and its limits), as loadConfig sets it. Default off. */
+  publicTest?: GuardianConfig['publicTest'];
   /** The guardian's TRIKEY_PLATFORM, as loadConfig sets it. Default unset (no setup code), as for embedders. */
   platform?: GuardianConfig['platform'];
   /** TRIKEY_TRUSTED_PROXY (http/trusted-proxy.ts), e.g. `['127.0.0.2']` to stand for the platform's login proxy. */
@@ -178,6 +180,7 @@ export class GuardianRig {
       ...(this.opts.spScanThreads ? { spScanThreads: this.opts.spScanThreads } : {}),
       ...(this.opts.extraEntropy ? { extraEntropy: this.opts.extraEntropy } : {}),
       ...(this.opts.platform ? { platform: this.opts.platform } : {}),
+      ...(this.opts.publicTest ? { publicTest: this.opts.publicTest } : {}),
       ...(this.opts.trustedProxies ? { trustedProxies: this.opts.trustedProxies } : {}),
       ...(this.opts.setupCode ? { setupCode: this.opts.setupCode } : {}),
     };

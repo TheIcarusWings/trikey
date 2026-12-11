@@ -781,6 +781,8 @@ export class Guardian implements WalletRuntime {
       network: this.config.network,
       setup: this.setupComplete,
       paired: !!this.engine.registration(),
+      // Public test mode: the limits only, never the published secret (it is on the site, not in logs).
+      ...(this.config.publicTest ? { publicTestMaxWallets: this.config.publicTest.maxWallets, publicTestNewPerHour: this.config.publicTest.newPerHour } : {}),
     });
     // Host names in TRIKEY_TRUSTED_PROXY are checked once, before anyone can connect (http/trusted-proxy.ts).
     await this.trustedProxy?.start();

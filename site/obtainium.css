@@ -1,4 +1,4 @@
-/* The Obtainium page (obtainium.html). Same tokens as style.css, nothing else from it. */
+/* The small standalone pages (obtainium.html, test-guardian.html). Same tokens as style.css, nothing else from it. */
 @font-face {
   font-family: "Geist";
   src: url("fonts/geist-latin-wght-normal.woff2") format("woff2");
@@ -75,3 +75,13 @@ ul { padding-left: 20px; }
 li { margin-bottom: 6px; }
 .small { font-size: 14px; color: var(--muted); }
 .notice { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+[hidden] { display: none !important; }
+button.button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.button.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.notice-box h2 { margin-top: 0; }
+.notice-box ul { margin: 0; }
+.invite { display: grid; gap: 12px; justify-items: center; margin-top: 16px; text-align: center; }
+.invite .small { margin: 0; }
+/* The QR code stays dark on white in dark mode too: scanners read it best that way. */
+.qr { width: 100%; max-width: 320px; background: #ffffff; color: #09090b; border-radius: 10px; padding: 8px; }
+.qr svg { display: block; width: 100%; height: auto; fill: currentColor; }
