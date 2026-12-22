@@ -1,11 +1,10 @@
 ---
 title: "What to Write in a Bitcoin Inheritance Letter (No Secrets)"
 description: "What to write in a bitcoin inheritance letter: a section-by-section outline with example wording, what never to put in it, where to keep it, and when to update."
-date: 2026-12-07
+date: 2026-12-22
 slug: inheritance-letter
 keywords: [bitcoin inheritance letter, letter of instruction bitcoin, crypto inheritance plan, bitcoin estate planning, multisig inheritance]
-draft: true
-queue: 33
+draft: false
 ---
 If you hold your own bitcoin, the people who inherit it will need more than a will that says "my bitcoin goes to my children". They'll need to know it exists, where the keys are, what to do with them, and what *not* to do. That's the job of an **inheritance letter**, sometimes called a letter of instruction: a plain document, kept with your will or with someone you trust, that turns a pile of devices and paper into a plan. This post gives you an outline, section by section, with example wording, and the one rule that matters most: the letter holds no secrets.
 
