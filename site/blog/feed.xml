@@ -7,7 +7,106 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>What to Write in a Bitcoin Inheritance Letter (No Secrets)</title>
+      <link>https://trikey.app/blog/inheritance-letter</link>
+      <guid isPermaLink="true">https://trikey.app/blog/inheritance-letter</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What to write in a bitcoin inheritance letter: a section-by-section outline with example wording, what never to put in it, where to keep it, and when to update.</description>
+      <category>bitcoin inheritance letter</category>
+      <category>letter of instruction bitcoin</category>
+      <category>crypto inheritance plan</category>
+      <category>bitcoin estate planning</category>
+      <category>multisig inheritance</category>
+      <content:encoded><![CDATA[<p>If you hold your own bitcoin, the people who inherit it will need more than a will that says &quot;my bitcoin goes to my children&quot;. They&#39;ll need to know it exists, where the keys are, what to do with them, and what <em>not</em> to do. That&#39;s the job of an <strong>inheritance letter</strong>, sometimes called a letter of instruction: a plain document, kept with your will or with someone you trust, that turns a pile of devices and paper into a plan. This post gives you an outline, section by section, with example wording, and the one rule that matters most: the letter holds no secrets.</p>
+<h2 id="the-one-rule-no-secrets-in-the-letter">The one rule: no secrets in the letter</h2>
+<p>The letter says <strong>where</strong> things are and <strong>what to do</strong>. It never contains:</p>
+<ul>
+<li>seed words or any part of them;</li>
+<li>PINs or passwords;</li>
+<li>a passphrase (&quot;25th word&quot;);</li>
+<li>a backup file&#39;s recovery code.</li>
+</ul>
+<p>Why? Letters get copied, scanned, filed with lawyers, read by people you didn&#39;t intend, and sometimes lost. A letter with seed words in it is a seed backup with bad security. A letter without them can be shared widely, and that&#39;s exactly what you want: more people who know a plan exists, without more people who can take the coins.</p>
+<h2 id="the-outline">The outline</h2>
+<h3 id="1-what-this-is">1. What this is</h3>
+<p>Start with plain context for someone who may know nothing about bitcoin.</p>
+<blockquote>
+<p>This letter explains how to recover my bitcoin. Bitcoin is a digital currency I hold myself, not at a bank or exchange. No company can recover it for you. Nobody genuine will ever ask you for the words written on the recovery sheets; anyone who does is trying to steal it. There is no rush: it does not expire.</p>
+</blockquote>
+<h3 id="2-roughly-what-there-is">2. Roughly what there is</h3>
+<p>Give an order of magnitude, not an exact balance, and the date you wrote it. It helps your executor and heirs judge how much care and expert help is worth paying for.</p>
+<h3 id="3-how-the-wallet-is-set-up">3. How the wallet is set up</h3>
+<p>Name the setup in plain words, and the technical words an expert will need.</p>
+<blockquote>
+<p>It is a 2-of-3 multisig wallet: three keys, any two of which can move the money. One key is on a hardware wallet (a small device), one on my phone, and one somewhere else. The wallet&#39;s &quot;descriptor&quot;, a line of text that lets any multisig wallet software find the coins, is stored with the keys.</p>
+</blockquote>
+<p><a href="https://trikey.app/blog/wallet-descriptor-explained">What a wallet descriptor is</a> explains why that line matters so much.</p>
+<h3 id="4-where-each-piece-is">4. Where each piece is</h3>
+<p>List each key, its backup and the descriptor copies by <strong>location only</strong>:</p>
+<ul>
+<li>&quot;Hardware wallet: in the home safe. Its seed words: at [bank] safe deposit box.&quot;</li>
+<li>&quot;Phone: my phone. Its backup: a file in [place], opened by a recovery code written on a card at [place].&quot;</li>
+<li>&quot;Third key: with [person], who knows to expect this letter.&quot;</li>
+<li>&quot;Descriptor copies: with each of the above.&quot;</li>
+</ul>
+<p>Keep any two keys in different places, and say so.</p>
+<h3 id="5-what-to-do-step-by-step">5. What to do, step by step</h3>
+<p>Describe the steps in the order they should happen:</p>
+<ol>
+<li>Don&#39;t rush, and don&#39;t tell strangers what you hold.</li>
+<li>Contact [trusted technical person] first.</li>
+<li>Gather any two keys and the descriptor.</li>
+<li>Import the descriptor into multisig-capable wallet software, and check that the first address matches the one written here: [first address].</li>
+<li>Move the coins to a new wallet the heirs control, or sell through an exchange in the heir&#39;s own name.</li>
+</ol>
+<p><a href="https://trikey.app/blog/recover-multisig-without-app">Recovering a multisig wallet without the app that made it</a> covers those steps in detail.</p>
+<h3 id="6-who-can-help-and-who-can-t">6. Who can help, and who can&#39;t</h3>
+<p>Name one or two people who understand bitcoin and whom you trust, with how to reach them. Then name the rule that protects heirs from the most common scams: genuine helpers guide you, they never need to take the keys or the words away.</p>
+<h3 id="7-what-not-to-do">7. What not to do</h3>
+<blockquote>
+<p>Do not type the recovery words into any website or app, or send them to anyone. Do not pay a &quot;recovery service&quot;. Do not follow instructions from anyone who contacts you out of the blue, including people claiming to be from a wallet company. If something feels urgent, stop: urgency is how scams work.</p>
+</blockquote>
+<p><a href="https://trikey.app/blog/seed-phrase-phishing">Seed phrase phishing</a> shows the scripts scammers use, which is worth your heirs seeing once.</p>
+<h2 id="where-to-keep-the-letter">Where to keep the letter</h2>
+<ul>
+<li><strong>With your will</strong>, or a copy with your lawyer or executor.</li>
+<li><strong>A copy with the person you name as technical helper.</strong></li>
+<li><strong>Not in the same place as any seed words.</strong> The letter tells people where the keys are. Next to a key, it hands over a map and the treasure together.</li>
+</ul>
+<h2 id="keep-it-current">Keep it current</h2>
+<p>Update the letter when:</p>
+<ul>
+<li>you change devices, replace a key or create a new wallet (a new wallet means a new descriptor and a new first address);</li>
+<li>a key&#39;s location changes;</li>
+<li>your helper changes;</li>
+<li>every year or two otherwise, at the same time as other estate paperwork.</li>
+</ul>
+<p>A good test: give the letter (and only the letter) to someone you trust and ask them to tell you what they&#39;d do. Where they hesitate is where the letter is unclear. <a href="https://trikey.app/blog/rehearse-bitcoin-recovery">Rehearse your recovery</a> covers the hands-on part.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. It has no dedicated inheritance feature today; its design makes a letter like this straightforward. <a href="https://trikey.app/blog/bitcoin-inheritance-without-a-company">Bitcoin inheritance without a company</a> covers the wider plan.</p>
+<p>For a Trikey wallet, the letter&#39;s &quot;where each piece is&quot; section names:</p>
+<ul>
+<li><strong>the hardware wallet and its seed words</strong>, kept apart;</li>
+<li><strong>the phone&#39;s backup file and its recovery code</strong>, kept apart. The backup holds key 2 and the wallet&#39;s descriptor (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>);</li>
+<li><strong>the guardian&#39;s printed &quot;Recover on a new phone&quot; code</strong>, which holds no secret and is meant to be kept with the hardware wallet (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows" rel="noopener">recovery flows</a>);</li>
+<li><strong>your alert contacts</strong>, who are told if anyone starts a recovery and can cancel it.</li>
+</ul>
+<p>Because the wallet is a plain <code>wsh(sortedmulti(2,…))</code> descriptor, heirs can recover the coins with any two keys in other multisig software, without Trikey (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>).</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest), and don&#39;t build an inheritance plan on it for real funds yet. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="should-i-put-my-seed-phrase-in-my-will">Should I put my seed phrase in my will?</h3>
+<p>No. Wills can become public records in some places, and are read by several people. Say in the will that the bitcoin exists and point to the letter; keep the words themselves in their own safe places.</p>
+<h3 id="who-should-hold-the-letter">Who should hold the letter?</h3>
+<p>Your executor or lawyer, plus the person you name as technical helper. It&#39;s safe to share widely because it contains no secrets.</p>
+<h3 id="what-if-my-heirs-know-nothing-about-bitcoin">What if my heirs know nothing about bitcoin?</h3>
+<p>That&#39;s who the letter is for. Write it for a careful beginner, name a person who can help, and keep the steps short. The most important line is the warning about scams.</p>
+<h3 id="do-i-need-a-lawyer">Do I need a lawyer?</h3>
+<p>For the will, usually yes. The letter itself is a practical document you can write yourself, and update without changing the will.</p>
+<h3 id="what-if-i-lose-one-key-after-writing-the-letter">What if I lose one key after writing the letter?</h3>
+<p>Recover with the other two, move the coins to a new wallet, and update the letter with the new descriptor and first address. An outdated letter that points to an old wallet can send heirs looking in the wrong place.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Trying a Bitcoin Wallet on Signet or Testnet4</title>
       <link>https://trikey.app/blog/signet-testnet4-guide</link>
