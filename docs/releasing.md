@@ -73,6 +73,10 @@ those are gone (then re-run the whole Android run and approve again). Publish re
 your signature; if it ran out, re-run it once both are done. If a check fails, the release stays a draft: fix the cause and re-run that workflow. Don't publish a draft by
 hand; the one time it was done (0.1.23) the checks had all passed and only the last comparison was broken.
 
+The Android builds fetch Maven Central's libraries from Google's mirror of it, because Maven Central rate-limits
+GitHub's runners (packaging/android/maven-central-mirror.gradle), and run Gradle again when a download failed
+(packaging/android/retry-download.sh). A rebuild with packaging/VERIFY.md uses Maven Central itself.
+
 ## 5. After it's public
 
 - **Umbrel store**, unless `UMBREL_STORE_AUTOPUBLISH` is set: copy `packaging/umbrel/` from the tag into
