@@ -23,6 +23,9 @@ link, a Nostr Wallet Connect secret, a keystore or its password, in the text, a 
 test phrase counts too: you can't tell a reused one from a real one.
 
 - If there is one: don't quote it, don't copy it anywhere, not even into a test or your answer.
+- The `Secrets in issues` workflow (.github/workflows/issue-secrets.yml) usually got there first: it replaces a
+  comment with a copy that leaves the secret out, or rewrites the issue's text, and warns the reporter. Check it
+  did; what it can't do (delete an issue, clear its edit history) is still the owner's.
 - Get it removed. A **comment**: delete it if you can (`gh api -X DELETE repos/{owner}/{repo}/issues/comments/{id}`);
   hiding it or editing it leaves it readable, a deleted comment is gone. The **issue body**: only the owner can delete
   an issue; tell the owner its number first thing.
