@@ -7,7 +7,77 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Wrench Attacks: What Limits and Waiting Periods Can Do</title>
+      <link>https://trikey.app/blog/wrench-attack-limits</link>
+      <guid isPermaLink="true">https://trikey.app/blog/wrench-attack-limits</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What a wrench attack on bitcoin holders is, why privacy is the first defence, and what spending limits, waiting periods and spread-out keys can and can&apos;t do.</description>
+      <category>wrench attack bitcoin</category>
+      <category>physical attack bitcoin</category>
+      <category>bitcoin home security</category>
+      <category>spending limit</category>
+      <category>bitcoin coercion</category>
+      <content:encoded><![CDATA[<p>Most bitcoin security advice is about software: malware, phishing, lost seed phrases. A <strong>wrench attack</strong> is the other kind, where someone uses threats or force to make a holder hand over coins. It takes its name from a well-known web comic about how no encryption helps if someone is willing to use a wrench. These attacks are rare compared with online theft, but they are real and reported every year. This post looks calmly at what actually reduces the risk, and at what spending limits, waiting periods and spread-out keys can and can&#39;t do.</p>
+<h2 id="how-often-it-happens">How often it happens</h2>
+<p>Bitcoin developer Jameson Lopp keeps a public list of known physical attacks on bitcoin and crypto holders, going back to 2014 (<a href="https://github.com/jlopp/physical-bitcoin-attacks" rel="noopener">Known Physical Bitcoin Attacks</a>). It holds hundreds of cases, from street robberies during cash trades to home invasions and kidnappings. The list itself notes that it isn&#39;t comprehensive and many attacks are never reported. (Checked December 2026.)</p>
+<p>Two patterns stand out: many victims were known, or easy to find out, to hold crypto; and many attacks began with a meeting, a trade or a home address.</p>
+<h2 id="the-first-defence-not-being-a-target">The first defence: not being a target</h2>
+<p>No wallet setup beats not being singled out in the first place.</p>
+<ul>
+<li><strong>Don&#39;t talk about how much you hold</strong>, online or in person. Usernames, photos and offhand remarks add up.</li>
+<li><strong>Be careful with data that links you to bitcoin</strong>: exchange accounts, deliveries of hardware wallets with your name and address, public donation addresses tied to your identity.</li>
+<li><strong>Avoid in-person cash trades</strong> with strangers.</li>
+<li><strong>Keep the setup unremarkable at home.</strong> Devices and backups shouldn&#39;t be on display.</li>
+</ul>
+<p><a href="https://trikey.app/blog/bitcoin-wallet-on-phone-safe">Is it safe to keep bitcoin on your phone?</a> covers the phone side of the same idea: keep on it only what you&#39;d carry.</p>
+<h2 id="what-technical-measures-can-do">What technical measures can do</h2>
+<p>If someone does force you, the question becomes: how much can you hand over, right there, even if you want to? Some designs keep that small.</p>
+<h3 id="limits-on-what-one-device-can-send">Limits on what one device can send</h3>
+<p>If the device in your pocket can only send a small amount on its own, a robbery that targets that device is limited to that amount. Larger payments need another key, which isn&#39;t there. This is the same idea as a bank card&#39;s daily cash limit. <a href="https://trikey.app/blog/daily-spending-limit-bitcoin">Choosing a daily spending limit</a> covers how to pick one.</p>
+<h3 id="keys-in-other-places">Keys in other places</h3>
+<p>In a 2-of-3 multisig, any two keys can spend. If the second key is in another building, or held by another person, it simply isn&#39;t available on the spot. <a href="https://trikey.app/blog/2-of-3-multisig-explained">2-of-3 multisig explained</a> covers the basics. The point isn&#39;t to refuse an attacker; it&#39;s that, truthfully, you can&#39;t do more than the setup allows.</p>
+<h3 id="waiting-periods">Waiting periods</h3>
+<p>Some setups make the largest movements wait: a recovery or a large withdrawal is delayed for days, and other people are alerted. That gives time for someone else to notice and cancel. <a href="https://trikey.app/blog/timelocks-explained">Bitcoin timelocks explained</a> shows the on-chain version, and <a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a> a co-signer version.</p>
+<h2 id="what-they-can-t-do">What they can&#39;t do</h2>
+<p>Be honest with yourself about the limits.</p>
+<ul>
+<li><strong>If an attacker gets every key the setup needs, they can spend everything.</strong> A 2-of-3 with two keys in the house protects against a robbery no better than a single key does.</li>
+<li><strong>Delays don&#39;t stop a determined attacker who has the keys,</strong> and in principle they could make a hostage situation longer. Delays are best at catching thefts you don&#39;t know about, such as someone using a stolen device or a quiet recovery, rather than at defeating someone standing in front of you.</li>
+<li><strong>Decoy wallets and passphrases</strong> (a small &quot;decoy&quot; balance on one passphrase, the real one on another) are sometimes suggested. Whether they help is debated, because an attacker who knows the trick may not believe a small balance.</li>
+<li><strong>Your safety comes first.</strong> No amount of bitcoin is worth an injury. If you are threatened, cooperate and contact the police afterwards. A good setup is one where cooperating costs you a limited amount.</li>
+</ul>
+<h2 id="a-sensible-plan">A sensible plan</h2>
+<ol>
+<li><strong>Keep a low profile</strong> about what you hold.</li>
+<li><strong>Split spending money from savings.</strong> Only the spending money is on the device you carry.</li>
+<li><strong>Keep savings keys apart</strong>: not all in the home, not all with you.</li>
+<li><strong>Tell one trusted person</strong> how your setup works, without telling them the secrets, so someone notices if something unusual happens.</li>
+<li><strong>Make cooperating cheap.</strong> If you&#39;re ever forced, you want the honest answer to be &quot;this is all I can send&quot;.</li>
+</ol>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. Its design takes this threat into account, and its design document is plain about the limits (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>).</p>
+<ul>
+<li><strong>The phone alone reaches only a daily limit.</strong> The guardian co-signs phone-only payments up to a limit you set. More needs the hardware wallet (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>). Keep the hardware wallet and its seed words away from home, and a phone taken by force reaches the limit, not the vault.</li>
+<li><strong>Loosening the rules needs the hardware wallet.</strong> Raising the limit, turning it off, shortening the waiting period or removing alert contacts can&#39;t be done from the phone alone.</li>
+<li><strong>Recoveries wait, and others are told.</strong> A recovery started without the phone waits out 7, 14 or 30 days, with daily alerts to your devices and alert contacts, any of whom can cancel it.</li>
+<li><strong>Contacts can lock the guardian (opt-in).</strong> If you turn it on, an alert contact who sees something you didn&#39;t do can lock the guardian with a one-word message, which stops phone-only payments until you unlock it.</li>
+<li><strong>What it doesn&#39;t solve.</strong> If someone forces you to use both the phone and the hardware wallet, they can move everything, as with any 2-of-3. With the limit turned off, a forced phone payment can send everything at once.</li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-is-a-wrench-attack">What is a wrench attack?</h3>
+<p>An attack where someone uses physical threats or force, rather than hacking, to make a bitcoin holder hand over coins or keys.</p>
+<h3 id="does-multisig-protect-me-from-a-wrench-attack">Does multisig protect me from a wrench attack?</h3>
+<p>Only if the keys needed to spend aren&#39;t all within reach. Two keys at home are no better than one. Keys in different places, plus a small daily allowance on the device you carry, limit what can be taken on the spot.</p>
+<h3 id="should-i-keep-a-decoy-wallet">Should I keep a decoy wallet?</h3>
+<p>Some people do. It&#39;s debated, because an attacker who expects one may not believe it. Low profile and spread-out keys are more reliable.</p>
+<h3 id="what-should-i-do-if-i-m-threatened">What should I do if I&#39;m threatened?</h3>
+<p>Put your safety first: cooperate, and contact the police when you are safe. Afterwards, move whatever remains with keys the attacker didn&#39;t reach.</p>
+<h3 id="do-waiting-periods-help-against-a-robbery">Do waiting periods help against a robbery?</h3>
+<p>Less than against quiet theft. A delay protects against someone using a stolen device or starting a recovery you don&#39;t know about. Against someone standing in front of you, what helps is that the keys for large amounts aren&#39;t there.</p>]]></content:encoded>
+    </item>
     <item>
       <title>What to Write in a Bitcoin Inheritance Letter (No Secrets)</title>
       <link>https://trikey.app/blog/inheritance-letter</link>
