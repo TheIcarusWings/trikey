@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The Trikey logo, a triangle of three dots, next to the words: A 2-of-3 multisig bitcoin wallet. No company holds a key.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-30">
-<meta property="article:modified_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-12-07">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -42,11 +42,11 @@
       "url": "https://trikey.app/blog/reproducible-builds-wallets",
       "mainEntityOfPage": "https://trikey.app/blog/reproducible-builds-wallets",
       "datePublished": "2026-11-30",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-07",
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "reproducible builds bitcoin wallet, reproducible builds, verify wallet app, open source wallet, supply chain security",
-      "wordCount": 1294,
+      "wordCount": 1314,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -128,7 +128,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trikey</a></li><li><a href="/blog">Blog</a></li></ol></nav>
       <h1>Reproducible Builds: Checking the App Matches the Code</h1>
       <p class="post-dek">What a reproducible build is, why it matters for a bitcoin wallet, what it proves and doesn&#39;t, and how to check a release yourself or trust someone who did.</p>
-      <p class="post-meta"><time datetime="2026-11-30">30 November 2026</time> · 6 min read</p>
+      <p class="post-meta"><time datetime="2026-11-30">30 November 2026</time> · Updated <time datetime="2026-12-07">7 December 2026</time> · 6 min read</p>
     </header>
     <div class="prose">
 <p>&quot;Open source&quot; is one of the first things people look for in a bitcoin wallet. Anyone can read the code, so anyone can check it doesn&#39;t steal your coins. But you don&#39;t install the code. You install an app, a file someone built from the code on a computer you&#39;ve never seen. How do you know the app was built from the code you can read, and not from a slightly different version that sends your seed somewhere? That&#39;s the question reproducible builds answer. This post explains what they are, what they prove and what they don&#39;t, and how you can use them, even without building anything yourself.</p>
@@ -172,7 +172,7 @@
 </ol>
 <p>Expect it to take from a few minutes to an hour or so, and a fair amount of disk space.</p>
 <h2 id="how-trikey-does-it">How Trikey does it</h2>
-<p><a href="/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. Two of those keys are made by software Trikey ships, so its releases are built to be checked:</p>
+<p><a href="/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. (A printed Recovery Key in place of the home server is built too, and for now it is in the separate Trikey Test app: <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md" rel="noopener">feature stages</a>.) Two of those keys are made by software Trikey ships, so its releases are built to be checked:</p>
 <ul>
 <li><strong>The guardian image is reproducible.</strong> Building a release tag gives the same Docker image, byte for byte, as the one published. A release&#39;s image is only shipped once two more clean builds of the tag in CI gave exactly the same digest (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>). The steps to check it yourself take about fifteen minutes (<a href="https://github.com/TheIcarusWings/trikey/blob/main/packaging/VERIFY.md" rel="noopener">verify a release</a>).</li>
 <li><strong>The Android APKs can be rebuilt and compared,</strong> from the first release after 0.1.27-alpha: every byte matches except the signature, and the published APK&#39;s signature is valid and the release key&#39;s (<a href="https://github.com/TheIcarusWings/trikey/blob/main/packaging/VERIFY.md#rebuild-the-android-apk" rel="noopener">verify a release</a>).</li>
