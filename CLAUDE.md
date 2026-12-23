@@ -42,6 +42,8 @@ passwords or tokens), and neither do commit messages, issues or PR text.
   reverse, would surprise someone without the context, and came from a real trade-off. Otherwise the code and the PR
   are enough.
 - Hard bugs: the `diagnosing-bugs` skill (.claude/skills/diagnosing-bugs/): a failing loop first, then the fix.
+- Outside reports on public issues: the `triage` skill (.claude/skills/triage/): secrets and security first, then
+  reproduce.
 - Tests: `npx vitest run --root packages/wallet` (and the other packages); the mobile tests need two shards to fit in
   memory: `cd apps/mobile && npx vitest run --shard=1/2` then `--shard=2/2`. `npm run typecheck`. Prettier isn't
   enforced in CI.

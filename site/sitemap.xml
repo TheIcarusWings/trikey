@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://trikey.app/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://trikey.app/obtainium</loc>
@@ -11,7 +11,39 @@
   </url>
   <url>
     <loc>https://trikey.app/blog</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/inheritance-letter</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/signet-testnet4-guide</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/air-gapped-qr-signing</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/buying-hardware-wallet-supply-chain</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/timelocks-explained</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/dust-attacks-coin-control</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/daily-spending-limit-bitcoin</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://trikey.app/blog/recover-multisig-without-app</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://trikey.app/blog/rehearse-bitcoin-recovery</loc>
