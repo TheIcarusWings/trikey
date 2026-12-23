@@ -6,7 +6,7 @@ import { encodeInviteUri } from '@trikey/protocol';
 import type { Guardian } from '../guardian.js';
 import { HttpError, type Route, type RouteResult } from '../http/server.js';
 import type { FamilyInvite, HostedWallet, HostingOverview } from '../http/types.js';
-import { MAX_HOSTED_WALLETS, MAX_PENDING_INVITES, type SlotRecord } from './types.js';
+import { MAX_PENDING_INVITES, type SlotRecord } from './types.js';
 import type { HostedEngine } from './engine.js';
 
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -52,12 +52,13 @@ export function hostingOverview(g: Guardian): HostingOverview {
     const w = hostedWalletOf(slot, engine, now);
     return w ? [w] : [];
   });
-  const pending = h.registry.pending(now).at(-1);
+  // The owner's own invite; public test mode's open slots (one per tester) are not invites the owner made.
+  const pending = h.registry.pending(now).filter((s) => !s.invite?.public).at(-1);
   return {
     available: h.enabled,
     wallets,
     pendingInvite: pending ? inviteOf(pending, now) : null,
-    limits: { maxWallets: MAX_HOSTED_WALLETS, maxPendingInvites: MAX_PENDING_INVITES },
+    limits: { maxWallets: h.registry.maxWallets, maxPendingInvites: MAX_PENDING_INVITES },
   };
 }
 
