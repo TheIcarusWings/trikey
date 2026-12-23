@@ -1,11 +1,10 @@
 ---
 title: "Wrench Attacks: What Limits and Waiting Periods Can Do"
 description: "What a wrench attack on bitcoin holders is, why privacy is the first defence, and what spending limits, waiting periods and spread-out keys can and can't do."
-date: 2026-12-08
+date: 2026-12-23
 slug: wrench-attack-limits
 keywords: [wrench attack bitcoin, physical attack bitcoin, bitcoin home security, spending limit, bitcoin coercion]
-draft: true
-queue: 34
+draft: false
 ---
 Most bitcoin security advice is about software: malware, phishing, lost seed phrases. A **wrench attack** is the other kind, where someone uses threats or force to make a holder hand over coins. It takes its name from a well-known web comic about how no encryption helps if someone is willing to use a wrench. These attacks are rare compared with online theft, but they are real and reported every year. This post looks calmly at what actually reduces the risk, and at what spending limits, waiting periods and spread-out keys can and can't do.
 
