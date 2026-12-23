@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "home server hacked bitcoin, umbrel security, start9 security, bitcoin node security, lightning node hot wallet",
-      "wordCount": 1709,
+      "wordCount": 1710,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -194,7 +194,7 @@
 <li><strong>If you suspect the box, replace the guardian.</strong> Your phone and hardware wallet together move the coins to a new wallet with a new guardian key, without needing the old box (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows" rel="noopener">recovery flows</a>).</li>
 </ul>
 <p>What a compromised guardian <em>can</em> do is lie or stay quiet: it can give the phone wrong information about the wallet, or fail to send an alert. That&#39;s why alerts also go to contacts you choose, and why the phone and hardware wallet can always move the coins without it.</p>
-<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="can-someone-steal-my-bitcoin-just-by-hacking-my-node">Can someone steal my bitcoin just by hacking my node?</h3>
 <p>Not if the node only verifies and relays, and your keys live on a hardware wallet. They learn your addresses and balances. A wallet inside the node, a Lightning node, or an unlocked co-signing key is different: those hold keys on the box.</p>
@@ -208,7 +208,7 @@
 <p>No. Many multisig setups keep all keys on hardware wallets and use a desktop app as the coordinator. A home server adds privacy and, with a co-signer, convenience.</p>
     </div>
     <aside class="post-note" aria-label="About Trikey">
-      <p><strong>Trikey is pre-alpha and not audited.</strong> Don't use it with real funds yet. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
+      <p><strong>Trikey is not independently audited.</strong> Anyone can check its code, but on mainnet use only an amount you can afford to lose. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
       <p class="post-note-links"><a href="/">How Trikey works</a> <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">Help test it</a> <a href="https://github.com/TheIcarusWings/trikey">Source on GitHub</a></p>
     </aside>
   </article>
@@ -282,7 +282,7 @@
         </div>
       </nav>
     </div>
-    <p class="foot-fine">Pre-alpha, not audited: don't use it with real funds. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
+    <p class="foot-fine">Not independently audited: on mainnet, use only an amount you can afford to lose. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
   </div>
 </footer>
 </body>

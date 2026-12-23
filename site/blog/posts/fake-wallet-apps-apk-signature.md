@@ -81,7 +81,7 @@ Assume it's stolen. On a device you trust, set up a new wallet with a new seed a
 - **The app's own update check** shows the release certificate built into the app, and warns when an APK would install as a different app, which Android can't catch on its own ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)).
 - **One phished phone isn't everything.** A fake app that steals the phone key gets one key of three. [Single-sig or multisig](/blog/single-sig-vs-multisig) explains why that matters.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

@@ -3,7 +3,7 @@
     "name": "Trikey",
     "slug": "trikey",
     "scheme": "trikey",
-    "version": "0.1.32",
+    "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",

@@ -68,7 +68,7 @@ Expect it to take from a few minutes to an hour or so, and a fair amount of disk
 - **Releases are signed outside GitHub.** Each release has a list of its files' SHA-256, signed with Trikey's publisher key from the owner's own signer, and the release isn't published without it ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)).
 - **And the hardware wallet is still the check of last resort.** Larger payments and any loosening of the rules need key 1, which shows what it signs on its own screen. [2-of-3 multisig explained](/blog/2-of-3-multisig-explained) covers why.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Reproducible builds show the app matches the code, not that the code is right. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Reproducible builds show the app matches the code, not that the code is right. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

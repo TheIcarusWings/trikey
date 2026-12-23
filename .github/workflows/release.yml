@@ -8,9 +8,8 @@ name: Release
 # DRAFT release whose notes are that CHANGELOG section. A push without a version bump, or whose version is
 # already tagged, does nothing.
 #
-# A normal release, not a GitHub pre-release, though the version still ends in -alpha and the notes, the app and the
-# site still say pre-alpha: Zapstore's indexer never picked up the pre-releases (up to 0.1.25-alpha every release was
-# one; zapstore/relay#16), and publish-release.yml marks it the latest release when it publishes it.
+# A normal release, not a GitHub pre-release (up to 0.1.32 the version still ended in -alpha): Zapstore's indexer never
+# picked up the pre-releases (up to 0.1.25-alpha every release was one; zapstore/relay#16), and publish-release.yml marks it the latest release when it publishes it.
 #
 # A draft, so nothing outside this repository sees the release until it is complete: the builds attach their files to
 # the draft (drafts are not in GitHub's public API, so Obtainium, Zapstore and the app's "Check for updates" do not

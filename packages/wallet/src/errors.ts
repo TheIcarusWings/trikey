@@ -302,7 +302,7 @@ export type WalletErrorCode =
   /**
    * Family hosting (docs/design/family-hosting.md). `consent_required`: the invite's disclosure was not acknowledged
    * ("I understand <host> could help a thief skip the wait"); `mainnet_consent_required`: a hosted wallet on mainnet
-   * needs the same pre-alpha, not-audited consent as guardian mode on mainnet; `invite_invalid`: not a usable invite.
+   * needs the same not-audited consent as guardian mode on mainnet; `invite_invalid`: not a usable invite.
    */
   | 'consent_required'
   | 'mainnet_consent_required'

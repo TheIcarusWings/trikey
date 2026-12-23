@@ -32,7 +32,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
  * A host's invite to keep key 3 of this wallet on their guardian (docs/design/family-hosting.md, section 9): who invites,
  * what they can and cannot do, what the guest trusts them with (a dishonest host could help a thief skip the wait), the
  * public chain server and the required phone key backup, and the "I understand" checkbox without which nothing is
- * accepted. On mainnet the same pre-alpha warning and consent as guardian mode.
+ * accepted. On mainnet the same mainnet warning ("not audited") and consent as guardian mode.
  */
 export default function GuardianInvite() {
   const router = useRouter();

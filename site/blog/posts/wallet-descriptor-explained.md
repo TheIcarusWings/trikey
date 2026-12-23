@@ -89,7 +89,7 @@ Trikey keeps the descriptor wherever a key's backup is:
 - **In Recovery Key mode** (no home server), the printed Recovery Kit includes the descriptor for other wallet software, next to a QR code and the words that rebuild it ([Recovery Key mode](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server)).
 - **For the optional Savings wallet**, the app prints a one-page wallet map: the checksummed descriptor as text and as a QR code, each key's device, fingerprint, path and xpub, and the first receive address to check an import against. The page holds no secret, and it says so, along with the privacy warning above ([Savings](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#savings-optional)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

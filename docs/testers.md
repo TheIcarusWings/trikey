@@ -3,8 +3,8 @@
 Thank you for helping test Trikey. This page gets you from nothing to a working wallet on a **test network**, and tells
 you how to report what you find. The full step-by-step is [alpha-test-plan.md](alpha-test-plan.md); this page points into it.
 
-Trikey is **pre-alpha and not audited**. Test on **signet** or **testnet4**, with coins that have no value. If you test
-on mainnet anyway, use only an amount you can afford to lose.
+Trikey is **open source and not independently audited**. Test on **signet** or **testnet4**, with coins that have no
+value. On mainnet (guardian mode only, behind a warning), use only an amount you can afford to lose.
 
 ## What you need
 

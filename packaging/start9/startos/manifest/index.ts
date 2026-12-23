@@ -18,7 +18,7 @@ export const manifest = setupManifest({
     // packaging/VERIFY.md. Keep this tag equal to the version in startos/versions/current.ts.
     guardian: {
       source: {
-        dockerTag: 'ghcr.io/theicaruswings/trikey-guardian:0.1.32-alpha',
+        dockerTag: 'ghcr.io/theicaruswings/trikey-guardian:1.0.0',
       },
       arch: ['x86_64', 'aarch64'],
       emulateMissing: false,

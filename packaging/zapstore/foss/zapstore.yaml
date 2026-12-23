@@ -17,7 +17,7 @@ prerelease_channel: main
 release_filter: '^v(0\.1\.(2[2-9]|[3-9][0-9])|0\.([2-9]|[1-9][0-9])\.[0-9]+|[1-9][0-9]*\.[0-9]+\.[0-9]+)(-alpha)?$'
 
 name: Trikey FOSS
-summary: Trikey without Google code. A 2-of-3 bitcoin wallet where every key is yours. Pre-alpha, open source, not audited.
+summary: Trikey without Google code. A 2-of-3 bitcoin wallet where every key is yours. Open source, not independently audited.
 description: |
   Trikey FOSS is Trikey built without any Google code, for phones without Google Play services (GrapheneOS, /e/OS,
   LineageOS) and for anyone who prefers it. QR codes are read with the open source zxing-cpp; the backup is a recovery
@@ -37,7 +37,8 @@ description: |
   Up to 0.1.27-alpha, releases were published by Trikey's own npub (trikey@trikey.app at the time). Details:
   https://github.com/TheIcarusWings/trikey/blob/main/docs/design/publisher-key-switch.md
 
-  **Pre-alpha, open source, not audited.** Use test networks, or on mainnet only an amount you can afford to lose.
+  **Open source, not independently audited.** Anyone can check the code, but a bug could still lose what you put in.
+  Mainnet only with your own guardian, behind a warning: use only an amount you can afford to lose.
 license: MIT
 website: https://trikey.app
 tags: [bitcoin, wallet, multisig, nostr, foss]

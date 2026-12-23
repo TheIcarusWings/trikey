@@ -1695,7 +1695,7 @@ class Service implements RealWalletService {
   /** No wallet is made on mainnet (created, recovered or restored) before the person accepted the warning. */
   private requireMainnetConsent(network: NetworkName = this.network): void {
     if (network === 'bitcoin' && !this.mainnetRiskAccepted)
-      throw new WalletServiceError('wrong_state', 'Read the mainnet warning and accept it first: Trikey is pre-alpha and not audited.');
+      throw new WalletServiceError('wrong_state', 'Read the mainnet warning and accept it first: Trikey has not been independently audited.');
   }
 
   private async loadLogFor(): Promise<void> {
@@ -1748,7 +1748,7 @@ class Service implements RealWalletService {
   readInvite(code: string): InviteView {
     const c = this.readCode(code);
     if (c.kind !== 'invite') throw new WalletServiceError('pairing_invalid', c.kind === 'unknown' ? c.reason : "That isn't an invite to someone's guardian.");
-    // On mainnet, the same pre-alpha warning and consent as guardian mode (checked again when the wallet is made).
+    // On mainnet, the same mainnet warning and consent as guardian mode (checked again when the wallet is made).
     this.requireMainnetConsent(c.network);
     const view: InviteView = {
       ...(c.label ? { hostLabel: c.label } : {}),

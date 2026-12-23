@@ -13,8 +13,8 @@
  * biometrics (loaded only to sign), and reaches hardware wallets through the
  * app's `HardwareProvider`. Chain data comes from an Esplora server.
  *
- * Mainnet is refused unless `allowMainnet` is set; the app does not set it
- * during the alpha.
+ * Mainnet is refused unless `allowMainnet` is set; the app does not set it:
+ * Recovery Key mode is for test networks only (docs/design/public-release.md).
  */
 import { base64, hex } from '@scure/base';
 import * as btc from '@scure/btc-signer';
@@ -91,7 +91,7 @@ export interface Clock {
 
 export interface RecoveryKeyDeps {
   network: NetworkName;
-  /** Required for network `bitcoin`. The app does not set it during the alpha. */
+  /** Required for network `bitcoin`. The app does not set it (test networks only). */
   allowMainnet?: boolean;
   secureStore: SecureKeyStore;
   store: KeyValueStore;

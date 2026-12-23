@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "delay and notify, time-locked recovery, bitcoin timelock recovery, recovery waiting period, bitcoin vault timelock",
-      "wordCount": 1586,
+      "wordCount": 1587,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -199,7 +199,7 @@
 </ul>
 <p>The honest limit is the one above: if someone took over your home server <em>and</em> held one of your other keys, they would hold two keys of three. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a> goes through this and the other cases, including the contested stalemate.</p>
 <p>Trikey also uses Bitcoin&#39;s own timelocks, in its <strong>Recovery Key mode</strong> for people without a home server: the phone&#39;s small spending balance is refilled by a chain of pre-signed refills, each of which can confirm only 1,008 blocks (about a week) after the one before it (a BIP 68 relative timelock), so even a phone thief holding every refill gets at most one per period. Recovery in that mode needs any two keys and has no waiting period. Recovery Key mode is for test networks only.</p>
-<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> suggests starting a recovery as if you had lost your phone and letting it run in the background.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> suggests starting a recovery as if you had lost your phone and letting it run in the background.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="why-can-t-recovery-be-instant-if-i-can-prove-who-i-am">Why can&#39;t recovery be instant if I can prove who I am?</h3>
 <p>Because anything that proves your identity online (an email, a code, an answer to a question) can be stolen or faked. Time and alerts to several people are much harder to fake.</p>
@@ -211,7 +211,7 @@
 <p>Plain multisig works almost everywhere. Script paths with timelocks need devices that can sign those scripts, which is a shorter list. Check before you commit to a design. See <a href="/blog/hardware-wallet-for-multisig">choosing a hardware wallet for multisig</a>.</p>
     </div>
     <aside class="post-note" aria-label="About Trikey">
-      <p><strong>Trikey is pre-alpha and not audited.</strong> Don't use it with real funds yet. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
+      <p><strong>Trikey is not independently audited.</strong> Anyone can check its code, but on mainnet use only an amount you can afford to lose. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
       <p class="post-note-links"><a href="/">How Trikey works</a> <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">Help test it</a> <a href="https://github.com/TheIcarusWings/trikey">Source on GitHub</a></p>
     </aside>
   </article>
@@ -285,7 +285,7 @@
         </div>
       </nav>
     </div>
-    <p class="foot-fine">Pre-alpha, not audited: don't use it with real funds. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
+    <p class="foot-fine">Not independently audited: on mainnet, use only an amount you can afford to lose. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
   </div>
 </footer>
 </body>
