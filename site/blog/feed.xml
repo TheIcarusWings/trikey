@@ -7,7 +7,675 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>What to Write in a Bitcoin Inheritance Letter (No Secrets)</title>
+      <link>https://trikey.app/blog/inheritance-letter</link>
+      <guid isPermaLink="true">https://trikey.app/blog/inheritance-letter</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What to write in a bitcoin inheritance letter: a section-by-section outline with example wording, what never to put in it, where to keep it, and when to update.</description>
+      <category>bitcoin inheritance letter</category>
+      <category>letter of instruction bitcoin</category>
+      <category>crypto inheritance plan</category>
+      <category>bitcoin estate planning</category>
+      <category>multisig inheritance</category>
+      <content:encoded><![CDATA[<p>If you hold your own bitcoin, the people who inherit it will need more than a will that says &quot;my bitcoin goes to my children&quot;. They&#39;ll need to know it exists, where the keys are, what to do with them, and what <em>not</em> to do. That&#39;s the job of an <strong>inheritance letter</strong>, sometimes called a letter of instruction: a plain document, kept with your will or with someone you trust, that turns a pile of devices and paper into a plan. This post gives you an outline, section by section, with example wording, and the one rule that matters most: the letter holds no secrets.</p>
+<h2 id="the-one-rule-no-secrets-in-the-letter">The one rule: no secrets in the letter</h2>
+<p>The letter says <strong>where</strong> things are and <strong>what to do</strong>. It never contains:</p>
+<ul>
+<li>seed words or any part of them;</li>
+<li>PINs or passwords;</li>
+<li>a passphrase (&quot;25th word&quot;);</li>
+<li>a backup file&#39;s recovery code.</li>
+</ul>
+<p>Why? Letters get copied, scanned, filed with lawyers, read by people you didn&#39;t intend, and sometimes lost. A letter with seed words in it is a seed backup with bad security. A letter without them can be shared widely, and that&#39;s exactly what you want: more people who know a plan exists, without more people who can take the coins.</p>
+<h2 id="the-outline">The outline</h2>
+<h3 id="1-what-this-is">1. What this is</h3>
+<p>Start with plain context for someone who may know nothing about bitcoin.</p>
+<blockquote>
+<p>This letter explains how to recover my bitcoin. Bitcoin is a digital currency I hold myself, not at a bank or exchange. No company can recover it for you. Nobody genuine will ever ask you for the words written on the recovery sheets; anyone who does is trying to steal it. There is no rush: it does not expire.</p>
+</blockquote>
+<h3 id="2-roughly-what-there-is">2. Roughly what there is</h3>
+<p>Give an order of magnitude, not an exact balance, and the date you wrote it. It helps your executor and heirs judge how much care and expert help is worth paying for.</p>
+<h3 id="3-how-the-wallet-is-set-up">3. How the wallet is set up</h3>
+<p>Name the setup in plain words, and the technical words an expert will need.</p>
+<blockquote>
+<p>It is a 2-of-3 multisig wallet: three keys, any two of which can move the money. One key is on a hardware wallet (a small device), one on my phone, and one somewhere else. The wallet&#39;s &quot;descriptor&quot;, a line of text that lets any multisig wallet software find the coins, is stored with the keys.</p>
+</blockquote>
+<p><a href="https://trikey.app/blog/wallet-descriptor-explained">What a wallet descriptor is</a> explains why that line matters so much.</p>
+<h3 id="4-where-each-piece-is">4. Where each piece is</h3>
+<p>List each key, its backup and the descriptor copies by <strong>location only</strong>:</p>
+<ul>
+<li>&quot;Hardware wallet: in the home safe. Its seed words: at [bank] safe deposit box.&quot;</li>
+<li>&quot;Phone: my phone. Its backup: a file in [place], opened by a recovery code written on a card at [place].&quot;</li>
+<li>&quot;Third key: with [person], who knows to expect this letter.&quot;</li>
+<li>&quot;Descriptor copies: with each of the above.&quot;</li>
+</ul>
+<p>Keep any two keys in different places, and say so.</p>
+<h3 id="5-what-to-do-step-by-step">5. What to do, step by step</h3>
+<p>Describe the steps in the order they should happen:</p>
+<ol>
+<li>Don&#39;t rush, and don&#39;t tell strangers what you hold.</li>
+<li>Contact [trusted technical person] first.</li>
+<li>Gather any two keys and the descriptor.</li>
+<li>Import the descriptor into multisig-capable wallet software, and check that the first address matches the one written here: [first address].</li>
+<li>Move the coins to a new wallet the heirs control, or sell through an exchange in the heir&#39;s own name.</li>
+</ol>
+<p><a href="https://trikey.app/blog/recover-multisig-without-app">Recovering a multisig wallet without the app that made it</a> covers those steps in detail.</p>
+<h3 id="6-who-can-help-and-who-can-t">6. Who can help, and who can&#39;t</h3>
+<p>Name one or two people who understand bitcoin and whom you trust, with how to reach them. Then name the rule that protects heirs from the most common scams: genuine helpers guide you, they never need to take the keys or the words away.</p>
+<h3 id="7-what-not-to-do">7. What not to do</h3>
+<blockquote>
+<p>Do not type the recovery words into any website or app, or send them to anyone. Do not pay a &quot;recovery service&quot;. Do not follow instructions from anyone who contacts you out of the blue, including people claiming to be from a wallet company. If something feels urgent, stop: urgency is how scams work.</p>
+</blockquote>
+<p><a href="https://trikey.app/blog/seed-phrase-phishing">Seed phrase phishing</a> shows the scripts scammers use, which is worth your heirs seeing once.</p>
+<h2 id="where-to-keep-the-letter">Where to keep the letter</h2>
+<ul>
+<li><strong>With your will</strong>, or a copy with your lawyer or executor.</li>
+<li><strong>A copy with the person you name as technical helper.</strong></li>
+<li><strong>Not in the same place as any seed words.</strong> The letter tells people where the keys are. Next to a key, it hands over a map and the treasure together.</li>
+</ul>
+<h2 id="keep-it-current">Keep it current</h2>
+<p>Update the letter when:</p>
+<ul>
+<li>you change devices, replace a key or create a new wallet (a new wallet means a new descriptor and a new first address);</li>
+<li>a key&#39;s location changes;</li>
+<li>your helper changes;</li>
+<li>every year or two otherwise, at the same time as other estate paperwork.</li>
+</ul>
+<p>A good test: give the letter (and only the letter) to someone you trust and ask them to tell you what they&#39;d do. Where they hesitate is where the letter is unclear. <a href="https://trikey.app/blog/rehearse-bitcoin-recovery">Rehearse your recovery</a> covers the hands-on part.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. It has no dedicated inheritance feature today; its design makes a letter like this straightforward. <a href="https://trikey.app/blog/bitcoin-inheritance-without-a-company">Bitcoin inheritance without a company</a> covers the wider plan.</p>
+<p>For a Trikey wallet, the letter&#39;s &quot;where each piece is&quot; section names:</p>
+<ul>
+<li><strong>the hardware wallet and its seed words</strong>, kept apart;</li>
+<li><strong>the phone&#39;s backup file and its recovery code</strong>, kept apart. The backup holds key 2 and the wallet&#39;s descriptor (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>);</li>
+<li><strong>the guardian&#39;s printed &quot;Recover on a new phone&quot; code</strong>, which holds no secret and is meant to be kept with the hardware wallet (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-flows" rel="noopener">recovery flows</a>);</li>
+<li><strong>your alert contacts</strong>, who are told if anyone starts a recovery and can cancel it.</li>
+</ul>
+<p>Because the wallet is a plain <code>wsh(sortedmulti(2,…))</code> descriptor, heirs can recover the coins with any two keys in other multisig software, without Trikey (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>).</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest), and don&#39;t build an inheritance plan on it for real funds yet. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="should-i-put-my-seed-phrase-in-my-will">Should I put my seed phrase in my will?</h3>
+<p>No. Wills can become public records in some places, and are read by several people. Say in the will that the bitcoin exists and point to the letter; keep the words themselves in their own safe places.</p>
+<h3 id="who-should-hold-the-letter">Who should hold the letter?</h3>
+<p>Your executor or lawyer, plus the person you name as technical helper. It&#39;s safe to share widely because it contains no secrets.</p>
+<h3 id="what-if-my-heirs-know-nothing-about-bitcoin">What if my heirs know nothing about bitcoin?</h3>
+<p>That&#39;s who the letter is for. Write it for a careful beginner, name a person who can help, and keep the steps short. The most important line is the warning about scams.</p>
+<h3 id="do-i-need-a-lawyer">Do I need a lawyer?</h3>
+<p>For the will, usually yes. The letter itself is a practical document you can write yourself, and update without changing the will.</p>
+<h3 id="what-if-i-lose-one-key-after-writing-the-letter">What if I lose one key after writing the letter?</h3>
+<p>Recover with the other two, move the coins to a new wallet, and update the letter with the new descriptor and first address. An outdated letter that points to an old wallet can send heirs looking in the wrong place.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Trying a Bitcoin Wallet on Signet or Testnet4</title>
+      <link>https://trikey.app/blog/signet-testnet4-guide</link>
+      <guid isPermaLink="true">https://trikey.app/blog/signet-testnet4-guide</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to try a bitcoin wallet on signet or testnet4: what test networks are, how to get free test coins, which to pick, and the mistakes that cost real money.</description>
+      <category>signet faucet</category>
+      <category>testnet4 wallet</category>
+      <category>bitcoin test network</category>
+      <category>signet vs testnet4</category>
+      <category>test bitcoin wallet</category>
+      <content:encoded><![CDATA[<p>Before you trust a new wallet, a new hardware wallet or a new recovery plan with real money, you can try all of it with bitcoin that&#39;s worth nothing. Bitcoin has <strong>test networks</strong> for exactly that: they work like the real network, use the same kinds of addresses and transactions, and their coins have no value. This post explains the two you&#39;re most likely to use, <strong>signet</strong> and <strong>testnet4</strong>, how to get coins on them, and how to avoid the few mistakes that turn a test into a real loss.</p>
+<h2 id="what-a-test-network-is">What a test network is</h2>
+<p>A test network is a separate bitcoin blockchain, with its own blocks, its own coins and its own nodes. Software treats it as a different network: test addresses usually start with <code>tb1</code> instead of <code>bc1</code>, and wallets keep test wallets apart from real ones. Nothing you do there touches the main network (&quot;mainnet&quot;), and nobody pays anything for test coins.</p>
+<p>That makes test networks the right place to:</p>
+<ul>
+<li>learn how a wallet works before using it with savings;</li>
+<li>check that a hardware wallet signs what you expect;</li>
+<li>rehearse a recovery, including the parts you&#39;d never risk on real money, like losing a device on purpose;</li>
+<li>try software that&#39;s new or experimental.</li>
+</ul>
+<h2 id="signet">Signet</h2>
+<p><strong>Signet</strong> (<a href="https://github.com/bitcoin/bips/blob/master/bip-0325.mediawiki" rel="noopener">BIP 325</a>) adds a signature to every block: on the default signet, only a small set of signers can produce blocks. The BIP&#39;s own phrase for the goal is &quot;reliably unreliable&quot;. Blocks arrive at a steady pace, without the sudden bursts and long gaps older test networks were known for.</p>
+<ul>
+<li><strong>Pros:</strong> predictable block times, small and quick to sync, and wide support in wallets and node software.</li>
+<li><strong>Cons:</strong> block production depends on its signers, so it&#39;s less like mainnet&#39;s open mining.</li>
+</ul>
+<h2 id="testnet4">Testnet4</h2>
+<p><strong>Testnet4</strong> (<a href="https://github.com/bitcoin/bips/blob/master/bip-0094.mediawiki" rel="noopener">BIP 94</a>) is the newest public proof-of-work test network. It replaced testnet3, whose difficulty rules had a quirk that kept resetting difficulty to 1, causing &quot;block storms&quot; and an absurdly high block height. Testnet4 keeps the rule that lets a block be mined at minimum difficulty after 20 minutes without one, but fixes the way that used to reset the whole period. Bitcoin Core supports it with the <code>-testnet4</code> option, from version 28.0 (<a href="https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-28.0.md" rel="noopener">release notes</a>).</p>
+<ul>
+<li><strong>Pros:</strong> mined like mainnet, so it&#39;s closer to how the real network behaves.</li>
+<li><strong>Cons:</strong> blocks can still be uneven, and some software supports only signet or the old testnet3.</li>
+</ul>
+<h2 id="which-to-pick">Which to pick</h2>
+<ul>
+<li><strong>For trying a wallet or a recovery:</strong> either works. Pick the one your wallet, your hardware wallet and your node all support. Signet is usually the easiest, because it syncs quickly.</li>
+<li><strong>If you run your own node and Electrum server:</strong> they must be on the same test network as your wallet. A signet wallet can&#39;t see testnet4 coins, or the other way round.</li>
+<li><strong>Avoid testnet3</strong> for new setups. Most tools have moved on.</li>
+</ul>
+<h2 id="getting-test-coins">Getting test coins</h2>
+<p>Test coins come from <strong>faucets</strong>: websites that send a small amount of signet or testnet4 bitcoin to an address you paste in.</p>
+<ol>
+<li>Create a wallet on the test network you chose, and copy a receive address (<code>tb1…</code>).</li>
+<li>Search for a faucet for that network (&quot;signet faucet&quot;, &quot;testnet4 faucet&quot;), and paste the address.</li>
+<li>Wait for a confirmation. A block explorer that supports the network shows the payment.</li>
+</ol>
+<p>Some rules worth keeping:</p>
+<ul>
+<li><strong>Never pay for test coins</strong>, and never enter anything but a test address. A &quot;faucet&quot; that asks for a seed phrase, a mainnet address or money is a scam.</li>
+<li><strong>Take only what you need.</strong> Faucets are run by volunteers and their supply is limited.</li>
+<li><strong>Send them back</strong> to the faucet&#39;s return address when you&#39;re done, if it lists one.</li>
+</ul>
+<h2 id="hardware-wallets-on-test-networks">Hardware wallets on test networks</h2>
+<p>Most hardware wallets support test networks, but each does it differently: some have a separate test app or mode, some a setting, some use a separate test derivation path. Follow the device&#39;s own documentation. A few things hold for all of them:</p>
+<ul>
+<li>The device should show test addresses (<code>tb1…</code>) when it&#39;s on a test network.</li>
+<li><strong>You can use the same seed</strong> for testing, because test networks use different derivation paths and addresses, but many people prefer a separate test device or a separate seed to keep things simple.</li>
+<li><strong>Never type a real seed into a test wallet app</strong> on a phone or computer. Test or not, the words are the words.</li>
+</ul>
+<h2 id="mistakes-that-cost-real-money">Mistakes that cost real money</h2>
+<ul>
+<li><strong>Sending real bitcoin to a test address</strong>, or the other way round. Wallets should refuse, because the address formats differ, but check that you&#39;re on the network you think you are.</li>
+<li><strong>Mixing up two wallets in one app.</strong> Name the test wallet clearly, &quot;TEST - signet&quot;, so you never send savings from it by mistake.</li>
+<li><strong>Trusting a test as proof of mainnet safety.</strong> A test shows that the steps work. It doesn&#39;t prove the software is free of bugs that only show with real coins and real fees.</li>
+</ul>
+<h2 id="rehearse-what-matters">Rehearse what matters</h2>
+<p>A test network is where to practise the things you hope never to do for real:</p>
+<ul>
+<li>restore a wallet from its seed and check the first address matches;</li>
+<li>for multisig, import the descriptor into another app and sign with two keys;</li>
+<li>lose a device on purpose and recover without it.</li>
+</ul>
+<p><a href="https://trikey.app/blog/rehearse-bitcoin-recovery">Rehearse your recovery</a> walks through that safely, and <a href="https://trikey.app/blog/recover-multisig-without-app">recovering a multisig wallet without the app that made it</a> covers the descriptor route.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. It&#39;s built to be tried on test networks first.</p>
+<ul>
+<li><strong>Signet and testnet4 in the published app.</strong> Release builds offer mainnet, testnet4 and signet. The separate Trikey Test app adds regtest and the simulator for developers (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>).</li>
+<li><strong>The guardian on the same network.</strong> The guardian reads the chain from your own node and Electrum server, which must run on the same test network as your wallet. Signet is the quickest to sync (<a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a>).</li>
+<li><strong>Everything can be rehearsed.</strong> A payment inside the daily limit, one over it with the hardware wallet, restoring the phone from its backup, and a full recovery after &quot;losing&quot; the phone, which waits out the 7-day minimum delay with alerts, as it would for real. The testers guide lists each step.</li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="are-signet-or-testnet4-coins-worth-anything">Are signet or testnet4 coins worth anything?</h3>
+<p>No, and they&#39;re meant not to be. If someone offers to buy or sell test coins, ignore it. Their value comes only from being free.</p>
+<h3 id="can-i-use-my-real-seed-phrase-on-a-test-network">Can I use my real seed phrase on a test network?</h3>
+<p>Technically yes, since test networks derive different addresses. But it puts your real words on more devices and apps, so most people use a separate seed for testing.</p>
+<h3 id="why-does-my-test-wallet-show-no-balance-after-using-a-faucet">Why does my test wallet show no balance after using a faucet?</h3>
+<p>Check that the wallet, the faucet and the explorer are all on the same network (signet vs testnet4), that the address starts with <code>tb1</code>, and that a block has confirmed the payment.</p>
+<h3 id="what-s-regtest">What&#39;s regtest?</h3>
+<p>A private test network you run on your own computer, where you mine blocks on demand. It&#39;s for developers. Signet and testnet4 are shared public networks, better for trying a wallet as a user.</p>
+<h3 id="is-testnet3-still-usable">Is testnet3 still usable?</h3>
+<p>It still exists, but its difficulty quirk makes it erratic, and newer software prefers signet or testnet4. Use one of those for anything new.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Air-Gapped Signing with QR Codes: What It Protects</title>
+      <link>https://trikey.app/blog/air-gapped-qr-signing</link>
+      <guid isPermaLink="true">https://trikey.app/blog/air-gapped-qr-signing</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What an air-gapped bitcoin wallet with QR codes protects, what it doesn&apos;t, how animated QR PSBTs work, and the checks that matter on the device&apos;s screen.</description>
+      <category>air gapped bitcoin wallet qr</category>
+      <category>air-gapped signing</category>
+      <category>animated qr psbt</category>
+      <category>BBQr</category>
+      <category>UR</category>
+      <category>hardware wallet camera</category>
+      <content:encoded><![CDATA[<p>Some hardware wallets never plug into anything. They have a camera and a screen, and every payment travels between them and your phone or computer as <strong>QR codes</strong>: the app shows a code, the device scans it, and the device shows a code back. This is called <strong>air-gapped signing</strong>, because there&#39;s no cable or radio link, only light. It sounds like the most secure option, and in some ways it is. This post explains what an air gap protects, what it doesn&#39;t, and how to use one well.</p>
+<h2 id="how-qr-signing-works">How QR signing works</h2>
+<p>A payment from a hardware wallet is usually a <strong>PSBT</strong>, a partially signed bitcoin transaction (<a href="https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki" rel="noopener">BIP 174</a>): the app builds it, the device signs it, the app sends it. <a href="https://trikey.app/blog/psbt-explained">PSBTs explained</a> covers the format. With QR codes, the round trip looks like this:</p>
+<ol>
+<li>The wallet app builds the PSBT and shows it as a QR code on its screen.</li>
+<li>The hardware wallet&#39;s camera scans it. The device shows what it&#39;s about to sign: each output&#39;s address and amount, and the fee.</li>
+<li>You check that on the device&#39;s screen and approve.</li>
+<li>The device shows the signed PSBT as a QR code, and the app scans it back.</li>
+</ol>
+<p>A PSBT is often too big for one QR code, especially for multisig, which carries several keys and scripts. So it&#39;s split into a series of codes that play as an <strong>animation</strong>. Two formats are common:</p>
+<ul>
+<li><strong>UR</strong> (Uniform Resources), from Blockchain Commons, splits data into parts the reader can collect in any order (<a href="https://github.com/BlockchainCommons/Research/blob/master/papers/bcr-2020-005-ur.md" rel="noopener">UR specification</a>).</li>
+<li><strong>BBQr</strong>, from Coinkite, encodes PSBTs and transactions into a series of QR codes, with optional compression, designed to work on devices with very little memory (<a href="https://github.com/coinkite/BBQr" rel="noopener">BBQr</a>).</li>
+</ul>
+<p>Your app and your device need to speak the same one. Many speak both.</p>
+<h2 id="what-an-air-gap-protects">What an air gap protects</h2>
+<ul>
+<li><strong>No data channel for malware.</strong> A USB or Bluetooth connection is a two-way link that a compromised computer or phone can probe, attack, or use to send malformed data. A camera only accepts images, and the device decides what to show back. That&#39;s a much smaller surface.</li>
+<li><strong>No drivers or pairing.</strong> Nothing to install, no Bluetooth pairing to spoof, and no cable that might carry power or data you didn&#39;t expect.</li>
+<li><strong>A clear moment of intent.</strong> Every signature needs you to hold the device up and scan. Nothing can be signed silently in the background.</li>
+<li><strong>Easy inspection.</strong> Anyone can read what the QR codes contain. With a cable, you&#39;d need special tools to see what passes between the two devices.</li>
+</ul>
+<h2 id="what-it-doesn-t-protect">What it doesn&#39;t protect</h2>
+<p>An air gap removes a channel. It doesn&#39;t fix the reasons people actually lose money.</p>
+<ul>
+<li><strong>A swapped address is still a swapped address.</strong> If malware on your phone builds a PSBT that pays the attacker, the QR code carries that PSBT faithfully. Only your check of the address on the device&#39;s screen catches it. <a href="https://trikey.app/blog/verify-bitcoin-address-hardware-wallet">How to check a bitcoin address on your hardware wallet</a> covers that check.</li>
+<li><strong>Change still needs proof.</strong> In a multisig, the device can confirm that change returns to your wallet only if the wallet is registered on it. Otherwise it may show the change as an unknown output, or not check it at all.</li>
+<li><strong>The seed is the seed.</strong> An air-gapped device whose seed words are photographed, typed into a website, or stored badly is no safer than any other. <a href="https://trikey.app/blog/seed-phrase-storage">Storing a seed phrase</a> covers that part.</li>
+<li><strong>Firmware and supply chain.</strong> An air gap doesn&#39;t help if the device itself, or its firmware, isn&#39;t genuine. Buy from the maker and update only through its official process.</li>
+<li><strong>Data can leave through the screen.</strong> In principle, malicious firmware could leak information through the QR codes it shows. Open-source, reproducible firmware and a device from a trusted source are what protect against that, not the air gap itself.</li>
+</ul>
+<p>So an air gap is a real improvement against one kind of attack: a compromised computer reaching into the device over a cable. It&#39;s not a substitute for checking what you sign.</p>
+<h2 id="using-an-air-gapped-device-well">Using an air-gapped device well</h2>
+<ol>
+<li><strong>Register the multisig wallet on the device</strong> before using it, by scanning the wallet&#39;s descriptor or setup file. The device can then check addresses and change for itself.</li>
+<li><strong>Check the first receive address</strong> on the device&#39;s own screen against the app.</li>
+<li><strong>On every payment, read the destination and amount on the device</strong>, not on the phone. Check the fee too.</li>
+<li><strong>Keep the camera&#39;s view clean.</strong> Scan in good light, and if a scan stalls, let the animation loop rather than restarting the app. Fountain-coded formats fill in the missing parts as they loop.</li>
+<li><strong>Update firmware from the maker&#39;s site</strong>, usually by a microSD card for air-gapped devices, and verify the file if the maker tells you how.</li>
+</ol>
+<h2 id="qr-usb-or-bluetooth">QR, USB or Bluetooth?</h2>
+<p>Each link has trade-offs, and none replaces the screen check.</p>
+<ul>
+<li><strong>QR:</strong> the smallest attack surface and easy to audit. It&#39;s slower for big multisig payments, and needs a camera and decent light.</li>
+<li><strong>USB:</strong> fast and reliable. The cable is a full data channel to the computer.</li>
+<li><strong>Bluetooth:</strong> convenient with a phone. Adds pairing and a radio link, which the device&#39;s own security has to handle.</li>
+</ul>
+<p>For a multisig vault you use a few times a year, the extra seconds of QR are rarely a burden. For a device you sign with daily, convenience matters more. <a href="https://trikey.app/blog/hardware-wallet-for-multisig">Choosing a hardware wallet for multisig</a> covers the other features to compare.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server.</p>
+<ul>
+<li><strong>QR support is built.</strong> The app signs PSBTs with air-gapped devices over animated QR, in both UR and BBQr. It also signs messages over a text QR, which the guardian uses to check approvals, on the models that can (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>; <a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#hardware-wallets-by-feature" rel="noopener">hardware wallets by feature</a>).</li>
+<li><strong>Not in the public app yet.</strong> The QR devices are at the <code>preview</code> stage, so the public app doesn&#39;t offer them until they&#39;ve been tested on real devices. Today the public app pairs with Ledger (<a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md" rel="noopener">feature stages</a>).</li>
+<li><strong>Some devices only co-sign payments.</strong> SeedSigner can&#39;t sign Trikey&#39;s approval messages at the multisig path without signing blind, so the design offers it for payments only, rather than trade a clear on-screen check for convenience (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#hardware-wallets-by-feature" rel="noopener">hardware wallets by feature</a>).</li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-an-air-gapped-hardware-wallet-more-secure">Is an air-gapped hardware wallet more secure?</h3>
+<p>It removes one way to attack the device: a direct data link from a compromised computer or phone. It doesn&#39;t stop you approving a payment to a wrong address, so the screen check matters just as much.</p>
+<h3 id="why-does-the-qr-code-keep-changing">Why does the QR code keep changing?</h3>
+<p>The payment is too large for one code, so it&#39;s split into parts shown as an animation. The device collects them as they loop. With fountain-coded formats, parts can arrive in any order.</p>
+<h3 id="my-device-won-t-read-the-animated-qr-what-can-i-try">My device won&#39;t read the animated QR. What can I try?</h3>
+<p>More light, a steadier hand, the phone&#39;s screen brightness up, and a little distance so the whole code fits in the camera&#39;s view. Check that the app and the device use the same format (UR or BBQr).</p>
+<h3 id="can-a-qr-code-contain-malware">Can a QR code contain malware?</h3>
+<p>A QR code is just data. What matters is how the device parses it, which is why firmware updates and open-source code matter. A well-built device treats every scanned code as untrusted input and shows you what it means before signing.</p>
+<h3 id="do-i-still-need-to-check-the-address-on-the-device">Do I still need to check the address on the device?</h3>
+<p>Yes. An air gap protects the channel, not the content. If the phone built a payment to the wrong address, the device will faithfully show it, and only you can catch it.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Buying a Hardware Wallet: Supply-Chain Checks That Matter</title>
+      <link>https://trikey.app/blog/buying-hardware-wallet-supply-chain</link>
+      <guid isPermaLink="true">https://trikey.app/blog/buying-hardware-wallet-supply-chain</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to buy a hardware wallet safely: where to buy, what to check when it arrives, the pre-set seed scam, and why your own setup steps matter most.</description>
+      <category>hardware wallet supply chain attack</category>
+      <category>buy hardware wallet safely</category>
+      <category>tampered hardware wallet</category>
+      <category>pre-seeded hardware wallet scam</category>
+      <category>hardware wallet setup</category>
+      <content:encoded><![CDATA[<p>A hardware wallet is meant to be the one device you can trust when your computer and phone can&#39;t be. That trust starts before you ever turn it on: with where you bought it, what was in the box, and how you set it up. A <strong>supply-chain attack</strong> is any attack that happens between the factory and your first use, from a tampered package to a fake device to a &quot;helpful&quot; pre-written seed phrase. This post covers what those attacks look like, which checks really matter, and which worries you can drop.</p>
+<h2 id="what-can-go-wrong-between-factory-and-you">What can go wrong between factory and you</h2>
+<ul>
+<li><strong>A pre-set seed phrase.</strong> The box includes a card with 24 words already printed, or the device is already set up. Whoever wrote those words can empty the wallet whenever they like. This is the most common and most damaging supply-chain scam, and the easiest to avoid.</li>
+<li><strong>A fake or modified device.</strong> A counterfeit that looks like the real thing, or a genuine device opened and altered, which could leak the seed or show you a wrong address.</li>
+<li><strong>A swapped or replayed package.</strong> A resold device that someone else has already used, re-wrapped to look new.</li>
+<li><strong>Fake instructions.</strong> A printed card or letter that tells you to &quot;activate&quot; the device on a website, scan a QR code, or type your words into an app. In 2025 Ledger users received such letters by post, and Ledger confirmed they were a scam (<a href="https://www.theblock.co/post/352479/ledger-confirms-physical-scam-letters-requesting-seed-phrase" rel="noopener">The Block</a>, checked November 2026).</li>
+</ul>
+<p>Notice that most of these need you to do something wrong: use words you didn&#39;t generate, type words into something, or skip a check. That&#39;s good news. Your own setup steps defend against most of them.</p>
+<h2 id="where-to-buy">Where to buy</h2>
+<ul>
+<li><strong>From the manufacturer&#39;s own shop</strong>, or a reseller the manufacturer lists on its own website. Find that list by typing the maker&#39;s address yourself, not through an ad or a search result.</li>
+<li><strong>Not from marketplaces or auction sites</strong>, and never second-hand. A lower price isn&#39;t worth not knowing who handled the device.</li>
+<li><strong>Shipping to a pickup point or a different address</strong> is reasonable if you&#39;d rather not have a bitcoin device delivered to your home with your name on it. Some makers also offer plain packaging.</li>
+</ul>
+<h2 id="when-the-box-arrives">When the box arrives</h2>
+<ol>
+<li><strong>Check the packaging</strong> against the maker&#39;s own description: seals, tamper-evident tape, what should be inside. Each maker documents its own; read theirs, because the details differ from brand to brand.</li>
+<li><strong>Look for anything that shouldn&#39;t be there.</strong> A card with words already printed on it, a scratched-off code you didn&#39;t scratch, a letter asking you to visit a site or type your words. Any of those means: stop, don&#39;t use the device, and contact the maker through its official site.</li>
+<li><strong>Expect blank recovery cards.</strong> Genuine devices come with empty cards for <em>you</em> to write on.</li>
+</ol>
+<p>Don&#39;t over-rely on packaging. Seals can be faked, and makers increasingly rely on checks done by the device itself rather than on the box. The next steps matter more.</p>
+<h2 id="setting-it-up-the-checks-that-matter-most">Setting it up: the checks that matter most</h2>
+<ol>
+<li><strong>The device must be new.</strong> On first power-up it should ask you to set it up. If it already has a PIN, a wallet or a seed, don&#39;t use it.</li>
+<li><strong>Let the device generate the seed itself</strong>, on its own screen. Never use words that came with the box, from a website, or from anyone else.</li>
+<li><strong>Use the maker&#39;s genuine-device check</strong> if it has one. Many devices prove to the maker&#39;s app, at setup or each time they connect, that they carry genuine firmware and keys from the factory. Follow the maker&#39;s own instructions for it, from the maker&#39;s own site.</li>
+<li><strong>Install the companion app only from the maker&#39;s site</strong> or the store listing it links to. <a href="https://trikey.app/blog/fake-wallet-apps-apk-signature">Fake wallet apps</a> shows how to check an Android app is the real one.</li>
+<li><strong>Update the firmware only through the official app</strong>, and read what the device shows during the update.</li>
+<li><strong>Write the words down on paper</strong>, never in a photo, a note app or a cloud document. <a href="https://trikey.app/blog/seed-phrase-storage">Storing a seed phrase</a> covers where they should go.</li>
+<li><strong>Test with a small amount first.</strong> Receive a little, check the address on the device&#39;s own screen, and do a small payment out before moving real savings. <a href="https://trikey.app/blog/verify-bitcoin-address-hardware-wallet">How to check a bitcoin address on your hardware wallet</a> walks through that.</li>
+</ol>
+<h2 id="what-doesn-t-matter-as-much-as-people-think">What doesn&#39;t matter as much as people think</h2>
+<ul>
+<li><strong>The exact seal.</strong> It&#39;s one signal among several, and the device&#39;s own setup flow tells you more.</li>
+<li><strong>Buying in person.</strong> A shop counter isn&#39;t safer than the maker&#39;s own website. What matters is the source, not the form of delivery.</li>
+<li><strong>Opening the device to inspect it.</strong> Most people can&#39;t tell a genuine board from a modified one, and opening it may void the warranty. Rely on the maker&#39;s checks instead.</li>
+</ul>
+<h2 id="why-one-device-shouldn-t-be-everything">Why one device shouldn&#39;t be everything</h2>
+<p>No checklist makes a single device certain. A subtle hardware flaw, or a weakness in how one maker&#39;s firmware generates keys, would be invisible to you. The honest defence is not to depend on one device alone.</p>
+<ul>
+<li><strong>Keep a separate spending wallet</strong> on another device for daily use, so the hardware wallet holds savings and is used rarely.</li>
+<li><strong>Use multisig for larger amounts</strong>, with keys from different makers and places, so a flaw in one device or one supply chain exposes one key, not the money. <a href="https://trikey.app/blog/hardware-wallet-for-multisig">Choosing a hardware wallet for multisig</a> covers what to look for.</li>
+</ul>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server.</p>
+<ul>
+<li><strong>One device is one key of three.</strong> Even a hardware wallet with a hidden flaw holds only one of the three keys, and any payment needs two. The other two keys come from different places: the phone&#39;s and the guardian&#39;s keys are drawn from their operating systems&#39; secure random number generators, and checked on every call (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#entropy" rel="noopener">entropy</a>).</li>
+<li><strong>The device confirms the vault.</strong> On devices that need it, the app registers the wallet on the hardware wallet and shows the first address on its own screen for you to compare (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>).</li>
+<li><strong>Big payments go through the device&#39;s screen.</strong> The phone pays alone only up to a daily limit you set. Anything larger, and any loosening of the rules, needs the hardware wallet, which shows the payment or the new rules for you to check (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>).</li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="my-hardware-wallet-came-with-a-recovery-phrase-already-written-is-that-normal">My hardware wallet came with a recovery phrase already written. Is that normal?</h3>
+<p>No. Never. A genuine device always makes the words itself, on its own screen, during setup. Don&#39;t use it; contact the maker through its official site.</p>
+<h3 id="is-it-safe-to-buy-a-hardware-wallet-on-amazon">Is it safe to buy a hardware wallet on Amazon?</h3>
+<p>Only if the maker&#39;s own website names that listing as an official store or reseller. If you can&#39;t confirm that, buy directly from the maker.</p>
+<h3 id="can-a-hardware-wallet-be-hacked-in-the-mail">Can a hardware wallet be hacked in the mail?</h3>
+<p>It&#39;s possible but hard, and a device&#39;s own genuineness check and a fresh setup catch most attempts. The more common attacks are pre-set seeds and fake letters, which only work if you follow them.</p>
+<h3 id="should-i-buy-a-used-hardware-wallet">Should I buy a used hardware wallet?</h3>
+<p>No. You can&#39;t know who handled it or what was changed. The savings aren&#39;t worth it for something that guards your money.</p>
+<h3 id="what-should-i-do-if-my-package-looks-opened">What should I do if my package looks opened?</h3>
+<p>Don&#39;t set the device up. Photograph the package, contact the maker through its official site, and follow its advice.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Bitcoin Timelocks Explained: CSV, CLTV and Waiting Periods</title>
+      <link>https://trikey.app/blog/timelocks-explained</link>
+      <guid isPermaLink="true">https://trikey.app/blog/timelocks-explained</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Bitcoin timelocks explained in plain words: absolute and relative locks, CLTV and CSV, how they&apos;re used for vaults and inheritance, and their limits.</description>
+      <category>bitcoin timelock explained</category>
+      <category>CheckLockTimeVerify</category>
+      <category>CheckSequenceVerify</category>
+      <category>nLockTime</category>
+      <category>relative timelock</category>
+      <category>bitcoin inheritance</category>
+      <content:encoded><![CDATA[<p>Bitcoin can say &quot;not yet&quot;. A payment can be valid only after a certain block or date, and a coin can be locked so it can&#39;t move until some time has passed. These <strong>timelocks</strong> are behind many of the safety features people want from self-custody: inheritance plans that open after a year, vaults that give you time to react to a theft, and spending limits that hold even without a server. This post explains the four kinds of timelock in plain words, how they&#39;re used, and what they can&#39;t do.</p>
+<h2 id="two-questions-when-and-since-when">Two questions: when, and since when</h2>
+<p>Every timelock answers one of two questions.</p>
+<ul>
+<li><strong>Absolute:</strong> &quot;not before block 950,000&quot; or &quot;not before 1 June 2027&quot;. The lock points at a fixed moment on the blockchain&#39;s clock.</li>
+<li><strong>Relative:</strong> &quot;not until 1,008 blocks after the coin was received&quot;. The lock counts from when the coin being spent was confirmed.</li>
+</ul>
+<p>And each can be set in one of two places.</p>
+<ul>
+<li><strong>On the transaction:</strong> the payment itself says it can&#39;t be mined before a certain time. Anyone holding the keys can simply make a different payment without the lock.</li>
+<li><strong>In the script:</strong> the coin&#39;s spending conditions include the lock, so <em>every</em> payment from it must respect it. This is the kind that protects you from someone who has your keys.</li>
+</ul>
+<p>Two places times two kinds gives the four tools below.</p>
+<h2 id="absolute-locks-nlocktime-and-cltv">Absolute locks: nLockTime and CLTV</h2>
+<p><strong>nLockTime</strong> is a field every bitcoin transaction has. If it&#39;s set, the transaction can&#39;t be included in a block until the chain reaches that height or time. A value below 500,000,000 is read as a block height, and anything above it as a Unix timestamp. Wallets often set it to the current height as a small privacy and fee-sniping measure.</p>
+<p>On its own, nLockTime doesn&#39;t lock a coin. It&#39;s a property of one signed transaction. Whoever holds the keys can sign another transaction without it.</p>
+<p><strong>CHECKLOCKTIMEVERIFY (CLTV)</strong>, added by <a href="https://github.com/bitcoin/bips/blob/master/bip-0065.mediawiki" rel="noopener">BIP 65</a>, puts an absolute lock into the coin&#39;s script. The script says, in effect, &quot;this key can only spend after block X&quot;. Any transaction spending it must carry an nLockTime at least that late, so no one can move the coin early, whatever keys they hold.</p>
+<p>Typical use: <strong>inheritance</strong>. A wallet can have a normal spending path for you and a second path, say an heir&#39;s key, that only becomes valid after a date. If you&#39;re still around, you move the coins to a fresh wallet before that date to reset it.</p>
+<h2 id="relative-locks-nsequence-and-csv">Relative locks: nSequence and CSV</h2>
+<p><strong>Relative lock-time</strong> (<a href="https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki" rel="noopener">BIP 68</a>) reuses each input&#39;s sequence number to say &quot;this input can&#39;t be mined until N blocks (or N × 512 seconds) after the coin it spends was confirmed&quot;. Only 16 bits are used, so the longest relative lock is 65,535 blocks, about a year and three months, or about a year in time units.</p>
+<p><strong>CHECKSEQUENCEVERIFY (CSV)</strong>, added by <a href="https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki" rel="noopener">BIP 112</a>, puts that relative lock into the script, the same way CLTV does for absolute time. A coin locked with CSV can&#39;t move until it has been confirmed for long enough, however many keys you hold.</p>
+<p>Typical uses:</p>
+<ul>
+<li><strong>Vaults and recovery paths:</strong> &quot;the backup key can spend, but only after the coin has sat still for 30 days&quot;. If someone starts using the backup key, the owner has a month to notice and move the coins first.</li>
+<li><strong>Lightning channels</strong>, which use CSV to give each side time to respond to an old, cheating channel state.</li>
+</ul>
+<h2 id="which-clock">Which clock?</h2>
+<p>Time-based locks don&#39;t use your phone&#39;s clock, or even the latest block&#39;s own timestamp. Since <a href="https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki" rel="noopener">BIP 113</a>, they use the <strong>median time past</strong>: the median timestamp of the last 11 blocks. It runs about an hour behind real time and can&#39;t be pushed forward by a single miner.</p>
+<p>Block-based locks count blocks. On average a block comes every 10 minutes, about 144 a day, but the pace varies. A lock of 1,008 blocks is &quot;about a week&quot;, not exactly a week.</p>
+<h2 id="what-timelocks-can-t-do">What timelocks can&#39;t do</h2>
+<ul>
+<li><strong>They can&#39;t be undone.</strong> A coin locked until next year stays locked until next year, even if you need it today. Test any timelocked setup with small amounts first, ideally on a test network.</li>
+<li><strong>They don&#39;t watch for you.</strong> A recovery path that opens after 30 days only helps if someone notices within those 30 days. A lock needs alerts, or a habit of checking, to protect anything.</li>
+<li><strong>They need wallet support.</strong> A script with timelocks has to be understood by every device that signs for it. Many wallets and hardware wallets support descriptors and <a href="https://bitcoin.sipa.be/miniscript/" rel="noopener">miniscript</a> for this today, but not all. Check every device before you rely on one.</li>
+<li><strong>Lock times are limits, not schedules.</strong> A transaction that becomes valid after a lock still needs someone to sign it, or to have signed it in advance, and broadcast it.</li>
+</ul>
+<h2 id="timelocks-you-sign-and-waiting-periods-a-co-signer-enforces">Timelocks you sign, and waiting periods a co-signer enforces</h2>
+<p>Not every &quot;waiting period&quot; in a bitcoin wallet is an on-chain timelock. There are two different designs:</p>
+<ul>
+<li><strong>A timelock in the script or in pre-signed transactions.</strong> Bitcoin itself enforces it. Nobody can shorten it, and nobody needs to be online for it to hold. The cost is the limits above: support from every signing device, and no way to change your mind.</li>
+<li><strong>A delay enforced by a co-signer.</strong> A key holder (a server, or a box you run) refuses to sign a recovery until a waiting period has passed, and sends alerts in the meantime. It works with the plainest multisig script, which every hardware wallet supports, and it can be cancelled. The cost is that it depends on that co-signer following its rules.</li>
+</ul>
+<p>Both are useful, and they protect different things. The first is stronger against someone who compromises the co-signer. The second is more flexible, and works with every device.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. It uses both kinds of waiting period, in different places.</p>
+<ul>
+<li><strong>The guardian&#39;s Delay &amp; Notify is a co-signer delay.</strong> If your phone is lost, a recovery waits 7, 14 or 30 days with daily alerts, and any of your devices or alert contacts can cancel it. The guardian co-signs only once three clocks agree: its own clock, the chain&#39;s median time past, and the number of blocks since the start (144 per day on public networks). So a box with a wrong clock can&#39;t shorten it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>). The script stays plain <code>wsh(sortedmulti(2,…))</code> so every major hardware wallet can co-sign it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>). <a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a> explains the whole flow.</li>
+<li><strong>Recovery Key mode uses BIP 68 relative timelocks.</strong> For people without a home server, the phone&#39;s spending balance is refilled from the vault by a chain of payments the phone and the hardware wallet sign in advance. Each refill carries a relative lock of 1,008 blocks, so at most one refill confirms in any 1,008-block window, whoever holds the chain (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server" rel="noopener">Recovery Key mode</a>). This mode is built, and for now it is in the separate Trikey Test app (<a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md" rel="noopener">feature stages</a>).</li>
+</ul>
+<p><a href="https://trikey.app/blog/bitcoin-inheritance-without-a-company">Bitcoin inheritance without a company</a> covers how a waiting period fits into an inheritance plan.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-s-the-difference-between-cltv-and-csv">What&#39;s the difference between CLTV and CSV?</h3>
+<p>CLTV locks a coin until a fixed block height or date. CSV locks it until a number of blocks or a length of time has passed since the coin was confirmed. Both are in the coin&#39;s script, so they bind every payment from it.</p>
+<h3 id="can-i-lock-my-own-bitcoin-so-i-can-t-spend-it-for-a-year">Can I lock my own bitcoin so I can&#39;t spend it for a year?</h3>
+<p>Yes, with a CLTV script, but wallets rarely offer it, and there&#39;s no undo. If you lose access to the script details, the coins can be stuck for good. Try it with a small amount on a test network first.</p>
+<h3 id="how-long-can-a-relative-timelock-be">How long can a relative timelock be?</h3>
+<p>Up to 65,535 blocks (roughly 15 months) or 65,535 units of 512 seconds (roughly a year), because BIP 68 uses only 16 bits of the sequence number.</p>
+<h3 id="do-timelocks-cost-more-in-fees">Do timelocks cost more in fees?</h3>
+<p>A little. The script gets longer, and so does the data needed to spend it. For a few extra conditions the difference is small, but it adds up over many payments.</p>
+<h3 id="does-my-wallet-use-timelocks-already">Does my wallet use timelocks already?</h3>
+<p>Probably, without your noticing: many wallets set nLockTime to the current block height on every transaction. That&#39;s a small anti-fee-sniping measure, not a lock on your coins.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Dust Attacks and Coin Control</title>
+      <link>https://trikey.app/blog/dust-attacks-coin-control</link>
+      <guid isPermaLink="true">https://trikey.app/blog/dust-attacks-coin-control</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What a bitcoin dust attack is, what tiny unexpected payments can reveal about your wallet, and how coin control (labels and freezing) keeps them harmless.</description>
+      <category>bitcoin dust attack</category>
+      <category>dust attack</category>
+      <category>coin control</category>
+      <category>freeze utxo</category>
+      <category>bitcoin privacy</category>
+      <category>utxo labels</category>
+      <content:encoded><![CDATA[<p>You open your wallet and see a payment you didn&#39;t expect: a few hundred satoshis from an address you don&#39;t know. It looks harmless, even generous. Often it is harmless. Sometimes it&#39;s a <strong>dust attack</strong>: a tiny payment sent to watch what you do with it. This post explains what dust is, what such an attack can and can&#39;t do, and how <strong>coin control</strong> (seeing your coins one by one, labelling them, and freezing the ones you don&#39;t want to spend) makes it a non-event.</p>
+<h2 id="coins-not-a-balance">Coins, not a balance</h2>
+<p>A bitcoin wallet doesn&#39;t hold a balance the way a bank account does. It holds separate <strong>coins</strong>, called UTXOs (unspent transaction outputs). Each payment you receive is one coin. When you pay, your wallet picks one or more coins, spends them whole, and sends the leftover back to you as a new coin, the <strong>change</strong>.</p>
+<p>Most wallets do this picking for you and show only the total. That&#39;s convenient, and it&#39;s why a dust attack can work: you don&#39;t see which coins your wallet chose.</p>
+<h2 id="what-dust-means">What &quot;dust&quot; means</h2>
+<p><strong>Dust</strong> is a coin so small that spending it would cost more in fees than it&#39;s worth. Bitcoin Core, the most widely used node software, defines it that way in its relay policy: an output is dust if spending it would cost more than its value at a minimum &quot;dust relay&quot; fee rate. At the default rate, that comes to 546 satoshis for an old-style address and 294 for a native segwit single-key address (<a href="https://github.com/bitcoin/bitcoin/blob/master/src/policy/policy.cpp" rel="noopener">Bitcoin Core&#39;s policy code</a>; checked November 2026). Nodes running that policy won&#39;t relay a new transaction that creates outputs below it.</p>
+<p>In everyday talk, &quot;dust&quot; also means any coin too small to be worth spending at today&#39;s fees, which can be thousands of satoshis when fees are high.</p>
+<h2 id="how-a-dust-attack-works">How a dust attack works</h2>
+<p>The attacker sends tiny coins to many addresses, and then waits.</p>
+<ol>
+<li><strong>The dust lands</strong> as a new coin in your wallet, next to your others.</li>
+<li><strong>You make an ordinary payment</strong> later. Your wallet, picking coins automatically, may include the dust along with your real coins to cover the amount.</li>
+<li><strong>The attacker watches the blockchain.</strong> A transaction that spends several coins together suggests they all belong to one owner. That common assumption is how chain-analysis companies group addresses into wallets.</li>
+<li><strong>Your addresses are linked.</strong> The address that got the dust is now publicly tied to the others in that payment, and to the change. If any of them is already linked to your name (an exchange withdrawal, an invoice, a donation page), the rest may be too.</li>
+</ol>
+<p>The goal is information: which addresses belong together, how much they hold, and who might own them. That can feed targeted phishing, scams that know your balance, or worse.</p>
+<h2 id="what-a-dust-attack-can-t-do">What a dust attack can&#39;t do</h2>
+<ul>
+<li><strong>It can&#39;t take your coins.</strong> Receiving a payment gives nobody any power over your wallet. Your keys are untouched.</li>
+<li><strong>It can&#39;t spend the dust for you.</strong> Only your wallet can include it in a payment.</li>
+<li><strong>It does nothing if you never spend the dust.</strong> An unspent coin reveals no more than the address it sits at.</li>
+</ul>
+<p>So the defence is simple: don&#39;t let the dust be spent together with your other coins.</p>
+<h2 id="look-alike-dust-a-different-trick">Look-alike dust: a different trick</h2>
+<p>Some tiny payments aren&#39;t about privacy at all. In <strong>address poisoning</strong>, the attacker sends dust from an address that starts and ends like one you use, so it shows up in your history. Later, you copy &quot;the usual address&quot; from that list and pay the attacker. <a href="https://trikey.app/blog/address-poisoning-clipboard-malware-daily-limit">Address poisoning and clipboard malware</a> covers that attack. The fix there is never to copy an address from your transaction history.</p>
+<h2 id="coin-control-the-defence">Coin control: the defence</h2>
+<p><strong>Coin control</strong> means managing your coins individually instead of letting the wallet pick blindly. Three tools do most of the work.</p>
+<h3 id="labels">Labels</h3>
+<p>Give each coin a short note when it arrives: &quot;salary&quot;, &quot;exchange withdrawal&quot;, &quot;from Alex&quot;, &quot;unknown dust&quot;. Labels show you at a glance which coins are safe to spend together and which aren&#39;t. <a href="https://github.com/bitcoin/bips/blob/master/bip-0329.mediawiki" rel="noopener">BIP 329</a> is a standard format for exporting labels, so they can move with you between wallets that support it.</p>
+<h3 id="freezing">Freezing</h3>
+<p><strong>Freeze</strong> a coin you don&#39;t want to spend: unexpected dust, or a coin whose history you&#39;d rather keep apart from the rest. A frozen coin stays in your wallet, but automatic selection skips it. This is the main defence against a dust attack: freeze the dust and forget it.</p>
+<h3 id="choosing-coins-by-hand">Choosing coins by hand</h3>
+<p>For a payment where privacy matters, pick the coins yourself. Avoid spending coins with different origins together, such as a coin from a KYC exchange alongside one you received privately, because the payment will link them on-chain for good.</p>
+<h2 id="what-to-do-when-unexpected-dust-arrives">What to do when unexpected dust arrives</h2>
+<ol>
+<li><strong>Don&#39;t spend it, and don&#39;t send it back.</strong> Returning it is a transaction that links your coin publicly, which is exactly what the sender wants.</li>
+<li><strong>Freeze it</strong> if your wallet supports coin control, and label it &quot;unknown dust&quot;.</li>
+<li><strong>Don&#39;t trust any address it came from.</strong> Never copy that address, or anything that looks like one of yours, from your history.</li>
+<li><strong>Ignore any message that comes with it.</strong> A transaction can carry text, and some dust arrives with &quot;claim your reward&quot; links. They lead to phishing sites. <a href="https://trikey.app/blog/seed-phrase-phishing">Seed phrase phishing</a> shows the scripts they follow.</li>
+</ol>
+<p>If the dust is large enough to be worth having one day, you can spend it later on its own, to an address you don&#39;t mind linking. Most of the time, leaving it frozen is the right answer.</p>
+<h2 id="consolidating-small-coins-carefully">Consolidating small coins, carefully</h2>
+<p>Lots of small coins of your own cost more to spend, because each one adds an input to a payment. <strong>Consolidating</strong> them (sending them together to yourself in one transaction, when fees are low) saves fees later. Just remember it also links every coin you include, so leave out frozen dust and coins you want to keep apart. In a multisig wallet this matters more: a 2-of-3 native segwit input is about 105 virtual bytes against about 68 for a single key, so each extra coin costs more to spend.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. The app has coin control built in (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#coin-control-decided-2026-11-05-built" rel="noopener">coin control</a>):</p>
+<ul>
+<li><p><strong>A coin list</strong> with each coin&#39;s amount, confirmations and where it came from (a payment you made, one you received, or change), and a label you set.</p></li>
+<li><p><strong>Freeze.</strong> A frozen coin is skipped by automatic selection, &quot;Send max&quot; and Consolidate, and the app refuses a manual pick of it until you unfreeze it.</p></li>
+<li><p><strong>Pick coins on Send.</strong> If the coins you pick carry different labels, the review screen warns that spending them together links them on-chain.</p></li>
+<li><p><strong>Consolidate</strong>, by default at the slow fee speed, and the app says whether fees are low right now. A consolidation counts against the daily limit only by its fee, because its output returns to the wallet as change.</p></li>
+<li><p><strong>Labels travel with you.</strong> Labels and freezes live on the phone and in its encrypted backup, and export and import in BIP 329.</p></li>
+<li><p><strong>Dust doesn&#39;t block a recovery.</strong> If you recover through the guardian (<a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a>), coins that arrive after the recovery starts, dust or a late deposit, can be added to the sweep to the same destination (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>).</p></li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-a-dust-attack-dangerous">Is a dust attack dangerous?</h3>
+<p>Not to your coins directly: nobody can take anything by sending you a payment. The risk is to your privacy, if the dust is spent together with your other coins, and to your attention, if it comes with a phishing message.</p>
+<h3 id="should-i-send-the-dust-back">Should I send the dust back?</h3>
+<p>No. Sending it anywhere links it to your other coins, and to you, on-chain. Freeze it and leave it.</p>
+<h3 id="my-wallet-has-no-coin-control-what-can-i-do">My wallet has no coin control. What can I do?</h3>
+<p>Avoid spending until you can choose coins, or move to a wallet that offers coin control and freezing. Some wallets let you send &quot;all coins except&quot; particular ones; check yours.</p>
+<h3 id="can-i-get-rid-of-dust">Can I get rid of dust?</h3>
+<p>You don&#39;t need to. A frozen coin costs nothing to keep. If you ever empty the wallet, you can spend it then, knowing it links to whatever it&#39;s spent with.</p>
+<h3 id="why-did-i-receive-a-few-hundred-sats-from-a-stranger">Why did I receive a few hundred sats from a stranger?</h3>
+<p>Often because your address was public (a donation page, a forum post, an old transaction) and someone sent dust to many addresses at once. It doesn&#39;t mean your wallet was hacked.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Choosing a Daily Spending Limit for a Bitcoin Wallet</title>
+      <link>https://trikey.app/blog/daily-spending-limit-bitcoin</link>
+      <guid isPermaLink="true">https://trikey.app/blog/daily-spending-limit-bitcoin</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to choose a daily spending limit for a bitcoin wallet: what a limit protects against, what it can&apos;t, and a simple way to pick a number you&apos;ll live with.</description>
+      <category>daily spending limit bitcoin wallet</category>
+      <category>bitcoin spending limit</category>
+      <category>co-signer</category>
+      <category>stolen phone bitcoin</category>
+      <category>multisig daily limit</category>
+      <content:encoded><![CDATA[<p>Bank cards have had daily limits for decades: a stolen card can empty the ATM only so far before the bank says no. Bitcoin itself has no such brake. A valid signature moves any amount, at once and for good. Some self-custody wallets add one back: a co-signer, usually a server or a device you run, that signs everyday payments only up to a limit you set. This post explains what such a limit does, what it can&#39;t do, and how to choose a number that protects you without getting in your way.</p>
+<h2 id="how-a-spending-limit-works-in-bitcoin">How a spending limit works in bitcoin</h2>
+<p>Bitcoin has no account to put a limit on. A limit has to come from <strong>who signs</strong>. The usual design is a multisig wallet where:</p>
+<ul>
+<li>your phone holds one key;</li>
+<li>a <strong>co-signer</strong> holds another and signs a phone payment only if it keeps the day&#39;s total under the limit;</li>
+<li>a third key, typically a hardware wallet, can sign anything together with either of the others.</li>
+</ul>
+<p>For a small payment, the phone and the co-signer sign, and you never touch the hardware wallet. For a large one, the co-signer refuses, and you approve it with the hardware wallet instead. A thief holding only your phone can take, at most, what the limit allows.</p>
+<p>The limit lives in the co-signer&#39;s rules, not in the bitcoin network. That&#39;s why who runs the co-signer matters: a company&#39;s server, or one you run yourself.</p>
+<h2 id="what-a-limit-protects-against">What a limit protects against</h2>
+<p>A daily limit turns several bad days into survivable ones.</p>
+<ul>
+<li><strong>A stolen, unlocked phone.</strong> The most common way to lose a phone wallet. With a limit, the loss is capped at one day&#39;s allowance.</li>
+<li><strong>Malware or a swapped address.</strong> If something tricks you into paying the wrong address from the phone, the damage is capped the same way. <a href="https://trikey.app/blog/address-poisoning-clipboard-malware-daily-limit">Address poisoning and clipboard malware</a> explains those tricks.</li>
+<li><strong>Pressure.</strong> Someone forcing you to pay from your phone gets at most the limit from it, and the rest needs a device that isn&#39;t in your pocket. This doesn&#39;t make anyone safe from violence, but it caps what a phone can hand over on the spot.</li>
+</ul>
+<h2 id="what-a-limit-can-t-do">What a limit can&#39;t do</h2>
+<ul>
+<li><strong>It doesn&#39;t stop the first loss.</strong> Whatever the limit allows, a thief can take. A limit is a ceiling on loss, not a lock.</li>
+<li><strong>It doesn&#39;t help if the other keys are taken too.</strong> Phone plus hardware wallet can always sign without the co-signer. Keep them apart.</li>
+<li><strong>It doesn&#39;t help once it&#39;s turned off.</strong> Some wallets let you remove the limit. Then a phone alone can move everything again, as in a single-key wallet.</li>
+<li><strong>It depends on the co-signer behaving.</strong> A co-signer that is down means phone payments wait. A co-signer that is compromised gives up one key, which is why it should never be enough on its own.</li>
+</ul>
+<h2 id="how-to-pick-a-number">How to pick a number</h2>
+<p>The right limit is a balance between two kinds of pain: the pain of losing that amount, and the pain of reaching for the hardware wallet. A few ways to find it:</p>
+<h3 id="1-start-from-what-you-d-carry">1. Start from what you&#39;d carry</h3>
+<p>Think of the physical wallet in your pocket. Most people carry an amount they&#39;d be upset to lose but would recover from. A daily limit plays the same role. If losing it would change your plans, it&#39;s too high.</p>
+<h3 id="2-look-at-what-you-actually-spend">2. Look at what you actually spend</h3>
+<p>Look back over the last month or two of payments from the wallet. A limit a bit above your usual busiest day lets almost every payment go through without the hardware wallet. If you rarely pay from the wallet at all, a low limit costs you almost nothing.</p>
+<h3 id="3-count-the-whole-day-fee-included">3. Count the whole day, fee included</h3>
+<p>Limits usually count everything that leaves the wallet in a rolling day, the network fee included, and treat change returning to you as staying. A payment near the limit, on a day when fees are high, can tip over it.</p>
+<h3 id="4-plan-for-the-big-day-separately">4. Plan for the big day separately</h3>
+<p>Large payments (rent, a purchase, moving coins to savings) are exactly what the hardware wallet is for. Don&#39;t raise the limit for them. Approve them with the hardware wallet, or raise the limit for the day and lower it afterwards if your wallet allows that.</p>
+<h3 id="5-prefer-lowering-to-raising">5. Prefer lowering to raising</h3>
+<p>A good design makes <strong>lowering</strong> the limit easy, from the phone alone, and <strong>raising</strong> it hard, needing the hardware wallet. That way a thief with only your phone can&#39;t raise it, and you can always tighten it quickly when something feels wrong.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Setting it once at the start and never again.</strong> Your spending and your balance change. Revisit the limit when they do.</li>
+<li><strong>Turning the limit off &quot;for convenience&quot;.</strong> Then the phone is a single key again, and everything else in the setup protects less.</li>
+<li><strong>Keeping the hardware wallet next to the phone.</strong> A burglar who finds both bypasses the limit entirely.</li>
+<li><strong>Forgetting the limit is per day, not per payment.</strong> Several small payments add up.</li>
+</ul>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. The guardian is the co-signer described above, and you run it yourself. Its rules follow Bitkey&#39;s published spend rules (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>).</p>
+<ul>
+<li><strong>What counts.</strong> The guardian adds up what leaves the wallet (inputs minus change, the fee included) over a rolling 24 hours. A replayed transaction is never counted twice, and a &quot;Speed up&quot; of a payment it co-signed adds only the extra fee.</li>
+<li><strong>A suggested start.</strong> Setup suggests 200,000 sats, with presets of 100,000, 200,000 and 500,000 (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#open-questions" rel="noopener">open questions: defaults</a>).</li>
+<li><strong>Tighten from the phone, loosen with the hardware wallet.</strong> The phone alone can lower the limit at any time. Raising it, or turning it off, needs the hardware wallet, which shows the new value on its own screen before you approve.</li>
+<li><strong>Off means off, and is opt-in.</strong> Turning the limit off is an explicit, hardware-approved choice. With it off, a stolen phone can send everything at once, and alerts arrive after the money has left (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model" rel="noopener">threat model</a>).</li>
+<li><strong>A lost phone isn&#39;t a lost vault.</strong> Even with a phone stolen, the thief can reach only the limit, and a recovery they start waits out a delay with alerts (<a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a>).</li>
+</ul>
+<p><a href="https://trikey.app/blog/single-sig-vs-multisig">Single-sig or multisig</a> covers when a setup like this is worth its extra keys.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-a-bitcoin-wallet-really-have-a-spending-limit">Can a bitcoin wallet really have a spending limit?</h3>
+<p>Not from the bitcoin network itself, which accepts any validly signed payment. A limit comes from a co-signer that refuses to sign above it, in a multisig where your other keys can still spend without it.</p>
+<h3 id="what-happens-if-i-need-to-pay-more-than-the-limit">What happens if I need to pay more than the limit?</h3>
+<p>You approve that payment with your hardware wallet instead of the co-signer. The limit only affects payments the phone and the co-signer sign together.</p>
+<h3 id="can-a-thief-raise-the-limit">Can a thief raise the limit?</h3>
+<p>In a well-designed wallet, not with the phone alone: raising it needs the hardware wallet. Check that your wallet works this way before relying on the limit.</p>
+<h3 id="does-the-limit-reset-at-midnight">Does the limit reset at midnight?</h3>
+<p>Usually not. Many limits count a rolling 24 hours, so a large payment at 10 p.m. still counts until 10 p.m. the next day.</p>
+<h3 id="is-a-lower-limit-always-safer">Is a lower limit always safer?</h3>
+<p>It caps the loss lower, but if it&#39;s so low that you turn it off or keep the hardware wallet next to the phone to get around it, the setup ends up less safe. Choose a number you&#39;ll leave in place.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Recovering a Multisig Wallet Without the App That Made It</title>
+      <link>https://trikey.app/blog/recover-multisig-without-app</link>
+      <guid isPermaLink="true">https://trikey.app/blog/recover-multisig-without-app</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to recover a multisig wallet without its coordinator app: what you need, how to import the descriptor elsewhere, and how two keys sign and send.</description>
+      <category>recover multisig wallet without coordinator</category>
+      <category>multisig recovery</category>
+      <category>import multisig descriptor</category>
+      <category>wallet descriptor</category>
+      <category>psbt</category>
+      <category>2-of-3 multisig</category>
+      <content:encoded><![CDATA[<p>A multisig wallet is usually run by one app, the <strong>coordinator</strong>: it knows every key, builds payments, and passes them to each device to sign. Apps get discontinued, companies close, phones break and app stores remove listings. The coins don&#39;t depend on any of that. They sit on the bitcoin network, locked by a script that any software following the standards can rebuild. This post explains what you need to get them out without the original app, how the process works step by step, and where it usually goes wrong.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<p>To spend from a multisig wallet without its original app, you need three things:</p>
+<ol>
+<li><strong>The wallet&#39;s descriptor</strong>, or the facts it contains: every key&#39;s extended public key (xpub), its fingerprint and derivation path, the script type, and how many signatures are required.</li>
+<li><strong>Enough keys to sign</strong>: two of three for a 2-of-3. Each one can be a hardware wallet that still works, or its seed words entered into a replacement device.</li>
+<li><strong>Another wallet program that supports multisig descriptors and PSBTs.</strong> Bitcoin Core does, and several desktop wallets do as well.</li>
+</ol>
+<p>With those, recovery is mechanical: import the descriptor, check the first address, build a payment, sign it with two keys, and send it.</p>
+<h2 id="why-the-app-was-never-the-wallet">Why the app was never the wallet</h2>
+<p>A coordinator app is a convenience. It stores the wallet&#39;s public setup, watches the blockchain for its addresses, and moves a payment between devices. It doesn&#39;t hold the coins and, in a well-designed self-custody setup, holds none of the keys either.</p>
+<p>What locks the coins is a script on the blockchain, built from the keys. A <strong>descriptor</strong> is the standard way to write that script down as one line of text (<a href="https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki" rel="noopener">BIP 380</a>), for example <code>wsh(sortedmulti(2, key A, key B, key C))</code> with each key&#39;s origin and path. Any program that reads descriptors rebuilds the same addresses from it. <a href="https://trikey.app/blog/wallet-descriptor-explained">What a wallet descriptor is</a> reads one line by line.</p>
+<p>That&#39;s why the descriptor matters more than the app. With it, switching software is an afternoon&#39;s work. Without it, you have to rebuild it from the keys, which is harder and sometimes not possible at all (see &quot;If the descriptor is lost&quot; below).</p>
+<h2 id="step-1-gather-what-you-have">Step 1: gather what you have</h2>
+<p>Before installing anything, lay out what&#39;s available:</p>
+<ul>
+<li><strong>Descriptor copies.</strong> Paper, a PDF, a QR code, a file exported from the old app, a &quot;wallet backup&quot; or &quot;setup file&quot; from a hardware wallet&#39;s registration. Several formats exist. Most carry the same facts, and a descriptor with its checksum (the <code>#</code> and eight characters at the end) is the easiest to use.</li>
+<li><strong>The first receive address</strong>, if you wrote it down. It&#39;s the best check that an import worked.</li>
+<li><strong>Keys.</strong> Which hardware wallets still turn on and unlock? Which seed phrases do you have, with passphrases if any?</li>
+<li><strong>The network and the rough balance</strong>, so you&#39;ll know when you&#39;ve found the coins.</li>
+</ul>
+<h2 id="step-2-import-the-descriptor-as-a-watch-only-wallet">Step 2: import the descriptor as a watch-only wallet</h2>
+<p>In the new software, create a wallet that holds no private keys and import the descriptor into it. Bitcoin Core calls this a watch-only descriptor wallet: create a blank wallet with private keys disabled, then import the descriptor with <code>importdescriptors</code> (<a href="https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md" rel="noopener">Bitcoin Core descriptors guide</a>). Desktop wallets usually offer an &quot;import wallet&quot; or &quot;new multisig wallet from file or text&quot; option.</p>
+<p>Then check two things before going further:</p>
+<ul>
+<li><strong>The first receive address matches</strong> the one you wrote down, or the one the old app and your hardware wallets showed. If it doesn&#39;t, stop. A wrong script type, a missing key, a different path or a typo gives a perfectly valid wallet that has never seen your coins.</li>
+<li><strong>The balance appears</strong> once the software has scanned the blockchain. Bitcoin Core may need a rescan from the wallet&#39;s creation date.</li>
+</ul>
+<p>A watch-only wallet holds nothing that can spend, so this step is safe for your coins. It does reveal your balance and history to that software, so use your own node or a server you trust where you can.</p>
+<h2 id="step-3-build-the-payment-as-a-psbt">Step 3: build the payment as a PSBT</h2>
+<p>Spending from a multisig means collecting signatures from several devices. The standard container for that is a <strong>PSBT</strong>, a partially signed bitcoin transaction (<a href="https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki" rel="noopener">BIP 174</a>). The watch-only wallet creates it: choose where the coins go (preferably a fresh wallet you control and have verified) and the fee, and save the unsigned payment. Bitcoin Core does this with <code>walletcreatefundedpsbt</code>, or in its Send tab by creating an unsigned transaction (<a href="https://github.com/bitcoin/bitcoin/blob/master/doc/psbt.md" rel="noopener">PSBT guide</a>). <a href="https://trikey.app/blog/psbt-explained">PSBTs explained</a> covers the format.</p>
+<p>If a key is lost, send everything to a <strong>new</strong> wallet whose keys you all hold now. Don&#39;t keep using a multisig with a missing or exposed key: losing one more would leave you below the threshold.</p>
+<h2 id="step-4-sign-with-two-keys">Step 4: sign with two keys</h2>
+<p>Pass the PSBT to the first device, by USB, a QR code or a microSD card depending on the device:</p>
+<ul>
+<li><strong>Check the screen.</strong> The device shows the destination address and the amount. Compare them with what you meant to send, character by character.</li>
+<li><strong>Register the wallet if the device asks.</strong> Many hardware wallets want to know the multisig setup before they&#39;ll sign for it, so they can check that change returns to the same wallet. Registration takes the same descriptor or setup file.</li>
+<li><strong>Sign, then repeat</strong> with the second device. Some software signs in turn (one device after another), and some collects separate signatures and combines them. Bitcoin Core&#39;s guide describes both ways.</li>
+</ul>
+<p>A seed phrase without its device can sign too: restore it onto a replacement hardware wallet, never into a website or a computer you don&#39;t fully trust.</p>
+<h2 id="step-5-finalise-send-and-check">Step 5: finalise, send, and check</h2>
+<p>Once enough signatures are in, the software finalises the PSBT into an ordinary transaction and broadcasts it. In Bitcoin Core, that&#39;s <code>finalizepsbt</code> and then <code>sendrawtransaction</code>, which its PSBT guide lists. Then watch for the payment to confirm and check that it arrived in the new wallet.</p>
+<h2 id="if-the-descriptor-is-lost">If the descriptor is lost</h2>
+<p>All is not lost, but it gets harder:</p>
+<ul>
+<li><strong>With all three seeds</strong>, you can rebuild it: each seed gives its xpub at the usual multisig path (for most wallets today, <a href="https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki" rel="noopener">BIP 48</a>), and you try the common script types until the first address matches your records.</li>
+<li><strong>With two seeds and the third key&#39;s xpub</strong> (from an old export, a hardware wallet&#39;s registration, or a printout), the same works.</li>
+<li><strong>With two seeds and nothing about the third key</strong>, the addresses can&#39;t be rebuilt, because each one depends on all three public keys. The coins are still there, but nothing can find them.</li>
+</ul>
+<p>That last case is why every key&#39;s backup should carry a copy of the descriptor.</p>
+<h2 id="where-it-goes-wrong">Where it goes wrong</h2>
+<ul>
+<li><strong>The wrong script type.</strong> Native segwit (<code>wsh</code>), nested segwit (<code>sh(wsh(…))</code>) and legacy (<code>sh</code>) give different addresses from the same keys.</li>
+<li><strong><code>multi</code> vs <code>sortedmulti</code>.</strong> One keeps the keys in the listed order, the other sorts them. Mixing them up changes every address.</li>
+<li><strong>A missing passphrase</strong> on one of the seeds gives a different key, so a different wallet.</li>
+<li><strong>Testnet keys on mainnet</strong>, or the reverse. The xpub prefix (<code>xpub</code> vs <code>tpub</code>) is a clue.</li>
+<li><strong>A gap in the address history.</strong> If the old app skipped many addresses, the new software may stop scanning too early. Raise its look-ahead (often called the gap limit) and rescan.</li>
+</ul>
+<p>Practise this once while everything still works, on a test network first (signet or testnet4), so the steps aren&#39;t new on the day you need them. <a href="https://trikey.app/blog/rehearse-bitcoin-recovery">Rehearse your recovery</a> shows how to do it safely.</p>
+<h2 id="how-trikey-plans-for-this">How Trikey plans for this</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. It was designed to be left: everything in this post works for a Trikey wallet in other software.</p>
+<ul>
+<li><strong>A plain, standard script.</strong> Every Trikey wallet is a <code>wsh(sortedmulti(2,…))</code> descriptor on BIP 48 paths, chosen because it&#39;s the one script every major hardware wallet can co-sign. Any multisig-capable wallet can import it and spend with two keys (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>).</li>
+<li><strong>The descriptor travels with the phone&#39;s key.</strong> The phone&#39;s backup is an encrypted file holding key 2 and the descriptor, opened with a recovery code you keep (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native" rel="noopener">mobile app</a>).</li>
+<li><strong>Standard formats throughout.</strong> The wallet core writes descriptors with the BIP 389 <code>&lt;0;1&gt;</code> form and the BIP 380 checksum, and devices sign standard PSBTs.</li>
+</ul>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-recover-a-multisig-with-just-two-seed-phrases">Can I recover a multisig with just two seed phrases?</h3>
+<p>Only if you also have the descriptor or the third key&#39;s xpub. The two seeds can sign, but the addresses depend on all three public keys, so without the third the software can&#39;t find the coins.</p>
+<h3 id="which-software-can-import-a-multisig-descriptor">Which software can import a multisig descriptor?</h3>
+<p>Bitcoin Core can, as a watch-only descriptor wallet, and so can several desktop wallets that support multisig. Check the current documentation of the one you choose for &quot;import descriptor&quot; or &quot;multisig from file&quot;.</p>
+<h3 id="do-i-need-the-same-hardware-wallet-brand-as-before">Do I need the same hardware wallet brand as before?</h3>
+<p>No. Any device that supports the script type and multisig signing can sign for any key, once its seed is restored on it.</p>
+<h3 id="is-it-safe-to-paste-my-descriptor-into-a-new-wallet">Is it safe to paste my descriptor into a new wallet?</h3>
+<p>Into software you trust and run yourself, yes: it can&#39;t spend. Never into a website offering to &quot;recover&quot; or &quot;check&quot; your coins. It shows them exactly what you hold.</p>
+<h3 id="should-i-move-the-coins-after-recovering">Should I move the coins after recovering?</h3>
+<p>If a key was lost or may have been seen, yes: to a new wallet whose keys you all hold. If you only changed software, you can keep the wallet as it is.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Rehearse Your Recovery Before You Need It</title>
       <link>https://trikey.app/blog/rehearse-bitcoin-recovery</link>

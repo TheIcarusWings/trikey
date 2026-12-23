@@ -1,11 +1,10 @@
 ---
 title: "Bitcoin Timelocks Explained: CSV, CLTV and Waiting Periods"
 description: "Bitcoin timelocks explained in plain words: absolute and relative locks, CLTV and CSV, how they're used for vaults and inheritance, and their limits."
-date: 2026-11-30
+date: 2026-12-07
 slug: timelocks-explained
 keywords: [bitcoin timelock explained, CheckLockTimeVerify, CheckSequenceVerify, nLockTime, relative timelock, bitcoin inheritance]
-draft: true
-queue: 27
+draft: false
 ---
 Bitcoin can say "not yet". A payment can be valid only after a certain block or date, and a coin can be locked so it can't move until some time has passed. These **timelocks** are behind many of the safety features people want from self-custody: inheritance plans that open after a year, vaults that give you time to react to a theft, and spending limits that hold even without a server. This post explains the four kinds of timelock in plain words, how they're used, and what they can't do.
 

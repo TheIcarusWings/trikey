@@ -1,11 +1,10 @@
 ---
 title: "Dust Attacks and Coin Control"
 description: "What a bitcoin dust attack is, what tiny unexpected payments can reveal about your wallet, and how coin control (labels and freezing) keeps them harmless."
-date: 2026-11-29
+date: 2026-12-06
 slug: dust-attacks-coin-control
 keywords: [bitcoin dust attack, dust attack, coin control, freeze utxo, bitcoin privacy, utxo labels]
-draft: true
-queue: 26
+draft: false
 ---
 You open your wallet and see a payment you didn't expect: a few hundred satoshis from an address you don't know. It looks harmless, even generous. Often it is harmless. Sometimes it's a **dust attack**: a tiny payment sent to watch what you do with it. This post explains what dust is, what such an attack can and can't do, and how **coin control** (seeing your coins one by one, labelling them, and freezing the ones you don't want to spend) makes it a non-event.
 
