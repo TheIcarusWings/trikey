@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The Trikey logo, a triangle of three dots, next to the words: A 2-of-3 multisig bitcoin wallet. No company holds a key.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-09">
-<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-14">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -42,11 +42,11 @@
       "url": "https://trikey.app/blog/air-gapped-qr-signing",
       "mainEntityOfPage": "https://trikey.app/blog/air-gapped-qr-signing",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-14",
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "air gapped bitcoin wallet qr, air-gapped signing, animated qr psbt, BBQr, UR, hardware wallet camera",
-      "wordCount": 1336,
+      "wordCount": 1345,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -128,7 +128,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trikey</a></li><li><a href="/blog">Blog</a></li></ol></nav>
       <h1>Air-Gapped Signing with QR Codes: What It Protects</h1>
       <p class="post-dek">What an air-gapped bitcoin wallet with QR codes protects, what it doesn&#39;t, how animated QR PSBTs work, and the checks that matter on the device&#39;s screen.</p>
-      <p class="post-meta"><time datetime="2026-12-09">9 December 2026</time> · 6 min read</p>
+      <p class="post-meta"><time datetime="2026-12-09">9 December 2026</time> · Updated <time datetime="2026-12-14">14 December 2026</time> · 6 min read</p>
     </header>
     <div class="prose">
 <p>Some hardware wallets never plug into anything. They have a camera and a screen, and every payment travels between them and your phone or computer as <strong>QR codes</strong>: the app shows a code, the device scans it, and the device shows a code back. This is called <strong>air-gapped signing</strong>, because there&#39;s no cable or radio link, only light. It sounds like the most secure option, and in some ways it is. This post explains what an air gap protects, what it doesn&#39;t, and how to use one well.</p>
@@ -159,7 +159,7 @@
 <li><strong>A swapped address is still a swapped address.</strong> If malware on your phone builds a PSBT that pays the attacker, the QR code carries that PSBT faithfully. Only your check of the address on the device&#39;s screen catches it. <a href="/blog/verify-bitcoin-address-hardware-wallet">How to check a bitcoin address on your hardware wallet</a> covers that check.</li>
 <li><strong>Change still needs proof.</strong> In a multisig, the device can confirm that change returns to your wallet only if the wallet is registered on it. Otherwise it may show the change as an unknown output, or not check it at all.</li>
 <li><strong>The seed is the seed.</strong> An air-gapped device whose seed words are photographed, typed into a website, or stored badly is no safer than any other. <a href="/blog/seed-phrase-storage">Storing a seed phrase</a> covers that part.</li>
-<li><strong>Firmware and supply chain.</strong> An air gap doesn&#39;t help if the device itself, or its firmware, isn&#39;t genuine. Buy from the maker and update only through its official process.</li>
+<li><strong>Firmware and supply chain.</strong> An air gap doesn&#39;t help if the device itself, or its firmware, isn&#39;t genuine. Buy from the maker and update only through its official process. <a href="/blog/buying-hardware-wallet-supply-chain">Buying a hardware wallet</a> covers the checks that matter.</li>
 <li><strong>Data can leave through the screen.</strong> In principle, malicious firmware could leak information through the QR codes it shows. Open-source, reproducible firmware and a device from a trusted source are what protect against that, not the air gap itself.</li>
 </ul>
 <p>So an air gap is a real improvement against one kind of attack: a compromised computer reaching into the device over a cable. It&#39;s not a substitute for checking what you sign.</p>

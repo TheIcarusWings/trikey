@@ -2,6 +2,7 @@
 title: "Buying a Hardware Wallet: Supply-Chain Checks That Matter"
 description: "How to buy a hardware wallet safely: where to buy, what to check when it arrives, the pre-set seed scam, and why your own setup steps matter most."
 date: 2026-12-08
+updated: 2026-12-14
 slug: buying-hardware-wallet-supply-chain
 keywords: [hardware wallet supply chain attack, buy hardware wallet safely, tampered hardware wallet, pre-seeded hardware wallet scam, hardware wallet setup]
 draft: false
@@ -52,7 +53,7 @@ Don't over-rely on packaging. Seals can be faked, and makers increasingly rely o
 No checklist makes a single device certain. A subtle hardware flaw, or a weakness in how one maker's firmware generates keys, would be invisible to you. The honest defence is not to depend on one device alone.
 
 - **Keep a separate spending wallet** on another device for daily use, so the hardware wallet holds savings and is used rarely.
-- **Use multisig for larger amounts**, with keys from different makers and places, so a flaw in one device or one supply chain exposes one key, not the money. [Choosing a hardware wallet for multisig](/blog/hardware-wallet-for-multisig) covers what to look for.
+- **Use multisig for larger amounts**, with keys from different makers and places, so a flaw in one device or one supply chain exposes one key, not the money. [Choosing a hardware wallet for multisig](/blog/hardware-wallet-for-multisig) covers what to look for, and [air-gapped signing with QR codes](/blog/air-gapped-qr-signing) covers devices that never plug in.
 
 ## Where Trikey fits
 

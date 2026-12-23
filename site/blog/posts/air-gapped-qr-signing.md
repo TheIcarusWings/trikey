@@ -2,6 +2,7 @@
 title: "Air-Gapped Signing with QR Codes: What It Protects"
 description: "What an air-gapped bitcoin wallet with QR codes protects, what it doesn't, how animated QR PSBTs work, and the checks that matter on the device's screen."
 date: 2026-12-09
+updated: 2026-12-14
 slug: air-gapped-qr-signing
 keywords: [air gapped bitcoin wallet qr, air-gapped signing, animated qr psbt, BBQr, UR, hardware wallet camera]
 draft: false
@@ -38,7 +39,7 @@ An air gap removes a channel. It doesn't fix the reasons people actually lose mo
 - **A swapped address is still a swapped address.** If malware on your phone builds a PSBT that pays the attacker, the QR code carries that PSBT faithfully. Only your check of the address on the device's screen catches it. [How to check a bitcoin address on your hardware wallet](/blog/verify-bitcoin-address-hardware-wallet) covers that check.
 - **Change still needs proof.** In a multisig, the device can confirm that change returns to your wallet only if the wallet is registered on it. Otherwise it may show the change as an unknown output, or not check it at all.
 - **The seed is the seed.** An air-gapped device whose seed words are photographed, typed into a website, or stored badly is no safer than any other. [Storing a seed phrase](/blog/seed-phrase-storage) covers that part.
-- **Firmware and supply chain.** An air gap doesn't help if the device itself, or its firmware, isn't genuine. Buy from the maker and update only through its official process.
+- **Firmware and supply chain.** An air gap doesn't help if the device itself, or its firmware, isn't genuine. Buy from the maker and update only through its official process. [Buying a hardware wallet](/blog/buying-hardware-wallet-supply-chain) covers the checks that matter.
 - **Data can leave through the screen.** In principle, malicious firmware could leak information through the QR codes it shows. Open-source, reproducible firmware and a device from a trusted source are what protect against that, not the air gap itself.
 
 So an air gap is a real improvement against one kind of attack: a compromised computer reaching into the device over a cable. It's not a substitute for checking what you sign.

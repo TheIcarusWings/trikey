@@ -310,7 +310,7 @@
 <li><strong>A swapped address is still a swapped address.</strong> If malware on your phone builds a PSBT that pays the attacker, the QR code carries that PSBT faithfully. Only your check of the address on the device&#39;s screen catches it. <a href="https://trikey.app/blog/verify-bitcoin-address-hardware-wallet">How to check a bitcoin address on your hardware wallet</a> covers that check.</li>
 <li><strong>Change still needs proof.</strong> In a multisig, the device can confirm that change returns to your wallet only if the wallet is registered on it. Otherwise it may show the change as an unknown output, or not check it at all.</li>
 <li><strong>The seed is the seed.</strong> An air-gapped device whose seed words are photographed, typed into a website, or stored badly is no safer than any other. <a href="https://trikey.app/blog/seed-phrase-storage">Storing a seed phrase</a> covers that part.</li>
-<li><strong>Firmware and supply chain.</strong> An air gap doesn&#39;t help if the device itself, or its firmware, isn&#39;t genuine. Buy from the maker and update only through its official process.</li>
+<li><strong>Firmware and supply chain.</strong> An air gap doesn&#39;t help if the device itself, or its firmware, isn&#39;t genuine. Buy from the maker and update only through its official process. <a href="https://trikey.app/blog/buying-hardware-wallet-supply-chain">Buying a hardware wallet</a> covers the checks that matter.</li>
 <li><strong>Data can leave through the screen.</strong> In principle, malicious firmware could leak information through the QR codes it shows. Open-source, reproducible firmware and a device from a trusted source are what protect against that, not the air gap itself.</li>
 </ul>
 <p>So an air gap is a real improvement against one kind of attack: a compromised computer reaching into the device over a cable. It&#39;s not a substitute for checking what you sign.</p>
@@ -403,7 +403,7 @@
 <p>No checklist makes a single device certain. A subtle hardware flaw, or a weakness in how one maker&#39;s firmware generates keys, would be invisible to you. The honest defence is not to depend on one device alone.</p>
 <ul>
 <li><strong>Keep a separate spending wallet</strong> on another device for daily use, so the hardware wallet holds savings and is used rarely.</li>
-<li><strong>Use multisig for larger amounts</strong>, with keys from different makers and places, so a flaw in one device or one supply chain exposes one key, not the money. <a href="https://trikey.app/blog/hardware-wallet-for-multisig">Choosing a hardware wallet for multisig</a> covers what to look for.</li>
+<li><strong>Use multisig for larger amounts</strong>, with keys from different makers and places, so a flaw in one device or one supply chain exposes one key, not the money. <a href="https://trikey.app/blog/hardware-wallet-for-multisig">Choosing a hardware wallet for multisig</a> covers what to look for, and <a href="https://trikey.app/blog/air-gapped-qr-signing">air-gapped signing with QR codes</a> covers devices that never plug in.</li>
 </ul>
 <h2 id="where-trikey-fits">Where Trikey fits</h2>
 <p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server.</p>
