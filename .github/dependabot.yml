@@ -42,3 +42,8 @@ updates:
       # Major bumps need a deliberate PR; Dependabot should not open those automatically.
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
+      # A React Native minor release changes native APIs (the iOS AppDelegate, Android's compile SDK), and each Expo SDK
+      # is built for one React Native version: it moves with an Expo SDK upgrade, in its own PR. The grouped bump to
+      # 0.89.0 (alongside Expo SDK 58, which expects 0.88.1) broke both app builds. expo-react-native.test.ts checks it.
+      - dependency-name: 'react-native'
+        update-types: ['version-update:semver-minor']
