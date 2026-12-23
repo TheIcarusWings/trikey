@@ -2,6 +2,7 @@
 title: "worse_query: What an iOS Bug Can Take From Your Wallet"
 description: "An iOS bug lets malicious apps read other apps' files. What that exposes in a bitcoin wallet, what it doesn't, and what to do today."
 date: 2026-11-10
+updated: 2026-11-30
 slug: ios-worse-query-wallet-files
 keywords: [worse_query, ios vulnerability, iphone crypto wallet, seed phrase security, mobile wallet security, multisig]
 draft: false
@@ -45,7 +46,7 @@ Even when the keys are safe, an app's files hold things you'd rather keep to you
 ## What to do today
 
 1. **Update iOS.** Settings, General, Software Update. Take the newest version offered: 27.2.1 or later on iOS 27, 26.7.3 or later if your phone stays on iOS 26. On 27.1, 27.0.x or an older 26.x, update.
-2. **Remove apps you don't trust**, especially ones that didn't come from the App Store: sideloaded or manually signed apps from strangers, "modded" apps, cracked games. The bug needs one of those on your phone to do anything.
+2. **Remove apps you don't trust**, especially ones that didn't come from the App Store: sideloaded or manually signed apps from strangers, "modded" apps, cracked games. The bug needs one of those on your phone to do anything. [Fake wallet apps](/blog/fake-wallet-apps-apk-signature) shows how to check that a wallet app is the real one.
 3. **Don't panic-move your coins into something new.** Scammers follow security news: expect fake "migration tools", fake support accounts and "verify your wallet" messages. Nobody legitimate will ask for your seed words.
 4. **If you have reason to think your phone was compromised** (a strange app you installed, signs of tampering), treat its keys as exposed:
    - Create a new wallet on a clean, updated device.
