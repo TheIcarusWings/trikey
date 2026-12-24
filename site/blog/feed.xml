@@ -7,7 +7,85 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Stuck Bitcoin Payment? Fee Bumping Explained</title>
+      <link>https://trikey.app/blog/fee-bumping-rbf-cpfp</link>
+      <guid isPermaLink="true">https://trikey.app/blog/fee-bumping-rbf-cpfp</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Why a bitcoin payment gets stuck, and how to speed it up: RBF and CPFP explained in plain words, who can use each, and the mistakes that make it worse.</description>
+      <category>rbf cpfp explained</category>
+      <category>stuck bitcoin transaction</category>
+      <category>replace by fee</category>
+      <category>child pays for parent</category>
+      <category>speed up bitcoin transaction</category>
+      <content:encoded><![CDATA[<p>You sent a bitcoin payment and it&#39;s sitting there, unconfirmed, for hours. Your money isn&#39;t lost, but it isn&#39;t where it should be either. Almost always the cause is a fee that was too low for how busy the network became. There are two standard ways to fix it: <strong>Replace-By-Fee (RBF)</strong> and <strong>Child-Pays-For-Parent (CPFP)</strong>. This post explains why payments get stuck, how each fix works, who can use which, and what not to do while you wait.</p>
+<h2 id="why-payments-get-stuck">Why payments get stuck</h2>
+<p>Every bitcoin payment pays a fee, measured in satoshis per virtual byte (sat/vB). Miners fill each block with the payments that pay the most per byte. When many people are sending at once, the fee rate needed to get into the next block rises. A payment sent at a rate that was fine an hour ago can drop to the back of the line.</p>
+<p>Until it confirms, the payment waits in the <strong>mempool</strong>, the pool of unconfirmed payments each node keeps. It can wait there a long time, and if fees stay high, some nodes eventually drop it. Then the coins are simply back in your wallet, as if the payment never happened.</p>
+<p>So a stuck payment has three possible endings: fees fall and it confirms; it&#39;s dropped and you can send again; or you bump its fee.</p>
+<h2 id="rbf-send-it-again-with-a-higher-fee">RBF: send it again, with a higher fee</h2>
+<p><strong>Replace-By-Fee</strong> means making a new version of the same payment that pays a higher fee, and broadcasting it to replace the old one. It spends the same coins, so only one of the two can ever confirm.</p>
+<ul>
+<li><strong>Who can do it:</strong> the sender, because only the sender can sign a payment from those coins.</li>
+<li><strong>How the fee rises:</strong> usually by taking more out of the sender&#39;s change.</li>
+<li><strong>The rules:</strong> nodes accept a replacement only if it pays more in total and enough more per byte to be worth relaying. <a href="https://github.com/bitcoin/bips/blob/master/bip-0125.mediawiki" rel="noopener">BIP 125</a> describes the original &quot;opt-in&quot; rules: a payment signals that it may be replaced. Bitcoin Core 28.0 changed its default to accept replacements of any unconfirmed payment, signalled or not (<a href="https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-28.0.md" rel="noopener">release notes</a>). Many wallets still signal it to be safe.</li>
+</ul>
+<p>Most wallets that support it call it &quot;Speed up&quot;, &quot;Bump fee&quot; or &quot;Increase fee&quot;. With a hardware wallet, you sign the replacement on the device just as you signed the original, and the device shows the same recipient and amount, with a higher fee.</p>
+<h2 id="cpfp-a-child-payment-that-pays-for-both">CPFP: a child payment that pays for both</h2>
+<p><strong>Child-Pays-For-Parent</strong> works from the other side. If a stuck payment has an output you control (the change, if you sent it; the payment itself, if you received it), you can spend that output in a new &quot;child&quot; payment with a high fee. Miners can&#39;t include the child without the parent, so they look at the two together. If the pair&#39;s average fee rate is high enough, both get mined.</p>
+<ul>
+<li><strong>Who can do it:</strong> anyone who controls an output of the stuck payment, sender or receiver.</li>
+<li><strong>Cost:</strong> you pay for both payments&#39; size at the higher rate, so it costs more than RBF.</li>
+<li><strong>Useful when:</strong> you&#39;re the receiver and can&#39;t change the sender&#39;s payment, or the original can&#39;t be replaced.</li>
+</ul>
+<h2 id="which-to-use">Which to use</h2>
+<ul>
+<li><strong>You sent it and your wallet offers &quot;Speed up&quot;:</strong> use RBF. It&#39;s cheaper and cleaner.</li>
+<li><strong>You&#39;re receiving and the sender won&#39;t bump it:</strong> use CPFP from your wallet, if it supports spending unconfirmed coins.</li>
+<li><strong>Neither is possible:</strong> wait. Fees usually fall within hours or days. If the payment is dropped, the coins come back.</li>
+</ul>
+<h2 id="what-not-to-do">What not to do</h2>
+<ul>
+<li><strong>Don&#39;t send the same payment again as a new transaction.</strong> If both confirm, you&#39;ve paid twice. Use your wallet&#39;s bump feature, which replaces the original instead.</li>
+<li><strong>Don&#39;t pay a &quot;transaction accelerator&quot; website</strong> that asks for your seed or wallet file. Speeding up never needs your seed words.</li>
+<li><strong>Don&#39;t panic about lost money.</strong> A stuck payment can&#39;t confirm partially. It either confirms in full, gets replaced, or disappears and the coins return.</li>
+</ul>
+<h2 id="fee-bumping-in-a-multisig-wallet">Fee bumping in a multisig wallet</h2>
+<p>Everything above works the same for a multisig wallet, with two differences worth knowing.</p>
+<ul>
+<li><strong>Bigger payments, bigger bumps.</strong> A multisig input carries several public keys and signatures, so it&#39;s larger than a single-key one: about 105 virtual bytes for a 2-of-3 native segwit input against about 68 for a single key. At the same fee rate, the bump costs more in satoshis.</li>
+<li><strong>The replacement needs the same signatures as the original.</strong> If two devices signed the payment, two devices sign the replacement. Plan for that if the payment is urgent and one device is far away.</li>
+</ul>
+<p><a href="https://trikey.app/blog/single-sig-vs-multisig">Single-sig or multisig</a> covers that size difference and what it costs over time.</p>
+<h2 id="avoiding-it-next-time">Avoiding it next time</h2>
+<ul>
+<li><strong>Look at the fee estimate before sending</strong> and pick a speed that fits how soon it must arrive.</li>
+<li><strong>Keep change outputs</strong> in payments that matter: without change, RBF has nothing to take the extra fee from, and CPFP has nothing to spend.</li>
+<li><strong>For a deadline, pay a bit more.</strong> A small extra fee costs less than a stuck payment.</li>
+</ul>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. It has a &quot;Speed up&quot; for outgoing payments (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#speed-up-rbf-of-a-spending-payment" rel="noopener">speed up (RBF)</a>):</p>
+<ul>
+<li><strong>Every payment signals RBF.</strong> The replacement spends the same coins and pays the same amount to the same recipient. Only the fee changes, taken from the change.</li>
+<li><strong>The phone checks the replacement before signing:</strong> that it is a real replacement of the original, paying the same people the same amounts.</li>
+<li><strong>Signed like any payment.</strong> The phone and the guardian sign it while it fits in what&#39;s left of the daily limit; otherwise the hardware wallet signs. A speed-up of a payment the guardian co-signed counts only the extra fee against the limit. <a href="https://trikey.app/blog/daily-spending-limit-bitcoin">Choosing a daily spending limit</a> covers the limit.</li>
+<li><strong>Where it can&#39;t help.</strong> A payment with no change (send max), a silent payment and a recovery sweep can&#39;t be sped up this way, and the app says why. CPFP for incoming payments is listed as not built yet.</li>
+</ul>
+<p><a href="https://trikey.app/blog/psbt-explained">PSBTs explained</a> shows how a replacement passes between the phone and the hardware wallet.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-my-bitcoin-lost-if-a-payment-is-stuck">Is my bitcoin lost if a payment is stuck?</h3>
+<p>No. It either confirms, gets replaced by a bumped version, or is dropped from the mempool, and then the coins are back in your wallet.</p>
+<h3 id="how-long-can-a-payment-stay-unconfirmed">How long can a payment stay unconfirmed?</h3>
+<p>It depends on fees and on each node&#39;s settings. Bitcoin Core drops an unconfirmed payment after two weeks by default, or sooner if its mempool fills up and the payment&#39;s fee is among the lowest.</p>
+<h3 id="can-the-receiver-speed-up-my-payment">Can the receiver speed up my payment?</h3>
+<p>Yes, with CPFP, if their wallet can spend an unconfirmed incoming payment. They pay the extra fee.</p>
+<h3 id="why-can-t-i-bump-a-send-max-payment">Why can&#39;t I bump a &quot;send max&quot; payment?</h3>
+<p>There&#39;s no change to take the extra fee from. Some wallets can lower the amount sent instead, but that changes what the recipient gets.</p>
+<h3 id="does-fee-bumping-work-with-a-hardware-wallet">Does fee bumping work with a hardware wallet?</h3>
+<p>Yes. You sign the replacement on the device like any payment, and it shows the recipient, the amount and the new fee.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Wrench Attacks: What Limits and Waiting Periods Can Do</title>
       <link>https://trikey.app/blog/wrench-attack-limits</link>

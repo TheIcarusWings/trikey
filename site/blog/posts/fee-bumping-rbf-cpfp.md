@@ -1,11 +1,10 @@
 ---
 title: "Stuck Bitcoin Payment? Fee Bumping Explained"
 description: "Why a bitcoin payment gets stuck, and how to speed it up: RBF and CPFP explained in plain words, who can use each, and the mistakes that make it worse."
-date: 2026-12-09
+date: 2026-12-24
 slug: fee-bumping-rbf-cpfp
 keywords: [rbf cpfp explained, stuck bitcoin transaction, replace by fee, child pays for parent, speed up bitcoin transaction]
-draft: true
-queue: 35
+draft: false
 ---
 You sent a bitcoin payment and it's sitting there, unconfirmed, for hours. Your money isn't lost, but it isn't where it should be either. Almost always the cause is a fee that was too low for how busy the network became. There are two standard ways to fix it: **Replace-By-Fee (RBF)** and **Child-Pays-For-Parent (CPFP)**. This post explains why payments get stuck, how each fix works, who can use which, and what not to do while you wait.
 
