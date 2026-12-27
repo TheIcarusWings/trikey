@@ -2,6 +2,7 @@
 title: "Lost Your Phone? The First Hour for Your Bitcoin"
 description: "Phone lost or stolen with a bitcoin wallet on it? The first hour, in order: lock it, protect your accounts, secure the wallet, and avoid the scams."
 date: 2026-12-01
+updated: 2026-12-07
 slug: lost-phone-first-hour
 keywords: [phone stolen bitcoin wallet what to do, lost phone crypto wallet, stolen phone bitcoin, lost phone bitcoin recovery, mobile wallet security]
 draft: false
@@ -56,15 +57,15 @@ People who've just lost a phone get targeted:
 
 - **Turn on your phone's theft protections.** On iPhone, Apple's [Stolen Device Protection](https://support.apple.com/120340) requires Face ID or Touch ID for sensitive changes away from familiar places, with a one-hour security delay for the most critical ones. On Android, Theft Detection Lock and Offline Device Lock lock the screen if the phone is snatched or disconnected (checked November 2026).
 - **Use a long passcode,** and shield it in public. Shoulder-surfing the passcode before stealing the phone is a common pattern.
-- **Keep your seed phrase off the phone,** and don't keep large amounts in a phone-only wallet.
+- **Keep your seed phrase off the phone,** and don't keep large amounts in a phone-only wallet. [Is it safe to keep bitcoin on your phone?](/blog/bitcoin-wallet-on-phone-safe) covers how much belongs there.
 - **Don't receive login codes by SMS** where you can avoid it.
-- **Rehearse.** Know where your backup is, and that you can restore it on another device.
+- **Rehearse.** Know where your backup is, and that you can restore it on another device. [Rehearse your recovery](/blog/rehearse-bitcoin-recovery) shows how to do it safely.
 
 [Lost your hardware wallet, phone or seed phrase?](/blog/lost-hardware-wallet-phone-or-seed-phrase) covers each loss case by case.
 
 ## How Trikey handles a lost or stolen phone
 
-[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and either the Trikey Guardian on your own home server or a printed Recovery Key. The phone holds one key of three, so losing it is designed to be survivable ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)):
+[Trikey](/) is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. (A printed Recovery Key in place of the home server is built too, and for now it is in the separate Trikey Test app: [feature stages](https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md).) The phone holds one key of three, so losing it is designed to be survivable ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)):
 
 - **A thief with the phone can spend at most your daily limit.** The guardian co-signs phone payments only up to the limit you set, and raising it needs the hardware wallet. If you turned the limit off, that protection is gone, and the design says so.
 - **You can lock the guardian.** From its web page on your home network, a lock stops all co-signing, so even the daily limit is out of reach. If you allowed it, an alert contact can lock it for you by sending it the word `LOCK` ([rules the guardian enforces](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces)).

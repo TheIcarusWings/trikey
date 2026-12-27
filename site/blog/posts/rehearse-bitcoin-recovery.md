@@ -2,6 +2,7 @@
 title: "Rehearse Your Recovery Before You Need It"
 description: "How to test a bitcoin wallet recovery safely: what a rehearsal proves, how to run one for a single key or a multisig, and the mistakes it catches in time."
 date: 2026-12-03
+updated: 2026-12-07
 slug: rehearse-bitcoin-recovery
 keywords: [test bitcoin wallet recovery, test seed phrase backup, bitcoin recovery rehearsal, multisig recovery test, signet testnet4]
 draft: false
@@ -45,7 +46,7 @@ A multisig wallet needs more than seed words to restore: it needs the wallet's d
 
 1. **The descriptor opens the right wallet.** Import the descriptor as a watch-only wallet into a second app that supports multisig descriptors, such as Bitcoin Core with `importdescriptors` ([descriptors guide](https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md)). It holds no private keys, so this is safe for your coins (it does reveal your balance to that app). The first receive address must match the one you use today.
 2. **Each key still signs.** For every key, check that its device or seed works: unlock each hardware wallet and confirm it still shows the wallet's first address, or restore a key's seed onto a spare device as above.
-3. **Two keys can spend without the original app.** This is the step most people skip, and the one that matters if the app you set up with disappears. Build a small payment to yourself in the second app, sign it with two of the keys, and send it. If you'd rather not pay a fee on your real wallet, run the whole exercise on a test network first (next section).
+3. **Two keys can spend without the original app.** This is the step most people skip, and the one that matters if the app you set up with disappears. Build a small payment to yourself in the second app, sign it with two of the keys, and send it. If you'd rather not pay a fee on your real wallet, run the whole exercise on a test network first (next section). [Recovering a multisig wallet without the app that made it](/blog/recover-multisig-without-app) walks through each step.
 
 Write down what you did and where you got stuck. Those notes belong with the descriptor copies, for you and for whoever comes after you.
 
