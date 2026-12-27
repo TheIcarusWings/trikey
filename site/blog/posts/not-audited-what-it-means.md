@@ -1,11 +1,10 @@
 ---
 title: "\"Not Audited\": What It Means for Open-Source Wallets"
 description: "What a security audit of a bitcoin wallet is, what \"not audited\" means for open-source wallets, what an audit doesn't prove, and how to judge the risk."
-date: 2026-12-23
+date: 2026-12-27
 slug: not-audited-what-it-means
 keywords: [is open source wallet safe, wallet security audit, not audited bitcoin wallet, open source bitcoin wallet security, independent security review]
-draft: true
-queue: 38
+draft: false
 ---
 Many bitcoin wallets, especially new open-source ones, carry a warning: "not audited". It sounds alarming, and it's meant to make you careful. But what does it actually mean, what would an audit change, and how should it affect what you do? This post explains what a security audit is, what it can and can't prove, and how to weigh an unaudited wallet sensibly.
 
