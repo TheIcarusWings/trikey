@@ -62,6 +62,9 @@ node --import tsx apps/guardian/src/main.ts
 | `TRIKEY_LOG_LEVEL` | `info` | `debug` for more |
 | `TRIKEY_EXTRA_ENTROPY` | none | Optional: 32 bytes as 64 hex characters, mixed into every new setup seed with the OS draw and the browser's entropy (`trikey/guardian-seed/v1`, DESIGN.md "Entropy"). The Umbrel package sets it to the app's `APP_SEED`. Any other non-empty value is hashed to 32 bytes (SHA-256); it never stops the guardian from starting. Never logged; removed from the process environment once read. |
 | `FAMILY_HOSTING` | on | `false` turns hosting guests' wallets off (docs/design/family-hosting.md): no invites in the web UI, and guests' requests are dropped like a stranger's |
+| `TRIKEY_PUBLIC_TEST_INVITE` | none | Public test mode (docs/design/public-test-guardian.md): a published invite secret (32 random bytes, base64url, 43 characters) that any phone can use to have a wallet hosted here, each phone in its own slot with its own key 3. Refused on mainnet and with `FAMILY_HOSTING=false`. For the project's signet test guardian; never for a guardian with real money |
+| `PUBLIC_TEST_MAX_WALLETS` | `50` | With `TRIKEY_PUBLIC_TEST_INVITE`: hosted wallets at most (1 to 500), open slots included |
+| `PUBLIC_TEST_NEW_PER_HOUR` | `20` | With `TRIKEY_PUBLIC_TEST_INVITE`: new testers' slots per hour at most (1 to 1000) |
 | `SP_SCAN_THREADS` | cores - 1, at least 1 | Worker threads for the silent payment scanner, 1 to 64. `1` scans in the main thread, without workers. Lower it to leave more of the box to Bitcoin Core during a first scan. |
 
 For the web UI's dev server (`VITE_API=http`), run the guardian with `PORT=8787` or

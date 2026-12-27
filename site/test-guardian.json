@@ -1,0 +1,8 @@
+{
+  "comment": "The public signet test guardian (docs/design/public-test-guardian.md). Filled in by the owner once it runs: its npub, its relays, and the published invite secret (TRIKEY_PUBLIC_TEST_INVITE). Empty npub: the page says it is not running.",
+  "npub": "",
+  "relays": [],
+  "secret": "",
+  "network": "signet",
+  "label": "Trikey signet test guardian"
+}

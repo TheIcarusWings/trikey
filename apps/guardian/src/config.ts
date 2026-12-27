@@ -29,6 +29,11 @@
  *                     main thread, without workers
  *   FAMILY_HOSTING    optional: `false` turns hosting guests' wallets off (the `family_hosting`
  *                     feature; on by default)
+ *   TRIKEY_PUBLIC_TEST_INVITE optional: public test mode (docs/design/public-test-guardian.md), a published invite
+ *                     secret (32 bytes, base64url, 43 characters) that any phone can use to have a wallet hosted
+ *                     here. Refused on mainnet and with FAMILY_HOSTING=false. With it:
+ *   PUBLIC_TEST_MAX_WALLETS  hosted wallets at most (1 to 500, default 50)
+ *   PUBLIC_TEST_NEW_PER_HOUR new testers per hour at most (1 to 1000, default 20)
  *   TRIKEY_PLATFORM   umbrel, start9 or docker (default). Until it is set up, the guardian asks for a one-time
  *                     setup code on every platform (http/setup-code.ts): other containers on the box can reach it
  *                     without the platform's login. The code is in the guardian's log; on Start9 also in an action
@@ -56,6 +61,7 @@ import { DEFAULT_KDF, SETUP_ENTROPY_BYTES, type KdfParams } from './keystore.js'
 import { isLocalAddress, normalizeFingerprint } from './chain/electrum.js';
 import { ChainSourceError, parseChainSource, publicServersFor, PUBLIC_SERVERS, type ChainSource } from './chain/source.js';
 import { SETUP_CODE_RE, normalizeSetupCode } from './http/setup-code.js';
+import { PUBLIC_TEST_DEFAULT_MAX_WALLETS, PUBLIC_TEST_DEFAULT_NEW_PER_HOUR, PUBLIC_TEST_MAX_WALLETS_LIMIT } from './hosting/types.js';
 
 const optional = <K extends string, V>(k: K, v: V | undefined): { [P in K]?: V } => (v === undefined ? {} : ({ [k]: v } as { [P in K]?: V }));
 
@@ -111,6 +117,11 @@ export interface GuardianConfig {
    * to `false`; off, the web UI offers no invites and guests' requests are dropped like a stranger's.
    */
   familyHosting?: boolean;
+  /**
+   * TRIKEY_PUBLIC_TEST_INVITE and its limits: public test mode (docs/design/public-test-guardian.md). One published,
+   * reusable invite secret that opens a hosted slot for each phone that shows it. Never on mainnet.
+   */
+  publicTest?: { inviteSecret: string; maxWallets: number; newPerHour: number };
   /**
    * TRIKEY_PLATFORM (`docker` by default in `loadConfig`). Set: first-run setup needs the setup code, from the log (or,
    * on Start9, an action), except from `trustedProxies`. Unset (embedders and tests that build a config by hand): no
@@ -311,6 +322,38 @@ export const DEFAULT_RELAY_OPTIONS: GuardianConfig['relayOptions'] = [
   { url: 'wss://relay.primal.net', defaultSelected: true },
 ];
 
+/** Whole number from the environment in [min, max], or `fallback` when unset. */
+function parseBounded(name: string, raw: string | undefined, min: number, max: number, fallback: number): number {
+  const s = raw?.trim();
+  if (!s) return fallback;
+  const n = /^\d+$/.test(s) ? Number(s) : NaN;
+  if (!Number.isSafeInteger(n) || n < min || n > max) throw new Error(`${name} must be a whole number from ${min} to ${max}`);
+  return n;
+}
+
+/**
+ * TRIKEY_PUBLIC_TEST_INVITE (see the file comment). A test network only: on mainnet it would let anyone put a key of
+ * theirs on this guardian's limits with real money, which is the service Trikey does not run (DESIGN.md). The secret
+ * is published, so it is checked for shape, not secrecy; the value is never logged here.
+ */
+export function parsePublicTest(env: NodeJS.ProcessEnv, network: NetworkName, familyHosting: boolean): GuardianConfig['publicTest'] {
+  const secret = env['TRIKEY_PUBLIC_TEST_INVITE']?.trim();
+  if (!secret) {
+    for (const name of ['PUBLIC_TEST_MAX_WALLETS', 'PUBLIC_TEST_NEW_PER_HOUR'])
+      if (env[name]?.trim()) throw new Error(`${name} is set without TRIKEY_PUBLIC_TEST_INVITE`);
+    return undefined;
+  }
+  if (network === 'bitcoin') throw new Error('TRIKEY_PUBLIC_TEST_INVITE is for a test network only, never mainnet (BITCOIN_NETWORK)');
+  if (!familyHosting) throw new Error('TRIKEY_PUBLIC_TEST_INVITE needs family hosting, but FAMILY_HOSTING is false');
+  if (!/^[A-Za-z0-9_-]{43}$/.test(secret))
+    throw new Error('TRIKEY_PUBLIC_TEST_INVITE must be 32 random bytes in base64url (43 characters), as in an invite link');
+  return {
+    inviteSecret: secret,
+    maxWallets: parseBounded('PUBLIC_TEST_MAX_WALLETS', env['PUBLIC_TEST_MAX_WALLETS'], 1, PUBLIC_TEST_MAX_WALLETS_LIMIT, PUBLIC_TEST_DEFAULT_MAX_WALLETS),
+    newPerHour: parseBounded('PUBLIC_TEST_NEW_PER_HOUR', env['PUBLIC_TEST_NEW_PER_HOUR'], 1, 1000, PUBLIC_TEST_DEFAULT_NEW_PER_HOUR),
+  };
+}
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): GuardianConfig {
   const get = (k: string) => {
     const v = env[k];
@@ -334,6 +377,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): GuardianConfig
   const electrum = parseElectrum(env);
   const coreWallet = get('BITCOIN_CORE_WALLET');
   const chainSource = parseChainSourceEnv(env, network, electrum, bitcoinRpc, coreWallet);
+  const familyHosting = env['FAMILY_HOSTING']?.trim().toLowerCase() !== 'false';
   return {
     port: parsePort('PORT', env['PORT'], 3000)!,
     host: '0.0.0.0',
@@ -348,7 +392,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): GuardianConfig
     relayOptions: parseRelayOptions(env['TRIKEY_RELAYS']),
     spScanThreads: parseScanThreads(env['SP_SCAN_THREADS']),
     extraEntropy: parseExtraEntropy(env['TRIKEY_EXTRA_ENTROPY']),
-    familyHosting: env['FAMILY_HOSTING']?.trim().toLowerCase() !== 'false',
+    familyHosting,
+    ...optional('publicTest', parsePublicTest(env, network, familyHosting)),
     platform: parsePlatform(env['TRIKEY_PLATFORM']),
     ...optional('trustedProxies', parseTrustedProxies(env['TRIKEY_TRUSTED_PROXY'])),
     ...optional('setupCode', parseSetupCodeEnv(env['TRIKEY_SETUP_CODE'])),

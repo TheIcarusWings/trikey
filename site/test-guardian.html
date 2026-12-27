@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Trikey: signet test guardian</title>
+<meta name="description" content="Try Trikey on signet without a guardian of your own: scan this invite with Trikey Test and the project's test guardian holds key 3 of your test wallet.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="obtainium.css">
+<script type="module" src="js/test-guardian.js"></script>
+</head>
+<body>
+<main>
+  <p class="back"><a href="/">← trikey.app</a></p>
+  <h1>Signet test guardian</h1>
+  <p class="lead">Try Trikey's full 2-of-3 on <strong>signet</strong> without setting up a guardian of your own. Scan this
+    invite with <strong>Trikey Test</strong>: the project's test guardian holds key 3 of your test wallet, with your daily
+    limit and Delay &amp; Notify, exactly as your own guardian would.</p>
+
+  <section class="app notice-box">
+    <h2>Before you scan</h2>
+    <ul>
+      <li><strong>Signet only.</strong> Signet coins are worthless; get them from a signet faucet. This guardian refuses
+        any other network, and Trikey never runs a guardian for real money: on mainnet you run your own.</li>
+      <li><strong>It may be wiped.</strong> We may reset it at any time, and then key 3 of your test wallet is gone. Your
+        phone and hardware wallet still hold two keys, so recovery is something you can try, too.</li>
+      <li><strong>We hold your key 3 here.</strong> That is the point of the test, and the opposite of how Trikey is meant
+        to run. We see your test wallet's coins and payments, as any guardian sees its wallet's.</li>
+      <li><strong>Limited room.</strong> It hosts a limited number of test wallets and takes a limited number of new
+        testers an hour. If it is full, try again later.</li>
+    </ul>
+  </section>
+
+  <div id="invite" class="app invite" hidden>
+    <div id="qr" class="qr" role="img" aria-label="QR code of the invite"></div>
+    <button id="copy" class="button" type="button">Copy the invite link</button>
+    <p class="small">The code is made on this page and is good for the next day; reload for a fresh one. Everyone gets
+      the same invite, and each phone that uses it gets its own wallet slot and its own key 3.</p>
+  </div>
+  <p id="down" class="app" hidden>The test guardian is not running right now. Check back later, or follow the
+    <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">testers' quickstart</a> to run your own.</p>
+
+  <h2>How to join</h2>
+  <ol>
+    <li>Install <a href="/obtainium">Trikey Test</a> (it is a separate app; your Trikey wallet is not touched).</li>
+    <li>Start a new wallet on <strong>signet</strong> with your hardware wallet.</li>
+    <li>When it asks for your guardian, scan the code above. On the phone itself: copy the invite link, tap
+      <strong>I have an invite from someone</strong> and paste it.</li>
+    <li>Approve your rules on the hardware wallet. That's it: send yourself some signet coins and try a payment, the
+      daily limit, and a recovery.</li>
+  </ol>
+
+  <p class="small notice"><strong>Pre-alpha and not audited.</strong> How this guardian works and what it may do:
+    <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-test-guardian.md">public-test-guardian.md</a>.</p>
+</main>
+</body>
+</html>

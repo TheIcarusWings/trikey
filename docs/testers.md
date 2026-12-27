@@ -19,6 +19,11 @@ on mainnet anyway, use only an amount you can afford to lose.
 - **A nostr app** (Damus, Amethyst, Primal) with an account you can read: it becomes your alert contact.
 - **Paper and a pen** for the recovery code.
 
+**No box yet?** Try it first on the project's **signet test guardian**: with Trikey Test and a hardware wallet, scan
+the invite on [trikey.app/test-guardian](https://trikey.app/test-guardian) when the app asks for your guardian. It is
+signet only, it may be wiped, and the project holds key 3 there, so it is for trying Trikey, not for keeping anything
+([why and how](design/public-test-guardian.md)). Then come back here to run your own.
+
 ## Set it up
 
 The six [setup tutorials](https://trikey.app/#watch) show each step in a few minutes.

@@ -132,7 +132,12 @@ export class Hosting {
   readonly enabled: boolean;
 
   constructor(private readonly g: Guardian) {
-    this.registry = new HostingRegistry(join(g.config.dataDir, 'hosting.json'));
+    const pub = g.config.publicTest;
+    this.registry = new HostingRegistry(
+      join(g.config.dataDir, 'hosting.json'),
+      // Never on mainnet, even from a config built by hand (config.ts refuses it from the environment).
+      pub && g.config.familyHosting !== false && g.config.network !== 'bitcoin' ? { secret: pub.inviteSecret, maxWallets: pub.maxWallets, newPerHour: pub.newPerHour } : undefined,
+    );
     this.broadcastLimiter = new SlidingWindowLimiter(DEFAULT_BROADCAST_LIMIT);
     this.alerts = new HostedAlerter(g, this);
     this.recovery = new HostedRecoveryRunner(g, this);

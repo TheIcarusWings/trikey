@@ -1,0 +1,12 @@
+# The project's public signet test guardian (docs/design/public-test-guardian.md, README.md next to this file): the
+# plain Docker compose file plus public test mode. Used only on the project's own server, with
+#
+#   docker compose -f trikey-guardian-compose.yml -f compose.public-test.yml --profile node up -d
+#
+# The guardian refuses to start with TRIKEY_PUBLIC_TEST_INVITE on mainnet.
+services:
+  guardian:
+    environment:
+      TRIKEY_PUBLIC_TEST_INVITE: ${TRIKEY_PUBLIC_TEST_INVITE:?set TRIKEY_PUBLIC_TEST_INVITE in .env (README.md, step 2)}
+      PUBLIC_TEST_MAX_WALLETS: ${PUBLIC_TEST_MAX_WALLETS:-}
+      PUBLIC_TEST_NEW_PER_HOUR: ${PUBLIC_TEST_NEW_PER_HOUR:-}

@@ -16,6 +16,8 @@ a plain stack of cards and reads the same.
 | `js/story.js` | Scroll scenes: sticky stages, shot timing, video scrubbing. Progressive enhancement only |
 | `404.html` | Not-found page (Vercel serves it automatically). `noindex` |
 | `obtainium.html` | trikey.app/obtainium: one tap to add Trikey to Obtainium |
+| `test-guardian.html`, `test-guardian.json`, `js/test-guardian.js` | trikey.app/test-guardian: the invite to the project's signet test guardian (docs/design/public-test-guardian.md), built in the browser with a fresh expiry, with its QR code. The owner fills in `test-guardian.json`; empty, the page says the guardian is not running. `noindex` |
+| `js/vendor/qr-0.7.2.js` | The `qr` package's encoder, unchanged (e2e/test/unit/site-test-guardian.test.ts checks it against the locked version) |
 | `passkey-test.html` | trikey.app/passkey-test: checks a password manager's passkey PRF support. `noindex`, on purpose |
 | `blog/posts/*.md` | The blog's posts, in Markdown ([Blog](#blog)). Not deployed (`.vercelignore`) |
 | `blog/*.html`, `blog/feed.xml`, `sitemap.xml` | **Generated** by `tools/site/build-blog.mjs`. Don't edit them by hand |
