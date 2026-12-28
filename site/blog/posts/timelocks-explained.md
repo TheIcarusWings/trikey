@@ -2,6 +2,7 @@
 title: "Bitcoin Timelocks Explained: CSV, CLTV and Waiting Periods"
 description: "Bitcoin timelocks explained in plain words: absolute and relative locks, CLTV and CSV, how they're used for vaults and inheritance, and their limits."
 date: 2026-12-07
+updated: 2026-12-28
 slug: timelocks-explained
 keywords: [bitcoin timelock explained, CheckLockTimeVerify, CheckSequenceVerify, nLockTime, relative timelock, bitcoin inheritance]
 draft: false
@@ -72,7 +73,7 @@ Both are useful, and they protect different things. The first is stronger agains
 - **The guardian's Delay & Notify is a co-signer delay.** If your phone is lost, a recovery waits 7, 14 or 30 days with daily alerts, and any of your devices or alert contacts can cancel it. The guardian co-signs only once three clocks agree: its own clock, the chain's median time past, and the number of blocks since the start (144 per day on public networks). So a box with a wrong clock can't shorten it ([rules the guardian enforces](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces)). The script stays plain `wsh(sortedmulti(2,…))` so every major hardware wallet can co-sign it ([design decisions](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far)). [Delay & Notify](/blog/delay-and-notify-time-locked-recovery) explains the whole flow.
 - **Recovery Key mode uses BIP 68 relative timelocks.** For people without a home server, the phone's spending balance is refilled from the vault by a chain of payments the phone and the hardware wallet sign in advance. Each refill carries a relative lock of 1,008 blocks, so at most one refill confirms in any 1,008-block window, whoever holds the chain ([Recovery Key mode](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server)). This mode is built, and for now it is in the separate Trikey Test app ([feature stages](https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md)).
 
-[Bitcoin inheritance without a company](/blog/bitcoin-inheritance-without-a-company) covers how a waiting period fits into an inheritance plan.
+[Bitcoin inheritance without a company](/blog/bitcoin-inheritance-without-a-company) covers how a waiting period fits into an inheritance plan, and [what to write in an inheritance letter](/blog/inheritance-letter) covers the instructions your heirs will need to use it.
 
 **Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 

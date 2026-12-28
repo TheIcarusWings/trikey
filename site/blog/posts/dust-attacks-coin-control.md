@@ -2,6 +2,7 @@
 title: "Dust Attacks and Coin Control"
 description: "What a bitcoin dust attack is, what tiny unexpected payments can reveal about your wallet, and how coin control (labels and freezing) keeps them harmless."
 date: 2026-12-06
+updated: 2026-12-28
 slug: dust-attacks-coin-control
 keywords: [bitcoin dust attack, dust attack, coin control, freeze utxo, bitcoin privacy, utxo labels]
 draft: false
@@ -70,7 +71,7 @@ If the dust is large enough to be worth having one day, you can spend it later o
 
 ## Consolidating small coins, carefully
 
-Lots of small coins of your own cost more to spend, because each one adds an input to a payment. **Consolidating** them (sending them together to yourself in one transaction, when fees are low) saves fees later. Just remember it also links every coin you include, so leave out frozen dust and coins you want to keep apart. In a multisig wallet this matters more: a 2-of-3 native segwit input is about 105 virtual bytes against about 68 for a single key, so each extra coin costs more to spend.
+Lots of small coins of your own cost more to spend, because each one adds an input to a payment. **Consolidating** them (sending them together to yourself in one transaction, when fees are low) saves fees later. If a consolidation sent at a low fee sits unconfirmed for too long, it can be sped up ([fee bumping explained](/blog/fee-bumping-rbf-cpfp)). Just remember it also links every coin you include, so leave out frozen dust and coins you want to keep apart. In a multisig wallet this matters more: a 2-of-3 native segwit input is about 105 virtual bytes against about 68 for a single key, so each extra coin costs more to spend.
 
 ## Where Trikey fits
 

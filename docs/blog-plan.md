@@ -84,6 +84,9 @@ can reorder, add or strike topics here at any time.
 | not-audited-what-it-means | "Not Audited": What It Means for Open-Source Wallets | is open source wallet safe |
 | bitkey-alternative-own-keys | A Bitkey-Style Wallet Where You Hold All Three Keys | bitkey alternative |
 | bitcoin-travel-hardware-wallet | Travelling with a Hardware Wallet | travel with hardware wallet |
+| exchange-to-self-custody | Moving Bitcoin Off an Exchange: A First Self-Custody Plan | how to move bitcoin from exchange to wallet |
+| bitcoin-address-types | bc1q, bc1p, 3 and 1: Bitcoin Address Types Explained | bc1q vs bc1p |
+| wallet-company-disappears | If Your Wallet Company Disappears, What Happens to Your Bitcoin? | what happens if bitcoin wallet company goes out of business |
 
 ## Who ranks today
 
