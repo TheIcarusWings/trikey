@@ -1,11 +1,10 @@
 ---
 title: "A Bitkey-Style Wallet Where You Hold All Three Keys"
 description: "Bitkey's design is phone, hardware and a company server key. What that third key does, what you take on if you hold it yourself, and who should do which."
-date: 2026-12-24
+date: 2026-12-28
 slug: bitkey-alternative-own-keys
 keywords: [Bitkey alternative, self-hosted cosigner, 2-of-3 multisig, hold all three keys, Delay and Notify, spending limit wallet]
-draft: true
-queue: 39
+draft: false
 ---
 [Bitkey](https://bitkey.world/) is a bitcoin wallet from Block. It made a design popular that many people like: a key on your phone, a key on a small hardware device, and a third key on a server, any two of which can move your coins. Small payments need only the phone. Big ones need the hardware. If you lose a key, you can recover after a waiting period. People who search for a "Bitkey alternative" often like all of that and want one change: **no company holding the third key.**
 

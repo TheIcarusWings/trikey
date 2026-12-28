@@ -7,7 +7,101 @@
     <description>Articles on bitcoin self-custody: how 2-of-3 multisig works, what to do when a key goes missing, and how Trikey is built to keep your coins safe.</description>
     <language>en</language>
     <atom:link href="https://trikey.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>A Bitkey-Style Wallet Where You Hold All Three Keys</title>
+      <link>https://trikey.app/blog/bitkey-alternative-own-keys</link>
+      <guid isPermaLink="true">https://trikey.app/blog/bitkey-alternative-own-keys</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Bitkey&apos;s design is phone, hardware and a company server key. What that third key does, what you take on if you hold it yourself, and who should do which.</description>
+      <category>Bitkey alternative</category>
+      <category>self-hosted cosigner</category>
+      <category>2-of-3 multisig</category>
+      <category>hold all three keys</category>
+      <category>Delay and Notify</category>
+      <category>spending limit wallet</category>
+      <content:encoded><![CDATA[<p><a href="https://bitkey.world/" rel="noopener">Bitkey</a> is a bitcoin wallet from Block. It made a design popular that many people like: a key on your phone, a key on a small hardware device, and a third key on a server, any two of which can move your coins. Small payments need only the phone. Big ones need the hardware. If you lose a key, you can recover after a waiting period. People who search for a &quot;Bitkey alternative&quot; often like all of that and want one change: <strong>no company holding the third key.</strong></p>
+<p>This post explains what Bitkey&#39;s third key does, what changes if you hold that key yourself, and what you take on in exchange. It is not a case against Bitkey, which is a careful design with open code. It is about a choice of who runs the server.</p>
+<p>Facts about Bitkey below come from its own pages as of December 2026. Products change, so check <a href="https://bitkey.world/" rel="noopener">bitkey.world</a> for the current version.</p>
+<h2 id="how-bitkey-s-three-keys-work">How Bitkey&#39;s three keys work</h2>
+<p>Bitkey is a 2-of-3 multisig wallet. Three keys exist, and any two sign a payment. Bitkey&#39;s own pages describe them like this:</p>
+<ul>
+<li><strong>The app key</strong> lives in the Bitkey app on your phone, with an encrypted backup in your own cloud account (<a href="https://bitkey.world/product" rel="noopener">product page</a>).</li>
+<li><strong>The hardware key</strong> lives on the Bitkey device, which you unlock with your fingerprint and tap to the phone over NFC (<a href="https://bitkey.world/product" rel="noopener">product page</a>).</li>
+<li><strong>The server key</strong> is held by the company. Bitkey&#39;s home page puts it plainly: &quot;The company holds one key, but one key alone cannot authorize a transaction&quot; (<a href="https://bitkey.world/" rel="noopener">bitkey.world</a>).</li>
+</ul>
+<p>Bitkey says the server key is meant for two jobs: recovery, and an opt-in feature called <strong>Transfer without hardware</strong>, &quot;which allows you to spend up to a set daily limit of your choosing&quot; (<a href="https://bitkey.world/learning-hub/how-bitkey-works" rel="noopener">How Bitkey works</a>). Below that limit, the phone and the server sign together, so you can pay from your phone without fetching the device. Above it, the hardware key signs.</p>
+<p>For a lost hardware device, Bitkey runs a recovery with a <strong>7-day security waiting period</strong>, and sends &quot;security notifications via SMS, email, and/or app notifications to confirm you&#39;ve requested this recovery&quot; (<a href="https://bitkey.world/learning-hub/how-bitkey-works" rel="noopener">How Bitkey works</a>). Bitkey calls this design <strong>Delay and Notify</strong> (<a href="https://bitkey.world/blog/sharing-our-recovery-design" rel="noopener">Bitkey&#39;s recovery design</a>). We explain the pattern in detail in <a href="https://trikey.app/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify: time-locked recovery</a>.</p>
+<p>Bitkey also offers an <strong>Emergency Exit Kit</strong>: an encrypted copy of your app key in a PDF, stored in your cloud account. With it and the hardware device you can move your funds &quot;without relying on Bitkey&#39;s server key or the availability of the Bitkey app at all&quot; (<a href="https://bitkey.world/learning-hub/how-bitkey-works" rel="noopener">How Bitkey works</a>). So if the company went away, your coins would not go with it.</p>
+<h2 id="what-the-third-key-actually-decides">What the third key actually decides</h2>
+<p>In any 2-of-3 wallet, the third key is what makes the convenient parts work. In Bitkey&#39;s design, the server key is the part that:</p>
+<ol>
+<li><strong>Lets the phone spend alone, up to a limit.</strong> The server checks the daily limit and signs. A thief with your unlocked phone reaches the limit, not the whole wallet.</li>
+<li><strong>Enforces the waiting period.</strong> During a recovery, it signs only after the delay has passed and nobody has cancelled. The delay is a rule the server keeps, not a rule of the bitcoin network.</li>
+<li><strong>Sends the alerts.</strong> The text messages, emails and app notifications during a recovery come from the company&#39;s systems.</li>
+</ol>
+<p>None of this lets the company take your coins: one key cannot sign. But the company does see your wallet&#39;s activity, decides which rules exist, and has to be running for the limit and the recovery to work as designed. Whether that&#39;s a problem depends on you. For many people a company running the server is exactly what they want: someone else handles uptime, backups and alerts.</p>
+<p>For others, a company in the middle is the one thing they&#39;d rather not have. Some don&#39;t want a company to know their balance and payments. Some want to choose their own hardware wallet. Some want the rules to stay the same whatever a company later decides.</p>
+<h2 id="what-hold-all-three-keys-means">What &quot;hold all three keys&quot; means</h2>
+<p>Holding all three keys yourself means the server key runs on a machine you own, usually a small home server. It does the same three jobs: it co-signs phone payments under a limit, it enforces a waiting period for recoveries, and it sends alerts. The difference is who runs it and who can see what it sees.</p>
+<p>What you gain:</p>
+<ul>
+<li><strong>No company sees your wallet.</strong> Your own server knows your balance and payments. A company doesn&#39;t.</li>
+<li><strong>No account to close.</strong> Nobody can change the terms, end the service in your country, or freeze the co-signer.</li>
+<li><strong>Your choice of hardware wallet.</strong> A design that uses a standard multisig script can work with many hardware wallets, not one maker&#39;s device.</li>
+<li><strong>Rules you can read.</strong> If the co-signer is open source, you can read the rules it enforces, and nobody can change them without you running new code.</li>
+</ul>
+<p>What you take on:</p>
+<ul>
+<li><strong>Running a server.</strong> It has to be on, updated, backed up and connected to the internet. If it&#39;s off, the phone-only payments stop until it&#39;s back. Your phone plus hardware wallet can still spend, so your coins are never stuck.</li>
+<li><strong>Keeping it safe.</strong> A home server is a computer on your network. If it&#39;s hacked, the attacker gets one key of three, the same exposure as a company server being breached. We cover what that means in <a href="https://trikey.app/blog/home-server-hacked-bitcoin">if your home server is hacked</a>.</li>
+<li><strong>No support desk.</strong> If you&#39;re stuck, there&#39;s documentation and a community, not a company to call.</li>
+<li><strong>Your own alerts.</strong> Someone has to receive the warning when a recovery starts. With a company, that&#39;s its notification system. With your own server, you set up the channels and choose who else is told.</li>
+</ul>
+<p>A quick comparison:</p>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+<table>
+<thead>
+<tr><th scope="col"></th><th scope="col">Bitkey (company server)</th><th scope="col">Your own co-signer</th></tr>
+</thead>
+<tbody>
+<tr><td>Who holds the third key</td><td>Block</td><td>You, on your home server</td></tr>
+<tr><td>Who sees your payments</td><td>You and the company</td><td>You</td></tr>
+<tr><td>Hardware wallet</td><td>Bitkey&#39;s device</td><td>Depends on the software</td></tr>
+<tr><td>Phone-only payments</td><td>Up to a daily limit</td><td>Up to a daily limit</td></tr>
+<tr><td>Recovery waiting period</td><td>7 days</td><td>Depends on the software</td></tr>
+<tr><td>If the service goes away</td><td>Emergency Exit Kit</td><td>Nothing to go away; recover with any multisig wallet</td></tr>
+<tr><td>Upkeep</td><td>None for you</td><td>A server to keep running</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="who-should-choose-which">Who should choose which</h2>
+<p><strong>Bitkey suits you if</strong> you want the convenience of a phone wallet with a hardware backstop and you don&#39;t want to run anything. It is one product with one device, a company that answers questions, and an exit plan if the company stops. That&#39;s a good deal for many people, and running a server badly would be worse.</p>
+<p><strong>Your own co-signer suits you if</strong> you already run a node or a home server like Umbrel or Start9, you want your choice of hardware wallet, or you&#39;d rather no company saw your wallet. It also suits people who want rules that only they can change.</p>
+<p><strong>Plain multisig with no co-signer suits you if</strong> you don&#39;t need phone payments at all. Three hardware wallets or seeds, kept in different places, and a coordinator such as Sparrow give you the same 2-of-3 safety with nothing online. You fetch two devices for every payment. We compare these models side by side in <a href="https://trikey.app/blog/collaborative-custody-compared">collaborative custody compared</a>.</p>
+<p>Whatever you choose, check the exit. Ask how you&#39;d move your coins if the app, the server or the company disappeared. Then try it once with a small amount. A wallet whose exit you haven&#39;t tried is a wallet you&#39;re trusting to stay around.</p>
+<h2 id="where-trikey-fits">Where Trikey fits</h2>
+<p><a href="https://trikey.app/">Trikey</a> is an open-source wallet built on exactly this idea: a Bitkey-style 2-of-3 in which every key belongs to you. Its design document starts with it: &quot;No company runs a server, a guardian or a cosigner for anyone&quot; (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#trikey--design" rel="noopener">DESIGN.md</a>).</p>
+<ul>
+<li><strong>The three keys.</strong> A hardware wallet, a phone key in the app, and the <strong>Trikey Guardian</strong>, an app on your own Umbrel or Start9, or on plain Docker on a Mac, PC, Linux machine or NAS (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">decisions so far</a>). Start9 is a package you build yourself for now.</li>
+<li><strong>The same jobs as Bitkey&#39;s server.</strong> The guardian co-signs phone-only payments up to a daily limit and runs Delay &amp; Notify recovery with a waiting period of 7, 14 or 30 days. Raising the limit or shortening the delay needs the hardware wallet (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>).</li>
+<li><strong>Alerts you choose.</strong> Recovery alerts go to your devices and alert contacts over nostr, and can also go out by email through your own account, ntfy, a webhook or Telegram (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#alerts-beyond-nostr-email-ntfy-webhook-telegram" rel="noopener">alerts beyond nostr</a>).</li>
+<li><strong>A standard script.</strong> The wallet is a plain <code>wsh(sortedmulti(2, …))</code> multisig, chosen because every hardware wallet can co-sign it, so other multisig software can recover it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">decisions so far</a>).</li>
+<li><strong>Which hardware wallets, today.</strong> The public app pairs with Ledger. Trezor and several QR-code devices are at the preview stage, and others are built and for now in the separate Trikey Test app.</li>
+<li><strong>Not Bitkey&#39;s device.</strong> Trikey checked Bitkey&#39;s hardware as one of its keys and decided against it. The newer model signs only for wallets Bitkey&#39;s server set up, and the first model can&#39;t show what it signs, which matters when the hardware wallet is the key that guards payments over the limit (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#considered-and-not-built-bitkey-hardware-wallets-as-key-1-2026-11-05" rel="noopener">considered and not built</a>).</li>
+</ul>
+<p>What Trikey asks of you is what&#39;s listed above: a home server to keep running, and no company to call.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>Can Bitkey take my bitcoin?</strong>
+Not by itself. Its server holds one key of three, and a payment needs two. Bitkey&#39;s pages say the same, and its Emergency Exit Kit lets you move funds without its server.</p>
+<p><strong>Can I use my own hardware wallet with Bitkey?</strong>
+Bitkey&#39;s pages describe its own device only, and we found nothing saying another hardware wallet can take its place. Check Bitkey&#39;s current support pages if this matters to you.</p>
+<p><strong>If I run my own co-signer and it breaks, are my coins stuck?</strong>
+Not in a 2-of-3. The phone key and the hardware wallet together can still sign. What stops is the convenience: phone-only payments under the limit. A standard multisig wallet can be restored in other multisig software from its wallet descriptor and two keys.</p>
+<p><strong>Is running my own server safer than a company&#39;s?</strong>
+Not automatically. A company has a security team. A home server has you. What changes is who sees your wallet and who decides the rules. In both cases one key alone can&#39;t move coins, which is the point of 2-of-3.</p>]]></content:encoded>
+    </item>
     <item>
       <title>&quot;Not Audited&quot;: What It Means for Open-Source Wallets</title>
       <link>https://trikey.app/blog/not-audited-what-it-means</link>
