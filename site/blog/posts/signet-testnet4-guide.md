@@ -2,6 +2,7 @@
 title: "Trying a Bitcoin Wallet on Signet or Testnet4"
 description: "How to try a bitcoin wallet on signet or testnet4: what test networks are, how to get free test coins, which to pick, and the mistakes that cost real money."
 date: 2026-12-10
+updated: 2026-12-28
 slug: signet-testnet4-guide
 keywords: [signet faucet, testnet4 wallet, bitcoin test network, signet vs testnet4, test bitcoin wallet]
 draft: false
@@ -17,7 +18,7 @@ That makes test networks the right place to:
 - learn how a wallet works before using it with savings;
 - check that a hardware wallet signs what you expect;
 - rehearse a recovery, including the parts you'd never risk on real money, like losing a device on purpose;
-- try software that's new or experimental.
+- try software that's new or experimental, or not yet audited ([what "not audited" means](/blog/not-audited-what-it-means)).
 
 ## Signet
 

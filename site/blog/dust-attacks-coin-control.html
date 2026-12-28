@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The Trikey logo, a triangle of three dots, next to the words: A 2-of-3 multisig bitcoin wallet. No company holds a key.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-06">
-<meta property="article:modified_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -42,11 +42,11 @@
       "url": "https://trikey.app/blog/dust-attacks-coin-control",
       "mainEntityOfPage": "https://trikey.app/blog/dust-attacks-coin-control",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-28",
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "bitcoin dust attack, dust attack, coin control, freeze utxo, bitcoin privacy, utxo labels",
-      "wordCount": 1478,
+      "wordCount": 1499,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -128,7 +128,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trikey</a></li><li><a href="/blog">Blog</a></li></ol></nav>
       <h1>Dust Attacks and Coin Control</h1>
       <p class="post-dek">What a bitcoin dust attack is, what tiny unexpected payments can reveal about your wallet, and how coin control (labels and freezing) keeps them harmless.</p>
-      <p class="post-meta"><time datetime="2026-12-06">6 December 2026</time> · 7 min read</p>
+      <p class="post-meta"><time datetime="2026-12-06">6 December 2026</time> · Updated <time datetime="2026-12-28">28 December 2026</time> · 7 min read</p>
     </header>
     <div class="prose">
 <p>You open your wallet and see a payment you didn&#39;t expect: a few hundred satoshis from an address you don&#39;t know. It looks harmless, even generous. Often it is harmless. Sometimes it&#39;s a <strong>dust attack</strong>: a tiny payment sent to watch what you do with it. This post explains what dust is, what such an attack can and can&#39;t do, and how <strong>coin control</strong> (seeing your coins one by one, labelling them, and freezing the ones you don&#39;t want to spend) makes it a non-event.</p>
@@ -173,7 +173,7 @@
 </ol>
 <p>If the dust is large enough to be worth having one day, you can spend it later on its own, to an address you don&#39;t mind linking. Most of the time, leaving it frozen is the right answer.</p>
 <h2 id="consolidating-small-coins-carefully">Consolidating small coins, carefully</h2>
-<p>Lots of small coins of your own cost more to spend, because each one adds an input to a payment. <strong>Consolidating</strong> them (sending them together to yourself in one transaction, when fees are low) saves fees later. Just remember it also links every coin you include, so leave out frozen dust and coins you want to keep apart. In a multisig wallet this matters more: a 2-of-3 native segwit input is about 105 virtual bytes against about 68 for a single key, so each extra coin costs more to spend.</p>
+<p>Lots of small coins of your own cost more to spend, because each one adds an input to a payment. <strong>Consolidating</strong> them (sending them together to yourself in one transaction, when fees are low) saves fees later. If a consolidation sent at a low fee sits unconfirmed for too long, it can be sped up (<a href="/blog/fee-bumping-rbf-cpfp">fee bumping explained</a>). Just remember it also links every coin you include, so leave out frozen dust and coins you want to keep apart. In a multisig wallet this matters more: a 2-of-3 native segwit input is about 105 virtual bytes against about 68 for a single key, so each extra coin costs more to spend.</p>
 <h2 id="where-trikey-fits">Where Trikey fits</h2>
 <p><a href="/">Trikey</a> is an open-source 2-of-3 wallet in which you hold all three keys: a hardware wallet, your phone, and the Trikey Guardian on your own home server. The app has coin control built in (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#coin-control-decided-2026-11-05-built" rel="noopener">coin control</a>):</p>
 <ul>

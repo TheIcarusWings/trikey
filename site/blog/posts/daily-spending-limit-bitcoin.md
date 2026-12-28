@@ -2,6 +2,7 @@
 title: "Choosing a Daily Spending Limit for a Bitcoin Wallet"
 description: "How to choose a daily spending limit for a bitcoin wallet: what a limit protects against, what it can't, and a simple way to pick a number you'll live with."
 date: 2026-12-05
+updated: 2026-12-28
 slug: daily-spending-limit-bitcoin
 keywords: [daily spending limit bitcoin wallet, bitcoin spending limit, co-signer, stolen phone bitcoin, multisig daily limit]
 draft: false
@@ -41,7 +42,7 @@ The right limit is a balance between two kinds of pain: the pain of losing that 
 
 ### 1. Start from what you'd carry
 
-Think of the physical wallet in your pocket. Most people carry an amount they'd be upset to lose but would recover from. A daily limit plays the same role. If losing it would change your plans, it's too high.
+Think of the physical wallet in your pocket. Most people carry an amount they'd be upset to lose but would recover from. A daily limit plays the same role. If losing it would change your plans, it's too high. It's also the most someone could get from a phone taken by force, which is one reason to keep it modest ([what limits and waiting periods can do against a wrench attack](/blog/wrench-attack-limits)).
 
 ### 2. Look at what you actually spend
 

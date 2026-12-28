@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The Trikey logo, a triangle of three dots, next to the words: A 2-of-3 multisig bitcoin wallet. No company holds a key.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-07">
-<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -42,11 +42,11 @@
       "url": "https://trikey.app/blog/timelocks-explained",
       "mainEntityOfPage": "https://trikey.app/blog/timelocks-explained",
       "datePublished": "2026-12-07",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-28",
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "bitcoin timelock explained, CheckLockTimeVerify, CheckSequenceVerify, nLockTime, relative timelock, bitcoin inheritance",
-      "wordCount": 1477,
+      "wordCount": 1495,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -128,7 +128,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trikey</a></li><li><a href="/blog">Blog</a></li></ol></nav>
       <h1>Bitcoin Timelocks Explained: CSV, CLTV and Waiting Periods</h1>
       <p class="post-dek">Bitcoin timelocks explained in plain words: absolute and relative locks, CLTV and CSV, how they&#39;re used for vaults and inheritance, and their limits.</p>
-      <p class="post-meta"><time datetime="2026-12-07">7 December 2026</time> · 7 min read</p>
+      <p class="post-meta"><time datetime="2026-12-07">7 December 2026</time> · Updated <time datetime="2026-12-28">28 December 2026</time> · 7 min read</p>
     </header>
     <div class="prose">
 <p>Bitcoin can say &quot;not yet&quot;. A payment can be valid only after a certain block or date, and a coin can be locked so it can&#39;t move until some time has passed. These <strong>timelocks</strong> are behind many of the safety features people want from self-custody: inheritance plans that open after a year, vaults that give you time to react to a theft, and spending limits that hold even without a server. This post explains the four kinds of timelock in plain words, how they&#39;re used, and what they can&#39;t do.</p>
@@ -180,7 +180,7 @@
 <li><strong>The guardian&#39;s Delay &amp; Notify is a co-signer delay.</strong> If your phone is lost, a recovery waits 7, 14 or 30 days with daily alerts, and any of your devices or alert contacts can cancel it. The guardian co-signs only once three clocks agree: its own clock, the chain&#39;s median time past, and the number of blocks since the start (144 per day on public networks). So a box with a wrong clock can&#39;t shorten it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>). The script stays plain <code>wsh(sortedmulti(2,…))</code> so every major hardware wallet can co-sign it (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far" rel="noopener">design decisions</a>). <a href="/blog/delay-and-notify-time-locked-recovery">Delay &amp; Notify</a> explains the whole flow.</li>
 <li><strong>Recovery Key mode uses BIP 68 relative timelocks.</strong> For people without a home server, the phone&#39;s spending balance is refilled from the vault by a chain of payments the phone and the hardware wallet sign in advance. Each refill carries a relative lock of 1,008 blocks, so at most one refill confirms in any 1,008-block window, whoever holds the chain (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server" rel="noopener">Recovery Key mode</a>). This mode is built, and for now it is in the separate Trikey Test app (<a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/design/public-release.md" rel="noopener">feature stages</a>).</li>
 </ul>
-<p><a href="/blog/bitcoin-inheritance-without-a-company">Bitcoin inheritance without a company</a> covers how a waiting period fits into an inheritance plan.</p>
+<p><a href="/blog/bitcoin-inheritance-without-a-company">Bitcoin inheritance without a company</a> covers how a waiting period fits into an inheritance plan, and <a href="/blog/inheritance-letter">what to write in an inheritance letter</a> covers the instructions your heirs will need to use it.</p>
 <p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="what-s-the-difference-between-cltv-and-csv">What&#39;s the difference between CLTV and CSV?</h3>
