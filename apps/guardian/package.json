@@ -17,8 +17,8 @@
   },
   "dependencies": {
     "@noble/ciphers": "^2.5.0",
-    "@noble/curves": "^2.5.0",
-    "@noble/hashes": "^2.5.0",
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
     "@scure/base": "^2.5.1",
     "@scure/bip32": "^2.5.0",
     "@scure/bip39": "^2.5.0",
@@ -26,8 +26,8 @@
     "@trikey/core": "*",
     "@trikey/protocol": "*",
     "@trikey/silent-payments": "*",
-    "nodemailer": "10.6.7",
-    "nostr-tools": "^2.26.1"
+    "nodemailer": "10.6.11",
+    "nostr-tools": "^2.27.0"
   },
   "devDependencies": {
     "@trikey/wallet": "*",
