@@ -80,7 +80,7 @@ There's also a check you mostly can't see, done by the device itself: **are the 
 
 [Choosing a hardware wallet for multisig](/blog/hardware-wallet-for-multisig) compares what different devices show when they sign.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

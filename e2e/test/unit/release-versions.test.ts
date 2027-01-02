@@ -80,21 +80,29 @@ describe('the release version', () => {
     const copy = bumpCopy(next);
     try {
       expectAt(copy, next);
+      // Line by line, not by masking the version everywhere: from 1.0.0 the version also names dependencies in the
+      // lockfile ("^1.0.0"), which a mask would hide or invent. A line may change only by the version moving on it.
+      const moved = (line: string) => line.split(label(current)).join(label(next)).split(current).join(next);
       for (const f of FILES) {
-        const before = readFileSync(join(ROOT, f), 'utf8').split(label(current)).join('V').split(current).join('V');
-        const after = readFileSync(join(copy, f), 'utf8').split(label(next)).join('V').split(next).join('V');
-        expect(after, f).toBe(before);
+        const before = readFileSync(join(ROOT, f), 'utf8').split('\n');
+        const after = readFileSync(join(copy, f), 'utf8').split('\n');
+        expect(after.length, f).toBe(before.length);
+        const changed = before.flatMap((line, i) => (after[i] === line ? [] : [{ line: i + 1, before: line, after: after[i] }]));
+        expect(changed.length, f).toBeGreaterThan(0);
+        for (const c of changed) expect(c.after, `${f}:${c.line}`).toBe(moved(c.before));
       }
     } finally {
       rmSync(copy, { recursive: true, force: true });
     }
   });
 
-  it('drops -alpha from the image and the Umbrel version at 1.0.0', () => {
-    const copy = bumpCopy('1.0.0');
+  it('drops -alpha from the image and the Umbrel version from 1.0.0', () => {
+    // From a 0.x version, the bump to 1.0.0; once at 1.0.0 or later, the bump to the next major.
+    const target = current.startsWith('0.') ? '1.0.0' : `${Number(current.split('.')[0]) + 1}.0.0`;
+    const copy = bumpCopy(target);
     try {
-      expectAt(copy, '1.0.0');
-      expect(readFileSync(join(copy, 'packaging/umbrel/trikey-guardian/umbrel-app.yml'), 'utf8')).toMatch(/^version: "1\.0\.0"$/m);
+      expectAt(copy, target);
+      expect(readFileSync(join(copy, 'packaging/umbrel/trikey-guardian/umbrel-app.yml'), 'utf8')).toContain(`\nversion: "${target}"\n`);
     } finally {
       rmSync(copy, { recursive: true, force: true });
     }

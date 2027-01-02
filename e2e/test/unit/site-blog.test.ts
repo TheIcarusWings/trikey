@@ -180,7 +180,7 @@ describe('building posts', () => {
     expect(page).toContain('<meta property="og:type" content="article">');
     expect(page.match(/<h1[\s>]/g)).toHaveLength(1);
     expect(page).toContain('min read');
-    expect(page).toContain('Trikey is pre-alpha and not audited.');
+    expect(page).toContain('Trikey is not independently audited.');
     expect(page).toContain('<h2 id="related-h">Keep reading</h2>');
     const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(page)![1]) as { '@graph': Record<string, unknown>[] };
     expect(ld['@graph'][0]).toMatchObject({

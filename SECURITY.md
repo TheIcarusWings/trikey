@@ -12,9 +12,11 @@ We'll acknowledge a report within a few days and keep you updated until it's fix
 
 ## Status
 
-Trikey is pre-alpha. It has not been audited. Use testnet, signet or regtest.
-The app offers mainnet in guardian mode, behind a warning, for testing at your
-own risk: put in only an amount you can afford to lose.
+Trikey 1.0 has not been independently audited: no paid or independent security
+review has been done. It is open source, so anyone can check the code, and
+reports are welcome (above). The app offers mainnet in guardian mode only, behind
+a warning, at your own risk: put in only an amount you can afford to lose.
+Recovery Key mode is for the test networks only (testnet4, signet, regtest).
 
 ## Scope
 

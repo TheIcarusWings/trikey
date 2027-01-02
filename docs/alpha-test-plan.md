@@ -19,7 +19,7 @@ page, opened from the Umbrel dashboard. Keep a notes file open and paste into it
 
 ### Pick your path: mainnet or a test network
 
-Trikey is **pre-alpha and not audited**. Both paths test the same things; they differ in what is at risk and in what you
+Trikey is **open source and not independently audited**. Both paths test the same things; they differ in what is at risk and in what you
 have to do to the Umbrel. **The phone's network must match the node's.** It is chosen once: a wallet is made on one network
 and cannot change networks later, and the guardian remembers the network of its wallet and refuses to start on another.
 
@@ -33,14 +33,14 @@ and cannot change networks later, and the guardian remembers the network of its 
   finds the node and Electrs, and the wallet shows no chain data until Electrs has caught up. If Electrs already runs on your
   Umbrel and says it is synced, you are fine. On a fresh install the index can take a day or more.
 - **What looks different on mainnet.** There is no coloured network strip across the top of the app, and the first screen's pill
-  says "Pre-alpha · not audited · open source" instead of "Pre-alpha · test network". The Ledger needs the **Bitcoin** app, not "Bitcoin Test".
+  says "Mainnet · not audited · open source" instead of "Signet · not audited" (or Testnet). The Ledger needs the **Bitcoin** app, not "Bitcoin Test".
   Addresses start with `bc1`.
 - You fund the wallet with a small amount sent from your own wallet (step 6), and your test payments go to your own wallet too.
 
 **Path B: a test network (signet or testnet4).** No real money, but the Umbrel's node has to run that network (see "Signet or
 testnet4 on the Umbrel").
 
-- A coloured strip across the top of every screen says "Signet · pre-alpha · coins here have no value" (or Testnet).
+- A coloured strip across the top of every screen says "Signet · coins here have no value" (or Testnet).
 - The Ledger needs the **Bitcoin Test** app. Addresses start with `tb1`.
 - An alert contact is optional on a test network (the guardian then warns that none is set), but this plan adds one in step 4 anyway.
 - You fund the wallet from a faucet (step 6).
@@ -347,9 +347,9 @@ Open Trikey. The first screen has a **Network** picker (and, in a test build onl
 buttons; from 0.1.31 a release build runs Real mode only). Pick the network of
 your path here, before "Create a wallet"; it must match the node's, and it cannot be changed afterwards.
 
-- **Path B:** pick Signet (or Testnet for testnet4). The pill says "Pre-alpha · test network".
-- **Path A:** pick Mainnet. The pill changes to "Pre-alpha · not audited · open source", and a warning appears, "Mainnet means real bitcoin":
-  Trikey is pre-alpha and has not been audited, a bug could lose what you put in, use only an amount you can afford to lose.
+- **Path B:** pick Signet (or Testnet for testnet4). The pill says "Signet · not audited" (or Testnet).
+- **Path A:** pick Mainnet. The pill changes to "Mainnet · not audited · open source", and a warning appears, "Mainnet means real bitcoin":
+  Trikey has not been independently audited, a bug could lose what you put in, use only an amount you can afford to lose.
   Switch on **I understand, and I'll use a small amount**. Until you do, "Create a wallet" and "I already have a Trikey
   wallet" stay disabled. Mainnet is offered in guardian mode only.
 
@@ -1409,10 +1409,10 @@ If a device refuses it, say exactly what it showed: the fallback is a synthetic 
 
 ## Known limits of this round
 
-- **Pre-alpha and not audited.** Nothing here should be taken as a statement about what is safe with real money. The test
+- **Not independently audited.** Nothing here should be taken as a statement about what is safe with real money. The test
   networks (signet, testnet4) are the safe way to run this plan; mainnet is there for a tester who accepts the risk.
 - **Mainnet is allowed in guardian mode, at your own risk.** The network picker offers it, with a warning to accept first
-  (pre-alpha, not audited, only an amount you can afford to lose). It is there for a tester whose node runs mainnet and stays
+  (not independently audited, only an amount you can afford to lose). It is there for a tester whose node runs mainnet and stays
   there (Path A). Use a small amount. On mainnet the guardian will not pair without at least one alert contact, so the app does not let
   you skip that step. Recovery Key mode stays on test networks only.
 - **Out of this round:** Recovery Key mode ("No home server?"), passkeys, iCloud and Google Drive backup (the backup

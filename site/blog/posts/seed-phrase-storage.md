@@ -92,7 +92,7 @@ A seed phrase your family can't find, or doesn't know how to use, is as lost as 
 - **Key 2, the phone,** is backed up as an encrypted file holding the key and the wallet's descriptor, opened with a recovery code. You choose where the file goes ([mobile app](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native)).
 - **In Recovery Key mode** (no home server), key 3 is a printed Recovery Kit: a QR code and words, plus the descriptor. The kit is deliberately not encrypted, so there's no extra password to lose. Its instructions start with "keep this sheet apart from your hardware wallet's seed words", because anyone with both could spend ([Recovery Key mode](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

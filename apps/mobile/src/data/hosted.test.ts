@@ -251,7 +251,7 @@ describe('the real service with a real guardian as host', () => {
     expect(after.key3Mix).toBeUndefined();
   });
 
-  it('on mainnet an invite needs the same pre-alpha consent as guardian mode, before anything else', async () => {
+  it('on mainnet an invite needs the same mainnet consent as guardian mode, before anything else', async () => {
     const svc = await createRealWalletService({
       mode: 'real',
       platform: { os: 'ios', isSecure: true, secureKeys: new MemorySecureKeyStore(), kv: new MemoryKeyValueStore(), cloudBackups: [new MemoryCloudBackupStore()], passkeys: new MemoryPasskeyPrf() },

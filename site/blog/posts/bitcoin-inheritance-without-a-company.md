@@ -91,7 +91,7 @@ Several collaborative custody companies (Casa, Unchained and Nunchuk among them)
 
 The design document lists an opt-in timelocked heir path for miniscript-capable devices as a possible extra; it is **not built**, and the default stays plain multisig so that every hardware wallet can sign. The reasons are in the [design decisions](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Use it on test networks (signet, testnet4 or regtest); do not build an inheritance plan on it for real funds yet. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how to try it.
+**Status:** Trikey is open source and has **not been independently audited**. Use it on test networks (signet, testnet4 or regtest); do not build an inheritance plan on it for real funds yet. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how to try it.
 
 ## FAQ
 

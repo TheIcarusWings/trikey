@@ -16,9 +16,9 @@ const LABEL: Record<NetworkName, string> = { bitcoin: 'Mainnet', testnet: 'Testn
 const PICKABLE: NetworkName[] = GUARDIAN_NETWORKS.filter((n) => n !== 'regtest' || IS_TEST_BUILD);
 
 /**
- * Which bitcoin network the new wallet lives on. Testnet is the default. Mainnet is offered while the project is
- * pre-alpha, for the guardian mode only (picking it moves a phone that was heading for Recovery Key mode back to the
- * guardian mode): the warning under the picker has to be accepted before onboarding goes on.
+ * Which bitcoin network the new wallet lives on. Testnet is the default. Mainnet is offered at the person's own risk
+ * (Trikey is not independently audited), for the guardian mode only (picking it moves a phone that was heading for
+ * Recovery Key mode back to the guardian mode): the warning under the picker has to be accepted before onboarding goes on.
  */
 export function NetworkPicker() {
   const wallet = useWalletService();
@@ -61,8 +61,9 @@ export function mainnetBlocked(state: { network: NetworkName | null; mainnetRisk
 }
 
 /**
- * Real bitcoin on a pre-alpha wallet: what that means, and the switch that says the person read it. The answer is kept
- * by the wallet service (it outlives this screen), and goes away when the network changes.
+ * Real bitcoin on a wallet that has not been independently audited: what that means, and the switch that says the
+ * person read it. The answer is kept by the wallet service (it outlives this screen), and goes away when the network
+ * changes.
  */
 export function MainnetWarning() {
   const wallet = useWalletService();
@@ -70,7 +71,7 @@ export function MainnetWarning() {
   return (
     <View className="gap-1">
       <Notice icon={TriangleAlert} iconClass="text-warn" tone="warn" title="Mainnet means real bitcoin">
-        Trikey is pre-alpha and has not been audited. It is open source, so anyone can check the code, but a bug could still lose what you put in. Use only an amount you can afford to lose.
+        Trikey has not been independently audited. It is open source, so anyone can check the code, but a bug could still lose what you put in. Use only an amount you can afford to lose.
       </Notice>
       <View className="min-h-11 flex-row items-center justify-between gap-4">
         <Text nativeID="mainnet-ack-label" className={cn('flex-1', pick('text-[15px] leading-5', 'text-sm leading-5'))}>

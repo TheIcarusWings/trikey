@@ -24,9 +24,12 @@ No home server? **Recovery Key mode** keeps key 3 offline (a printed kit or a
 second hardware wallet) and gives the phone a small spending balance
 refilled by pre-signed, timelocked refills.
 
-> **Status: pre-alpha.** Not audited. Use testnet, signet or regtest. The app also
-> offers mainnet in guardian mode, behind a warning, for testing at your own risk with
-> an amount you can afford to lose; Recovery Key mode is test networks only.
+> **Status: 1.0, not independently audited.** Trikey is open source, so anyone can check
+> the code, but no independent security review has been done: a bug could still lose
+> what you put in. It runs on mainnet and on the test networks (testnet4, signet). On
+> mainnet the app offers guardian mode only, behind a warning: use an amount you can
+> afford to lose. Recovery Key mode is test networks only. Android, and iPhone built
+> from source.
 
 ## How it works
 
@@ -51,7 +54,8 @@ refilled by pre-signed, timelocked refills.
 </picture>
 </p>
 
-The full design, threat model and open questions are in [DESIGN.md](DESIGN.md). What stands between this alpha and a beta: [docs/beta-checklist.md](docs/beta-checklist.md).
+The full design, threat model and open questions are in [DESIGN.md](DESIGN.md). What 1.0 is, and how a feature reaches
+the public app only once it is tested: [docs/design/public-release.md](docs/design/public-release.md).
 
 ### In the app
 
@@ -62,7 +66,7 @@ The full design, threat model and open questions are in [DESIGN.md](DESIGN.md). 
 <picture><source media="(prefers-color-scheme: dark)" srcset="site/img/phone-recovery-alert-dark.webp"><img src="site/img/phone-recovery-alert.webp" width="190" alt="Someone started a recovery: when the money would move, with Cancel recovery and This was me."></picture>
 </p>
 
-## Install (alpha test builds)
+## Install
 
 **The guardian (key 3):**
 
@@ -91,10 +95,14 @@ The image is reproducible: [packaging/VERIFY.md](packaging/VERIFY.md) shows how 
     Demo and Simulator modes and the developer settings, which the two apps above don't have
     ([docs/android-signing.md](docs/android-signing.md#two-apks-two-apps)).
 
+  The file names keep the `alpha` they had before 1.0 (`trikey-alpha-v1.0.0.apk`): installed apps and Obtainium find
+  updates by that exact name, so a new name would leave them on an old version.
+
 Both Android apps can be on one phone, each with its own wallet. Had the no-Google APK of 0.1.21-alpha or earlier? It was the same
 app as Trikey, so the new Trikey FOSS installs next to it and starts empty: restore your backup file and recovery code
 in it, then uninstall the old one ([how](docs/android-signing.md#moving-from-the-no-google-apk-of-0121-alpha-or-earlier)).
-Want to help test? Start with [docs/testers.md](docs/testers.md); the full steps are in [docs/alpha-test-plan.md](docs/alpha-test-plan.md).
+Want to help test? Start with [docs/testers.md](docs/testers.md); the full steps are in the
+[test plan](docs/alpha-test-plan.md).
 
 ## Repository
 

@@ -7119,7 +7119,7 @@ export class TrikeyWallet {
   /**
    * Accepts a host's invite (docs/design/family-hosting.md, section 7). Needs the hardware wallet connected
    * (`connectHardware`) and `understood: true`, the person's acknowledgement of the disclosure ("I understand <host> could
-   * help a thief skip the wait"); on mainnet also `mainnetConsent: true`, the same pre-alpha / not-audited consent the app
+   * help a thief skip the wait"); on mainnet also `mainnetConsent: true`, the same not-audited consent the app
    * asks for guardian mode on mainnet. Steps: `hosted.prepare` (with this phone's key 3 contribution, required) answers
    * key 3's account pubkey; this phone picks key 3's chaincode, builds the descriptor, the hardware wallet signs the
    * pairing proof over the key-set id and registers the wallet; the guardian gets the account pubkeys, the
@@ -7141,7 +7141,7 @@ export class TrikeyWallet {
     if (opts.understood !== true) throw new WalletError('consent_required', 'Read what the host can and cannot do, and tick "I understand" first.');
     const payload = this.decodeInvite(opts.inviteUri);
     if (this.network.name === 'bitcoin' && opts.mainnetConsent !== true)
-      throw new WalletError('mainnet_consent_required', 'Trikey is pre-alpha software, not audited. Confirm you accept that before using real bitcoin.');
+      throw new WalletError('mainnet_consent_required', 'Trikey has not been independently audited. Confirm you accept that before using real bitcoin.');
     const hwRec = this.s.hardware;
     if (!hwRec) throw new WalletError('wrong_state', 'Connect the hardware wallet first.');
     let rules: Policy;
@@ -7416,7 +7416,7 @@ export class TrikeyWallet {
     if (this.s.stage !== 'new') throw new WalletError('wrong_state', 'Recover from a phone that is not set up yet.');
     if (!guardian.walletId) throw new WalletError('pairing_uri_invalid', 'This recovery code does not name the wallet; ask the host to show it again from their guardian.');
     if (this.network.name === 'bitcoin' && opts.mainnetConsent !== true)
-      throw new WalletError('mainnet_consent_required', 'Trikey is pre-alpha software, not audited. Confirm you accept that before using real bitcoin.');
+      throw new WalletError('mainnet_consent_required', 'Trikey has not been independently audited. Confirm you accept that before using real bitcoin.');
     if (!this.deps.hostedChain) throw new WalletError('chain_source_required', 'This app has no chain server for a hosted wallet.');
     const guardianPubkey = nostrHex(guardian.npub);
     const relays = [...new Set(guardian.relays.map((r) => normalizeRelayUrl(r)))];

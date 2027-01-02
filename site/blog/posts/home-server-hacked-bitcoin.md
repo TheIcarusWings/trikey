@@ -88,7 +88,7 @@ What you should **not** do: type your seed phrase anywhere to "check" whether co
 
 What a compromised guardian *can* do is lie or stay quiet: it can give the phone wrong information about the wallet, or fail to send an alert. That's why alerts also go to contacts you choose, and why the phone and hardware wallet can always move the coins without it.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

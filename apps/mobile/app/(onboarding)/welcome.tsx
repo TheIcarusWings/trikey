@@ -50,7 +50,7 @@ export default function Welcome() {
           <View className="flex-row justify-center pb-1">
             <Pill dot="warn" strong>
               {/* The network by its name, as the strip at the top says it ("Signet", "Testnet"). */}
-              {backing === 'demo' ? 'Demo · sample data' : mainnet ? 'Pre-alpha · not audited · open source' : `Pre-alpha · ${networkLabel(backing, state.network) ?? 'test network'}`}
+              {backing === 'demo' ? 'Demo · sample data' : mainnet ? 'Mainnet · not audited · open source' : `${networkLabel(backing, state.network) ?? 'Test network'} · not audited`}
               {backing !== 'demo' && IS_TEST_BUILD ? ' · test build' : ''}
             </Pill>
           </View>

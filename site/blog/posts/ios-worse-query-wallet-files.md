@@ -69,7 +69,7 @@ With [2-of-3 multisig](/blog/2-of-3-multisig-explained), the phone's key is one 
 - **If you suspect your phone,** you can lock the guardian from the phone or its web page, restore key 2 on a clean phone from your backup, and use "Replace guardian" to move your coins to a fresh wallet.
 - **About "manually signed apps":** while the iPhone app isn't on the App Store, testers build Trikey themselves from its public source code, which iOS counts as a manually signed app. Building an open-source app yourself is not what the warning is about. The warning is about apps from people you don't know. Keep your own build, update iOS, and remove anything you don't trust.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet anyway, use only an amount you can afford to lose.
+**Status:** Trikey is open source and has **not been independently audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet anyway, use only an amount you can afford to lose.
 
 ## FAQ
 

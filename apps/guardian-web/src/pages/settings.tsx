@@ -475,7 +475,7 @@ export function SettingsPage() {
           <InfoRow label={status.chain.source.replace(/\s*\+\s*/g, ' and ')} hint="Where this guardian reads the blockchain.">
             {chainValue(status.chain)}
           </InfoRow>
-          <InfoRow label="Version">{status.version ? `${status.version} · pre-alpha` : 'pre-alpha'}</InfoRow>
+          <InfoRow label="Version">{status.version ? `${status.version} · not audited` : 'Not audited'}</InfoRow>
         </dl>
       </details>
 

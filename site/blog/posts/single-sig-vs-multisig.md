@@ -100,7 +100,7 @@ It is designed around the trade-off in this post: the convenience of one key for
 - **With a home server**, the phone pays alone up to a daily limit you set, because the guardian co-signs those payments. Larger payments, and any loosening of the rules, need the hardware wallet ([rules the guardian enforces](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces)). Recovering from a lost phone waits out a delay with daily alerts, which [Delay & Notify](/blog/delay-and-notify-time-locked-recovery) explains.
 - **Without a home server**, Recovery Key mode gives the phone a separate single-key spending balance, refilled from the 2-of-3 vault by a chain of payments the phone and hardware wallet pre-sign, at most one refill per period, enforced by Bitcoin's timelock rules ([Recovery Key mode](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server)). The spending balance is exactly the "one key is enough" pocket described above, and it restores in any BIP 84 wallet.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

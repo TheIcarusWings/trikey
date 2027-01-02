@@ -96,7 +96,7 @@ For most people, adding passphrases to a well-separated multisig is more complex
 - **A waiting period for recovery.** Replacing a lost key through the guardian waits out a delay with daily alerts, so a thief holding one key can't quietly take over ([Delay & Notify](/blog/delay-and-notify-time-locked-recovery)).
 - **Backups with their own protection.** The phone's key is backed up as an encrypted file opened with a recovery code ([mobile app](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#mobile-app-react-native)). The printed Recovery Kit is deliberately not encrypted, so there's no extra password to forget; its instructions say to keep it apart from the hardware wallet's seed words ([Recovery Key mode](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#recovery-key-mode-no-home-server)).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
+**Status:** Trikey is open source and has **not been independently audited**. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how.
 
 ## FAQ
 

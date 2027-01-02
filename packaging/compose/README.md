@@ -4,8 +4,8 @@ Run the guardian (key 3 of your Trikey wallet) without Umbrel or Start9: on a Ma
 Desktop, on Linux, or on a NAS (Synology, QNAP, Unraid, TrueNAS). It is the same image the Umbrel and Start9 packages
 run (`ghcr.io/theicaruswings/trikey-guardian`), started with Docker Compose.
 
-> **Pre-alpha.** Try it on signet or testnet4 first. See the main [README](../../README.md) and
-> [`docs/alpha-test-plan.md`](../../docs/alpha-test-plan.md).
+> **Open source, not independently audited.** Try it on signet or testnet4 first; on mainnet, use only an amount you
+> can afford to lose. See the main [README](../../README.md) and the [test plan](../../docs/alpha-test-plan.md).
 
 - [What you need](#what-you-need)
 - [The box must stay on](#the-box-must-stay-on)
@@ -90,7 +90,7 @@ After every restart of the computer or the container, the guardian is **locked**
    `INFO setup.code code=7K3M-Q9TX-2HWB-F4NR`.
 4. Open <http://localhost:3000>. Enter the setup code, then choose the unlock passphrase. The page checks that it
    reaches your node and Electrum server before it lets you continue.
-5. Pair your phone with the QR code the guardian shows, as in the alpha test plan, step 2.
+5. Pair your phone with the QR code the guardian shows, as in the [test plan](../../docs/alpha-test-plan.md), step 2.
 
 ## Settings (.env)
 
@@ -328,7 +328,7 @@ encrypted with your passphrase, the guardian's nostr identity, the paired wallet
 to steal. If the volume is lost (a dead disk, `docker compose down -v`, a reset NAS), you lose the guardian, not your
 money: the phone and the hardware wallet are two of three keys and can always pay together. Use **Replace guardian**
 in the phone app: set up a new guardian, then the phone and the hardware wallet move the funds to a new wallet with
-the new guardian's key (alpha test plan, step 13).
+the new guardian's key (the test plan, step 13).
 
 So you do not need to back the volume up. Do not restore an old copy over a running guardian either: it would carry
 out-of-date limits and recovery state. And a copy you did make holds key 3 under the passphrase of its day: after you

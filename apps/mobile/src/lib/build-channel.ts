@@ -4,7 +4,7 @@
  *
  * - **release**: what people install for real use (the GitHub APKs, Zapstore, an iPhone built from a release tag).
  *   Real mode only: no Demo or Simulator, no Settings > Developer, and no regtest. Mainnet, testnet4 and signet stay:
- *   Trikey is pre-alpha and the docs send people to a test network first.
+ *   mainnet in the guardian mode only, behind its warning (Trikey is not independently audited).
  * - **test**: everything, for development, CI and testers: Demo, Simulator, the developer tools, regtest, and a
  *   "Test build" label so it is never mistaken for the other.
  *

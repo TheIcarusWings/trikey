@@ -163,7 +163,7 @@ export default function SettingsScreen() {
         <Pressable accessible={false} delayLongPress={1500} onLongPress={IS_TEST_BUILD ? undefined : () => router.push('/settings/preview')}>
           <SettingsRow
             title={appDisplayName(Platform.OS, ANDROID_VARIANT, IS_TEST_BUILD ? 'test' : 'release')}
-            value={`${Constants.expoConfig?.version ?? ''} · pre-alpha${IS_TEST_BUILD ? ' · test build' : ''}${previewOnUntil() ? ' · preview' : ''}`}
+            value={`${Constants.expoConfig?.version ?? ''} · not audited${IS_TEST_BUILD ? ' · test build' : ''}${previewOnUntil() ? ' · preview' : ''}`}
           />
         </Pressable>
         {CAN_CHECK_FOR_UPDATES ? <UpdateCheck /> : null}

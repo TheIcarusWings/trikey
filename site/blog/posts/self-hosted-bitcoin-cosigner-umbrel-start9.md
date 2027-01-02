@@ -82,7 +82,7 @@ Automatic backups of a server can quietly create extra copies of the co-signer's
 
 The design is explicit about the limit: a remote compromise of the home server gives up one key of three, and phone-only payments wait while the guardian is offline.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) shows how to install the guardian on Umbrel or Docker with a signet node, and the site has [setup videos](/#watch).
+**Status:** Trikey is open source and has **not been independently audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) shows how to install the guardian on Umbrel or Docker with a signet node, and the site has [setup videos](/#watch).
 
 ## FAQ
 

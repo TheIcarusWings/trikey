@@ -98,7 +98,7 @@ In [Trikey](/), the hardware wallet is key 1: it approves payments over your dai
 
 The most important caveat: **only the Ledger has been tested on real hardware so far.** Support for every other device was written from its firmware's source code and official clients and is **untested on devices**. If you own one, a [hardware wallet test report](https://github.com/TheIcarusWings/trikey/issues/new?template=hardware-test.yml) on a test network is one of the most useful things you can contribute, even if everything works; the [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how to set up.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose.
+**Status:** Trikey is open source and has **not been independently audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose.
 
 ## FAQ
 

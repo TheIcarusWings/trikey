@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "image": "https://trikey.app/img/share.png",
       "keywords": "how to verify a bitcoin address before sending, verify receive address hardware wallet, address poisoning, clipboard malware, multisig change address",
-      "wordCount": 1710,
+      "wordCount": 1711,
       "author": {
         "@type": "Organization",
         "name": "Trikey",
@@ -192,7 +192,7 @@
 <li><strong>Limits for the attacks that slip through.</strong> If malware gets a phone payment past you, the guardian co-signs phone-only payments only up to a daily limit you set, so, unless you have turned the limit off, a swapped address costs at most that much without the hardware wallet (<a href="https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#rules-the-guardian-enforces" rel="noopener">rules the guardian enforces</a>).</li>
 </ul>
 <p><a href="/blog/hardware-wallet-for-multisig">Choosing a hardware wallet for multisig</a> compares what different devices show on screen.</p>
-<p><strong>Status:</strong> Trikey is pre-alpha and has <strong>not been audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
+<p><strong>Status:</strong> Trikey is open source and has <strong>not been independently audited</strong>. Try it on test networks (signet, testnet4 or regtest); if you use mainnet anyway, use only an amount you can afford to lose. The <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md" rel="noopener">testers guide</a> explains how.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="do-i-need-to-verify-the-address-every-time">Do I need to verify the address every time?</h3>
 <p>Every time you share a new receive address, and every time you pay. Verification takes seconds, and the attacks it stops are silent: you&#39;d only notice after the coins have left.</p>
@@ -206,7 +206,7 @@
 <p>Usually because the multisig wallet isn&#39;t registered on that device, so it can&#39;t prove the change output belongs to you. Register the wallet (most devices take a descriptor or setup file), check the first address, and try again.</p>
     </div>
     <aside class="post-note" aria-label="About Trikey">
-      <p><strong>Trikey is pre-alpha and not audited.</strong> Don't use it with real funds yet. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
+      <p><strong>Trikey is not independently audited.</strong> Anyone can check its code, but on mainnet use only an amount you can afford to lose. It's an open source 2-of-3 bitcoin wallet: your phone, any hardware wallet and a guardian on your own home server, and no company holds a key.</p>
       <p class="post-note-links"><a href="/">How Trikey works</a> <a href="https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md">Help test it</a> <a href="https://github.com/TheIcarusWings/trikey">Source on GitHub</a></p>
     </aside>
   </article>
@@ -280,7 +280,7 @@
         </div>
       </nav>
     </div>
-    <p class="foot-fine">Pre-alpha, not audited: don't use it with real funds. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
+    <p class="foot-fine">Not independently audited: on mainnet, use only an amount you can afford to lose. Trikey is an independent, open source project under the MIT license, and isn't affiliated with any wallet company or hardware wallet maker. No cookies, no tracking, no third-party scripts.</p>
   </div>
 </footer>
 </body>

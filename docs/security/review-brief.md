@@ -16,8 +16,8 @@ a rolling 24-hour limit and runs Bitkey-style Delay & Notify recovery (7, 14 or 
 alert contacts. Phone and guardian talk only through nostr relays (NIP-44 inside NIP-59 gift wraps), so the
 guardian opens no inbound port to the internet. A second mode, **Recovery Key mode**, needs no home server: key 3 is
 a printed Recovery Kit or a second hardware wallet, and the phone spends from a small single-key balance refilled by
-a chain of pre-signed, BIP 68-timelocked transactions (DESIGN.md, "Recovery Key mode"). The project is pre-alpha:
-test networks, plus mainnet in guardian mode behind a warning (README.md, SECURITY.md).
+a chain of pre-signed, BIP 68-timelocked transactions (DESIGN.md, "Recovery Key mode"). The project is at 1.0,
+not independently audited: test networks, plus mainnet in guardian mode behind a warning (README.md, SECURITY.md).
 
 ### Security goals by scenario
 

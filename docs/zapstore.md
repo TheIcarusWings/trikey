@@ -73,9 +73,9 @@ is meant to publish it on its next visit. The proof expires after a while; `zsp`
 
 It did not pick releases up by itself here: the listing stayed at 0.1.10, then at 0.1.24 and 0.1.25, until they were
 published by hand (zapstore/relay#16). Up to 0.1.25-alpha every Trikey GitHub release was a **pre-release**, the likely
-reason. Since then the release workflow publishes normal releases, marked latest (the version still ends in `-alpha`,
-and the notes, the app and the site still say pre-alpha; [android-signing.md](android-signing.md), "How a release is
-published").
+reason. Since then the release workflow publishes normal releases, marked latest (up to 0.1.32 the version still ended
+in `-alpha`; from 1.0.0 it doesn't, but the APK names keep `trikey-alpha-`; [android-signing.md](android-signing.md),
+"How a release is published").
 
 **Check it after each release.** The **Zapstore check** workflow (`.github/workflows/zapstore-check.yml`) does it for
 you: Publish release dispatches it once the GitHub release is public. It asks Zapstore's relay (`wss://relay.zapstore.dev`,

@@ -95,7 +95,7 @@ None of these is a flaw in a particular company. They are the shape of the model
 
 What you give up compared with a company: there is no support desk, you keep a home server running, and if it goes offline, phone-only payments wait (your phone and hardware wallet still move any amount). A remote compromise of your home server gives up one key of three, the same exposure as a company's co-signing server being breached ([threat model](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#threat-model)). And unlike the products above, Trikey is not a finished product.
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how to try it. Trikey is an independent open-source project and is not affiliated with any of the companies named here.
+**Status:** Trikey is open source and has **not been independently audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how to try it. Trikey is an independent open-source project and is not affiliated with any of the companies named here.
 
 ## FAQ
 

@@ -13,7 +13,7 @@ match: '^trikey-alpha-v[0-9][^/]*\.apk$'
 prerelease_channel: main
 
 name: Trikey
-summary: A 2-of-3 bitcoin wallet where every key is yours. Pre-alpha, open source, not audited.
+summary: A 2-of-3 bitcoin wallet where every key is yours. Open source, not independently audited.
 description: |
   Trikey is a 2-of-3 bitcoin wallet: your hardware wallet (Ledger, Trezor, Coldcard, BitBox, Jade and more), this
   phone, and the Trikey Guardian on your own Umbrel, Start9 or computer. Everyday payments need only the phone, under a daily limit the guardian enforces. Bigger
@@ -26,7 +26,8 @@ description: |
   Up to 0.1.27-alpha, releases were published by Trikey's own npub (trikey@trikey.app at the time). Details:
   https://github.com/TheIcarusWings/trikey/blob/main/docs/design/publisher-key-switch.md
 
-  **Pre-alpha, open source, not audited.** Use test networks, or on mainnet only an amount you can afford to lose.
+  **Open source, not independently audited.** Anyone can check the code, but a bug could still lose what you put in.
+  Mainnet only with your own guardian, behind a warning: use only an amount you can afford to lose.
 license: MIT
 website: https://trikey.app
 tags: [bitcoin, wallet, multisig, nostr]

@@ -94,7 +94,7 @@ Phone plus guardian is the everyday pair: the guardian co-signs phone payments o
 
 Under the hood every Trikey wallet is a plain `wsh(sortedmulti(2,…))` descriptor on BIP 48 paths, the same kind of script shown above. That choice is deliberate: it is the multisig script every major hardware wallet can co-sign, and it means any multisig-capable wallet can recover the coins with two of your keys, without Trikey. The reasons, and what was left out (taproot multisig, miniscript, MuSig2), are in the [design document's decisions](https://github.com/TheIcarusWings/trikey/blob/main/DESIGN.md#decisions-so-far).
 
-**Status:** Trikey is pre-alpha and has **not been audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how to try it.
+**Status:** Trikey is open source and has **not been independently audited**. Use it on test networks (signet, testnet4 or regtest); if you try mainnet anyway, use only an amount you can afford to lose. The [testers guide](https://github.com/TheIcarusWings/trikey/blob/main/docs/testers.md) explains how to try it.
 
 ## FAQ
 
